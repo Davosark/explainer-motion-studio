@@ -1,9 +1,9 @@
 {
-  "mode": "ai-edge-tts",
+  "mode": "ai-edge-tts-expressive",
   "voiceId": "id-ID-ArdiNeural",
-  "rate": "+4%",
-  "pitch": "+0Hz",
-  "durationSec": 19.154,
-  "wordCount": 50,
+  "baseRate": "+4%",
+  "basePitch": "+0Hz",
+  "durationSec": 22.364,
+  "wordCount": 53,
   "audioFile": "voice/vo.mp3"
 }

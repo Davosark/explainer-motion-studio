@@ -5,6 +5,29 @@ export type EnvironmentPreset =
   | 'storybook-library'
   | 'pop-minimal';
 
+export type CharacterMode = 'voxel' | 'stickman' | 'none';
+
+export type SceneTemplate =
+  | 'host-explainer'
+  | 'hardware-diagram'
+  | 'storybook-scene'
+  | 'stickman-skit'
+  | 'kinetic-typography'
+  | 'data-infographic'
+  | 'timeline-steps'
+  | 'split-comparison';
+
+export type SceneLocation =
+  | 'studio'
+  | 'forest'
+  | 'village'
+  | 'palace'
+  | 'night-sky'
+  | 'space'
+  | 'ocean'
+  | 'cyber-grid'
+  | 'minimal-stage';
+
 export type CharacterPose =
   | 'sitting-desk'
   | 'standing-explain'
@@ -13,7 +36,12 @@ export type CharacterPose =
   | 'holding-tablet'
   | 'holding-book'
   | 'thinking'
-  | 'waving-cta';
+  | 'waving-cta'
+  | 'walking'
+  | 'running'
+  | 'pointing-board'
+  | 'shocked'
+  | 'celebrating';
 
 export type CharacterExpression =
   | 'neutral'
@@ -43,6 +71,90 @@ export type ScenePropType =
   | 'chip-blueprint'
   | 'lantern'
   | 'capsule-icons';
+
+export type DiagramPreset = 'ram-flow' | 'ai-pipeline' | 'system-flow' | 'custom-nodes';
+
+export interface DiagramNode {
+  id: string;
+  label: string;
+  sublabel?: string;
+  icon?: 'cpu' | 'ram' | 'ssd' | 'database' | 'server' | 'user' | 'sparkles' | 'bolt' | 'globe' | 'box';
+  color?: string;
+  highlight?: boolean;
+  progress?: number; // 0..100 fill bar inside node
+}
+
+export interface DiagramConfig {
+  preset: DiagramPreset;
+  title: string;
+  subtitle?: string;
+  nodes?: DiagramNode[];
+  speedLabel?: string;
+  activeFlowText?: string;
+}
+
+export interface InfographicItem {
+  label: string;
+  value: number;
+  displayValue: string;
+  color?: string;
+}
+
+export interface InfographicConfig {
+  chartType: 'bars' | 'rings' | 'metric-hero';
+  title: string;
+  subtitle?: string;
+  unit?: string;
+  items: InfographicItem[];
+}
+
+export interface TimelineStep {
+  stepLabel: string;
+  title: string;
+  detail?: string;
+  highlight?: boolean;
+}
+
+export interface TimelineConfig {
+  title: string;
+  steps: TimelineStep[];
+}
+
+export interface SplitComparisonConfig {
+  title: string;
+  leftTitle: string;
+  leftStatus?: 'bad' | 'good' | 'neutral';
+  leftPoints: string[];
+  rightTitle: string;
+  rightStatus?: 'bad' | 'good' | 'neutral';
+  rightPoints: string[];
+}
+
+export interface KineticConfig {
+  kicker?: string;
+  lines: string[];
+  highlightWord?: string;
+  subtext?: string;
+  icon?: 'bolt' | 'brain' | 'cpu' | 'sparkles' | 'book' | 'rocket' | 'shield' | 'flame';
+}
+
+export interface StickmanSkitConfig {
+  mode: 'solo' | 'duo';
+  prop?: 'whiteboard' | 'thought-bubble' | 'laptop' | 'book' | 'trophy' | 'none';
+  boardTitle?: string;
+  boardPoints?: string[];
+  bubbleText?: string;
+  partnerPose?: CharacterPose;
+  partnerBubble?: string;
+}
+
+export interface StorySceneConfig {
+  chapterLabel?: string;
+  captionTitle: string;
+  narrativeBeat?: string;
+  weather?: 'none' | 'fireflies' | 'stars' | 'rain' | 'sparkles' | 'petals';
+  mood?: 'bright' | 'sunset' | 'night' | 'mystic';
+}
 
 export interface CharacterConfig {
   name: string;
@@ -85,17 +197,17 @@ export interface ThemePalette {
 export interface VoicePreset {
   provider: 'edge-tts' | 'minimax' | 'cartesia' | 'elevenlabs' | 'openai';
   voiceId: string;
-  rate: string; // e.g., "+5%", "-2%"
-  pitch: string; // e.g., "+2Hz", "+0Hz"
+  rate: string;
+  pitch: string;
   styleNotes: string;
 }
 
 export interface AccountProfile {
   id: string;
-  handle: string; // e.g. "@faktadimensi"
+  handle: string;
   displayName: string;
   niche: string;
-  logoMark: string; // Short 1-2 letter badge or SVG icon key
+  logoMark: string;
   environment: EnvironmentPreset;
   toneOfVoice: string;
   hookFormula: string;
@@ -107,8 +219,8 @@ export interface AccountProfile {
 
 export interface CaptionWord {
   word: string;
-  start: number; // seconds
-  end: number; // seconds
+  start: number;
+  end: number;
 }
 
 export interface SceneCardItem {
@@ -129,16 +241,27 @@ export interface SceneCardData {
 
 export interface StoryboardScene {
   id: string;
-  topicPill: string; // Top-center pill text e.g. "ANALISIS FAKTA"
-  topicBadge?: string; // Right side of top pill e.g. "60 DETIK"
+  topicPill: string;
+  topicBadge?: string;
   startSec: number;
   endSec: number;
   narration: string;
+  narrationSpoken?: string;
+  template?: SceneTemplate; // Defaults to 'host-explainer'
+  characterMode?: CharacterMode; // Overrides storyboard.characterMode
+  location?: SceneLocation; // Dynamic world/backdrop per scene
   pose: CharacterPose;
   expression: CharacterExpression;
   prop: ScenePropType;
   cameraPreset?: 'center' | 'left-focus' | 'close-up' | 'wide';
   card?: SceneCardData;
+  diagram?: DiagramConfig;
+  infographic?: InfographicConfig;
+  timeline?: TimelineConfig;
+  comparison?: SplitComparisonConfig;
+  kinetic?: KineticConfig;
+  stickmanSkit?: StickmanSkitConfig;
+  story?: StorySceneConfig;
 }
 
 export interface EpisodeStoryboard {
@@ -150,7 +273,11 @@ export interface EpisodeStoryboard {
   fps: number;
   width: number;
   height: number;
+  characterMode?: CharacterMode; // Default cast mode for episode ('voxel'|'stickman'|'none')
+  defaultTemplate?: SceneTemplate;
   bgmMood?: 'curious' | 'upbeat' | 'tech' | 'warm' | 'pop';
+  sfxEnabled?: boolean;
+  bgmEnabled?: boolean;
   scenes: StoryboardScene[];
 }
 

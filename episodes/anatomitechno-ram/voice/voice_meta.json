@@ -1,0 +1,8 @@
+{
+  "mode": "manual-upload",
+  "alignmentMethod": "per-scene-clips+ffmpeg-silencedetect+proportional",
+  "clipCount": 5,
+  "durationSec": 43.629,
+  "wordCount": 101,
+  "audioFile": "voice/vo.mp3"
+}

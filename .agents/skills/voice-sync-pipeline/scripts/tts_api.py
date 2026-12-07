@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Optional API-based Voice Over generator supporting MiniMax, Cartesia, ElevenLabs,
-and OpenAI TTS. Reads API keys from environment variables, generates voice/vo.mp3,
-and passes it to sync_manual_vo.py for exact script alignment & captions.json.
+Expressive API-based Voice Over generator supporting MiniMax, Cartesia,
+ElevenLabs, and OpenAI (gpt-4o-mini-tts). Automatically loads keys from .env if
+present, synthesizes per scene with emotion matching storyboard expression,
+merges with snappy pauses, and runs sync_manual_vo.py for exact caption alignment.
 """
 
 import argparse
@@ -10,9 +11,21 @@ import json
 import os
 import subprocess
 import sys
-import urllib.request
 import urllib.error
+import urllib.request
 from pathlib import Path
+
+
+def load_dotenv(repo_root: Path) -> None:
+    env_file = repo_root / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
 def post_json(url: str, headers: dict, payload: dict) -> bytes:
@@ -26,10 +39,31 @@ def post_json(url: str, headers: dict, payload: dict) -> bytes:
         raise RuntimeError(f"HTTP {e.code} from {url}: {body}") from e
 
 
+def expression_to_instruction(expression: str) -> str:
+    mapping = {
+        "amazed": "Speak Indonesian naturally like an energetic creator, sounding genuinely surprised and emphatic.",
+        "happy": "Speak Indonesian warmly, brightly, and conversationally with an inviting smile in your voice.",
+        "thinking": "Speak Indonesian thoughtfully and inquisitively, as if inviting the viewer to pause and ponder.",
+        "serious": "Speak Indonesian clearly, confidently, and punchily with firm emphasis on key numbers.",
+        "neutral": "Speak Indonesian casually and naturally like a young storyteller talking to a friend.",
+    }
+    return mapping.get(expression, mapping["neutral"])
+
+
+def expression_to_minimax_emotion(expression: str) -> str:
+    return {
+        "amazed": "surprised",
+        "happy": "happy",
+        "thinking": "neutral",
+        "serious": "neutral",
+        "neutral": "happy",
+    }.get(expression, "happy")
+
+
 def synth_elevenlabs(text: str, voice_id: str, out_path: Path) -> None:
     api_key = os.environ.get("ELEVENLABS_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing ELEVENLABS_API_KEY environment variable.")
+        raise RuntimeError("Missing ELEVENLABS_API_KEY (set in environment or .env).")
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
     audio_bytes = post_json(
         url,
@@ -41,16 +75,21 @@ def synth_elevenlabs(text: str, voice_id: str, out_path: Path) -> None:
         payload={
             "text": text,
             "model_id": "eleven_multilingual_v2",
-            "voice_settings": {"stability": 0.5, "similarity_boost": 0.78},
+            "voice_settings": {
+                "stability": 0.36,
+                "similarity_boost": 0.80,
+                "style": 0.55,
+                "use_speaker_boost": True,
+            },
         },
     )
     out_path.write_bytes(audio_bytes)
 
 
-def synth_openai(text: str, voice_id: str, out_path: Path) -> None:
+def synth_openai(text: str, voice_id: str, expression: str, out_path: Path) -> None:
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing OPENAI_API_KEY environment variable.")
+        raise RuntimeError("Missing OPENAI_API_KEY (set in environment or .env).")
     audio_bytes = post_json(
         "https://api.openai.com/v1/audio/speech",
         headers={
@@ -60,7 +99,8 @@ def synth_openai(text: str, voice_id: str, out_path: Path) -> None:
         payload={
             "model": "gpt-4o-mini-tts",
             "input": text,
-            "voice": voice_id or "alloy",
+            "voice": voice_id or "coral",
+            "instructions": expression_to_instruction(expression),
             "response_format": "mp3",
         },
     )
@@ -70,7 +110,7 @@ def synth_openai(text: str, voice_id: str, out_path: Path) -> None:
 def synth_cartesia(text: str, voice_id: str, out_path: Path) -> None:
     api_key = os.environ.get("CARTESIA_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing CARTESIA_API_KEY environment variable.")
+        raise RuntimeError("Missing CARTESIA_API_KEY (set in environment or .env).")
     audio_bytes = post_json(
         "https://api.cartesia.ai/tts/bytes",
         headers={
@@ -79,7 +119,7 @@ def synth_cartesia(text: str, voice_id: str, out_path: Path) -> None:
             "Content-Type": "application/json",
         },
         payload={
-            "model_id": "sonic-multilingual",
+            "model_id": "sonic-2",
             "transcript": text,
             "voice": {"mode": "id", "id": voice_id},
             "output_format": {
@@ -92,11 +132,11 @@ def synth_cartesia(text: str, voice_id: str, out_path: Path) -> None:
     out_path.write_bytes(audio_bytes)
 
 
-def synth_minimax(text: str, voice_id: str, out_path: Path) -> None:
+def synth_minimax(text: str, voice_id: str, expression: str, out_path: Path) -> None:
     api_key = os.environ.get("MINIMAX_API_KEY")
     group_id = os.environ.get("MINIMAX_GROUP_ID", "")
     if not api_key:
-        raise RuntimeError("Missing MINIMAX_API_KEY environment variable.")
+        raise RuntimeError("Missing MINIMAX_API_KEY (set in environment or .env).")
     url = f"https://api.minimax.chat/v1/t2a_v2?GroupId={group_id}" if group_id else "https://api.minimax.chat/v1/t2a_v2"
     raw = post_json(
         url,
@@ -108,7 +148,13 @@ def synth_minimax(text: str, voice_id: str, out_path: Path) -> None:
             "model": "speech-02-hd",
             "text": text,
             "stream": False,
-            "voice_setting": {"voice_id": voice_id, "speed": 1.0, "vol": 1.0, "pitch": 0},
+            "voice_setting": {
+                "voice_id": voice_id,
+                "speed": 1.04,
+                "vol": 1.0,
+                "pitch": 0,
+                "emotion": expression_to_minimax_emotion(expression),
+            },
             "audio_setting": {"sample_rate": 32000, "bitrate": 128000, "format": "mp3"},
         },
     )
@@ -120,28 +166,57 @@ def synth_minimax(text: str, voice_id: str, out_path: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="API TTS Voice Over Generator")
+    parser = argparse.ArgumentParser(description="Expressive API TTS Voice Over Generator")
     parser.add_argument("--episode", required=True)
     parser.add_argument("--provider", required=True, choices=["elevenlabs", "openai", "cartesia", "minimax"])
     parser.add_argument("--voice-id", required=True)
     args = parser.parse_args()
 
     episode_dir = Path(args.episode).resolve()
+    load_dotenv(episode_dir.parent.parent)
     storyboard = json.loads((episode_dir / "storyboard.json").read_text(encoding="utf-8"))
-    full_script = " ... ".join(s["narration"].strip() for s in storyboard["scenes"])
 
     voice_dir = episode_dir / "voice"
-    voice_dir.mkdir(parents=True, exist_ok=True)
-    raw_mp3 = voice_dir / "api_raw.mp3"
+    tmp_dir = voice_dir / "_tmp_api"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.provider == "elevenlabs":
-        synth_elevenlabs(full_script, args.voice_id, raw_mp3)
-    elif args.provider == "openai":
-        synth_openai(full_script, args.voice_id, raw_mp3)
-    elif args.provider == "cartesia":
-        synth_cartesia(full_script, args.voice_id, raw_mp3)
-    elif args.provider == "minimax":
-        synth_minimax(full_script, args.voice_id, raw_mp3)
+    scene_files: list[Path] = []
+    for idx, scene in enumerate(storyboard["scenes"]):
+        text = (scene.get("narrationSpoken") or scene["narration"]).strip()
+        expr = scene.get("expression", "neutral")
+        seg = tmp_dir / f"scene_{idx+1:02d}.mp3"
+
+        if args.provider == "elevenlabs":
+            synth_elevenlabs(text, args.voice_id, seg)
+        elif args.provider == "openai":
+            synth_openai(text, args.voice_id, expr, seg)
+        elif args.provider == "cartesia":
+            synth_cartesia(text, args.voice_id, seg)
+        elif args.provider == "minimax":
+            synth_minimax(text, args.voice_id, expr, seg)
+        scene_files.append(seg)
+
+    # Concatenate scene audios with short 0.16s silence gap
+    sil = tmp_dir / "sil.mp3"
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.16", "-q:a", "4", str(sil)],
+        check=True,
+        capture_output=True,
+    )
+    concat_txt = tmp_dir / "concat.txt"
+    lines = []
+    for idx, sf in enumerate(scene_files):
+        lines.append(f"file '{str(sf.resolve()).replace(chr(92), '/')}'")
+        if idx < len(scene_files) - 1:
+            lines.append(f"file '{str(sil.resolve()).replace(chr(92), '/')}'")
+    concat_txt.write_text("\n".join(lines), encoding="utf-8")
+
+    raw_mp3 = voice_dir / "api_raw.mp3"
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-ar", "44100", "-ac", "1", "-b:a", "192k", str(raw_mp3)],
+        check=True,
+        capture_output=True,
+    )
 
     sync_script = Path(__file__).with_name("sync_manual_vo.py")
     subprocess.run(

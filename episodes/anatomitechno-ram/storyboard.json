@@ -1,0 +1,163 @@
+{
+  "episodeId": "anatomitechno-ram",
+  "accountId": "anatomitechno",
+  "title": "Cara Kerja RAM Tanpa Orang (Anatomi Techno)",
+  "hook": "Kenapa perangkat dengan RAM besar terasa jauh lebih ngebut, padahal prosesornya sama?",
+  "cta": "Mau dibedah komponen teknologi apa lagi? Komen di bawah dan follow Anatomi Techno!",
+  "characterMode": "none",
+  "defaultTemplate": "hardware-diagram",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "ram-scene-1",
+      "topicPill": "BEDAH KOMPONEN: RAM",
+      "topicBadge": "HOOK",
+      "template": "kinetic-typography",
+      "characterMode": "none",
+      "location": "cyber-grid",
+      "startSec": 0.0,
+      "endSec": 5.332,
+      "narration": "Pernah kepikiran gak — kenapa HP atau laptop dengan RAM besar kerasa jauh lebih ngebut?",
+      "pose": "standing-explain",
+      "expression": "amazed",
+      "prop": "none",
+      "kinetic": {
+        "kicker": "ANATOMI HARDWARE",
+        "lines": [
+          "Kenapa RAM Besar",
+          "Bikin Perangkat",
+          "Jauh Lebih Ngebut?"
+        ],
+        "highlightWord": "Jauh Lebih Ngebut?",
+        "subtext": "Bukan cuma soal penyimpanan — ini cara kerjanya di balik layar.",
+        "icon": "cpu"
+      }
+    },
+    {
+      "id": "ram-scene-2",
+      "topicPill": "MEKANISME DATA KILAT",
+      "topicBadge": "CPU ↔ RAM",
+      "template": "hardware-diagram",
+      "characterMode": "none",
+      "location": "cyber-grid",
+      "startSec": 5.332,
+      "endSec": 15.78,
+      "narration": "Bayangkan SSD itu gudang arsip, sedangkan RAM adalah meja kerja! Saat kamu buka aplikasi, datanya dipindah dulu ke RAM biar CPU bisa ngolahnya dalam hitungan nanodetik.",
+      "pose": "standing-explain",
+      "expression": "neutral",
+      "prop": "none",
+      "diagram": {
+        "preset": "ram-flow",
+        "title": "Alur Data: SSD → RAM → CPU",
+        "subtitle": "RAM menyimpan data aktif agar CPU tidak menunggu lama",
+        "speedLabel": "⚡ ~100 GB/detik",
+        "activeFlowText": "Menampung aplikasi & tab yang sedang terbuka"
+      }
+    },
+    {
+      "id": "ram-scene-3",
+      "topicPill": "PERBANDINGAN KECEPATAN",
+      "topicBadge": "BENCHMARK",
+      "template": "data-infographic",
+      "characterMode": "none",
+      "location": "cyber-grid",
+      "startSec": 15.78,
+      "endSec": 22.693,
+      "narration": "Soalnya, kecepatan baca RAM itu puluhan kali lipat lebih kencang dibanding SSD, apalagi harddisk lama!",
+      "pose": "standing-explain",
+      "expression": "amazed",
+      "prop": "none",
+      "infographic": {
+        "chartType": "bars",
+        "title": "Kecepatan Transfer Memori",
+        "subtitle": "Perbandingan rata-rata bandwidth baca data",
+        "items": [
+          {
+            "label": "Harddisk (HDD)",
+            "value": 8,
+            "displayValue": "~150 MB/s",
+            "color": "#94A3B8"
+          },
+          {
+            "label": "SSD NVMe",
+            "value": 32,
+            "displayValue": "~7.000 MB/s",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "RAM DDR5",
+            "value": 98,
+            "displayValue": "~64.000 MB/s",
+            "color": "#10B981"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ram-scene-4",
+      "topicPill": "EFEK MULTITASKING",
+      "topicBadge": "RAM VS LAG",
+      "template": "split-comparison",
+      "characterMode": "none",
+      "location": "cyber-grid",
+      "startSec": 22.693,
+      "endSec": 33.353,
+      "narration": "Kalau kapasitas RAM kekecilan, meja kerjanya penuh! Akibatnya sistem harus bolak-balik ambil data ke SSD, dan di situlah layar mulai patah-patah.",
+      "pose": "standing-explain",
+      "expression": "serious",
+      "prop": "none",
+      "comparison": {
+        "title": "Saat Banyak Aplikasi Dibuka",
+        "leftTitle": "RAM Kekecilan (Penuh)",
+        "leftStatus": "bad",
+        "leftPoints": [
+          "Data terpaksa antre & pindah ke SSD (Swap)",
+          "Pindah antar aplikasi terasa patah-patah"
+        ],
+        "rightTitle": "RAM Cukup Lega",
+        "rightStatus": "good",
+        "rightPoints": [
+          "Semua data aktif siap di meja kerja",
+          "Multitasking & rendering berjalan mulus"
+        ]
+      }
+    },
+    {
+      "id": "ram-scene-5",
+      "topicPill": "RINGKASAN TEKNIS",
+      "topicBadge": "3 FAKTA RAM",
+      "template": "timeline-steps",
+      "characterMode": "none",
+      "location": "cyber-grid",
+      "startSec": 33.353,
+      "endSec": 43.978,
+      "narration": "Jadi intinya: RAM menyimpan data sementara, sifatnya hilang saat daya mati, dan makin lega RAM-nya makin lancar multitasking kamu! Mau dibedah komponen apa lagi?",
+      "pose": "waving-cta",
+      "expression": "happy",
+      "prop": "none",
+      "timeline": {
+        "title": "3 Fakta Inti Tentang RAM",
+        "steps": [
+          {
+            "stepLabel": "POIN 01",
+            "title": "Memori Kerja Sementara",
+            "detail": "Menyimpan data aplikasi yang sedang berjalan"
+          },
+          {
+            "stepLabel": "POIN 02",
+            "title": "Volatile (Hilang Saat Mati)",
+            "detail": "Berbeda dengan SSD yang menyimpan data permanen"
+          },
+          {
+            "stepLabel": "POIN 03",
+            "title": "Follow @anatomitechno",
+            "detail": "Komen komponen teknologi apa lagi yang mau dibedah!",
+            "highlight": true
+          }
+        ]
+      }
+    }
+  ]
+}

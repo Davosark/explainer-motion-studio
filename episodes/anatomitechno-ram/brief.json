@@ -1,0 +1,13 @@
+{
+  "episodeId": "anatomitechno-ram",
+  "accountId": "anatomitechno",
+  "idea": "Penjelasan cara kerja RAM pada komputer/HP tanpa muncul orang, fokus ke mekanisme RAM vs SSD vs CPU",
+  "createdAt": "2026-12-07T10:43:00.000Z",
+  "checkpoints": {
+    "ide": "done",
+    "naskahStoryboard": "done",
+    "voiceOver": "awaiting-approval",
+    "render3d": "done"
+  },
+  "outputVideo": "episodes\\anatomitechno-ram\\output\\anatomitechno-ram.mp4"
+}

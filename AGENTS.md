@@ -13,10 +13,10 @@ Setiap kali user meminta pembuatan video baru (cukup dari 1 ide/perintah singkat
    - Identifikasi akun target (`faktadimensi`, `nalarmuda`, `anatomitechno`, `suaradongengkita`, `kapsulpintar`, atau akun lain di `accounts/registry.json`).
    - Buat folder episode baru dengan `new_episode.mjs`.
 
-2. **CHECK-UP 2 — Naskah & Storyboard (BERHENTI & TUNGGU PERSETUJUAN)**
+2. **CHECK-UP 2 — Naskah & Storyboard Bergambar (BERHENTI & TUNGGU PERSETUJUAN)**
    - Tulis naskah lengkap + `storyboard.json` sesuai gaya bahasa & karakter konsisten akun.
-   - Sajikan naskah & ringkasan storyboard per scene kepada user.
-   - **WAJIB BERHENTI**: Jangan buat voice over dan jangan render sebelum user menyatakan **SETUJU** pada naskah & storyboard, serta memilih opsi Voice Over (AI atau Upload Manual).
+   - **WAJIB generate Storyboard Bergambar** otomatis dengan `generate_storyboard_sheet.mjs` (`output/storyboard_sheet.png`) dan tampilkan/tautkan hasilnya bersama ringkasan naskah per scene kepada user.
+   - **WAJIB BERHENTI**: Jangan buat voice over dan jangan render MP4 sebelum user menyatakan **SETUJU** pada naskah & storyboard bergambar, serta memilih opsi Voice Over (AI atau Upload Manual).
 
 3. **CHECK-UP 3 — Voice Over AI / Upload Manual (BERHENTI & TUNGGU PERSETUJUAN)**
    - Jika AI: jalankan `tts_edge.py` (atau `tts_api.py` sesuai pilihan).

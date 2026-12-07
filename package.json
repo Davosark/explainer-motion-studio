@@ -5,6 +5,7 @@
   "description": "Multi-account 3D Voxel Motion Graphics Explainer Studio with 4-Checkpoint Pipeline",
   "scripts": {
     "studio": "npx remotion studio src/index.ts",
+    "storyboard-sheet": "node .agents/skills/render-3d-explainer/scripts/generate_storyboard_sheet.mjs",
     "render": "node .agents/skills/render-3d-explainer/scripts/render_episode.mjs",
     "new-episode": "node .agents/skills/render-3d-explainer/scripts/new_episode.mjs",
     "new-account": "node .agents/skills/account-theme-manager/scripts/create_account.mjs",

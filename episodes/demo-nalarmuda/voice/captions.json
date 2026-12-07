@@ -1,252 +1,267 @@
 [
   {
     "word": "Beli",
-    "start": 0.11,
-    "end": 0.314
+    "start": 0.0,
+    "end": 0.136
   },
   {
     "word": "kopi",
-    "start": 0.314,
-    "end": 0.543
+    "start": 0.136,
+    "end": 0.458
   },
   {
     "word": "tiga",
-    "start": 0.543,
-    "end": 0.759
+    "start": 0.458,
+    "end": 0.703
   },
   {
     "word": "puluh",
-    "start": 0.759,
-    "end": 0.927
+    "start": 0.703,
+    "end": 0.909
   },
   {
     "word": "lima",
-    "start": 0.927,
-    "end": 1.096
+    "start": 0.909,
+    "end": 1.102
   },
   {
     "word": "ribu",
-    "start": 1.096,
-    "end": 1.252
-  },
-  {
-    "word": "rupiah",
-    "start": 1.252,
-    "end": 1.612
+    "start": 1.102,
+    "end": 1.322
   },
   {
     "word": "tiap",
-    "start": 1.613,
-    "end": 1.817
+    "start": 1.322,
+    "end": 1.579
   },
   {
     "word": "hari",
-    "start": 1.817,
-    "end": 1.985
+    "start": 1.579,
+    "end": 2.056
   },
   {
     "word": "kelihatannya",
-    "start": 1.985,
-    "end": 2.478
+    "start": 3.023,
+    "end": 3.462
   },
   {
     "word": "sepele",
-    "start": 2.478,
-    "end": 2.766
+    "start": 3.462,
+    "end": 3.781
   },
   {
     "word": "banget",
-    "start": 2.766,
-    "end": 3.247
+    "start": 3.781,
+    "end": 4.295
   },
   {
-    "word": "tapi",
-    "start": 3.499,
-    "end": 3.74
+    "word": "kan",
+    "start": 4.528,
+    "end": 4.908
+  },
+  {
+    "word": "Tapi",
+    "start": 5.88,
+    "end": 6.021
   },
   {
     "word": "coba",
-    "start": 3.74,
-    "end": 3.992
+    "start": 6.022,
+    "end": 6.298
+  },
+  {
+    "word": "deh",
+    "start": 6.298,
+    "end": 6.429
   },
   {
     "word": "kita",
-    "start": 3.992,
-    "end": 4.161
+    "start": 6.429,
+    "end": 6.585
   },
   {
     "word": "hitung",
-    "start": 4.161,
-    "end": 4.641
+    "start": 6.585,
+    "end": 7.079
   },
   {
     "word": "Kalau",
-    "start": 5.838,
-    "end": 6.03
+    "start": 8.081,
+    "end": 8.229
   },
   {
     "word": "dikali",
-    "start": 6.03,
-    "end": 6.319
+    "start": 8.229,
+    "end": 8.55
   },
   {
     "word": "tiga",
-    "start": 6.319,
-    "end": 6.523
+    "start": 8.55,
+    "end": 8.768
   },
   {
     "word": "ratus",
-    "start": 6.523,
-    "end": 6.74
+    "start": 8.768,
+    "end": 9.032
   },
   {
     "word": "enam",
-    "start": 6.74,
-    "end": 6.908
+    "start": 9.032,
+    "end": 9.204
   },
   {
     "word": "puluh",
-    "start": 6.908,
-    "end": 7.052
+    "start": 9.204,
+    "end": 9.365
   },
   {
     "word": "lima",
-    "start": 7.052,
-    "end": 7.22
+    "start": 9.365,
+    "end": 9.525
   },
   {
     "word": "hari",
-    "start": 7.22,
-    "end": 7.677
+    "start": 9.525,
+    "end": 9.961
   },
   {
     "word": "totalnya",
-    "start": 7.977,
-    "end": 8.398
+    "start": 10.826,
+    "end": 11.115
   },
   {
     "word": "langsung",
-    "start": 8.398,
-    "end": 8.711
+    "start": 11.115,
+    "end": 11.403
   },
   {
     "word": "tembus",
-    "start": 8.711,
-    "end": 8.999
+    "start": 11.403,
+    "end": 11.657
   },
   {
     "word": "dua",
-    "start": 8.999,
-    "end": 9.131
+    "start": 11.657,
+    "end": 11.779
   },
   {
     "word": "belas",
-    "start": 9.131,
-    "end": 9.36
+    "start": 11.779,
+    "end": 12.011
   },
   {
     "word": "koma",
-    "start": 9.36,
-    "end": 9.54
+    "start": 12.011,
+    "end": 12.177
   },
   {
     "word": "tujuh",
-    "start": 9.54,
-    "end": 9.804
+    "start": 12.177,
+    "end": 12.421
   },
   {
     "word": "juta",
-    "start": 9.804,
-    "end": 10.021
+    "start": 12.421,
+    "end": 12.62
   },
   {
     "word": "rupiah",
-    "start": 10.021,
-    "end": 10.273
+    "start": 12.62,
+    "end": 12.852
   },
   {
     "word": "setahun",
-    "start": 10.273,
-    "end": 10.838
+    "start": 12.852,
+    "end": 13.372
   },
   {
     "word": "Bukan",
-    "start": 12.046,
-    "end": 12.31
+    "start": 14.304,
+    "end": 14.486
   },
   {
     "word": "berarti",
-    "start": 12.31,
-    "end": 12.647
+    "start": 14.486,
+    "end": 14.823
   },
   {
     "word": "gak",
-    "start": 12.647,
-    "end": 12.767
+    "start": 14.823,
+    "end": 14.947
   },
   {
     "word": "boleh",
-    "start": 12.767,
-    "end": 12.972
+    "start": 14.947,
+    "end": 15.127
   },
   {
     "word": "ngopi",
-    "start": 12.972,
-    "end": 13.464
+    "start": 15.127,
+    "end": 15.6
   },
   {
-    "word": "tapi",
-    "start": 13.741,
-    "end": 13.969
+    "word": "Tapi",
+    "start": 16.49,
+    "end": 16.606
   },
   {
     "word": "sadar",
-    "start": 13.969,
-    "end": 14.21
+    "start": 16.606,
+    "end": 16.851
   },
   {
     "word": "angka",
-    "start": 14.21,
-    "end": 14.438
+    "start": 16.851,
+    "end": 17.108
   },
   {
     "word": "bikin",
-    "start": 14.438,
-    "end": 14.654
+    "start": 17.108,
+    "end": 17.319
   },
   {
     "word": "lo",
-    "start": 14.654,
-    "end": 14.738
+    "start": 17.319,
+    "end": 17.412
   },
   {
     "word": "bebas",
-    "start": 14.738,
-    "end": 15.087
+    "start": 17.412,
+    "end": 17.774
   },
   {
     "word": "pilih",
-    "start": 15.087,
-    "end": 15.291
+    "start": 17.774,
+    "end": 17.996
   },
   {
     "word": "mana",
-    "start": 15.291,
-    "end": 15.532
+    "start": 17.996,
+    "end": 18.23
   },
   {
     "word": "yang",
-    "start": 15.532,
-    "end": 15.664
+    "start": 18.23,
+    "end": 18.37
   },
   {
     "word": "prioritas",
-    "start": 15.664,
-    "end": 16.337
+    "start": 18.37,
+    "end": 19.048
   },
   {
-    "word": "Setuju",
-    "start": 17.142,
-    "end": 17.887
+    "word": "Gimana",
+    "start": 19.97,
+    "end": 20.274
+  },
+  {
+    "word": "menurut",
+    "start": 20.274,
+    "end": 20.595
+  },
+  {
+    "word": "lo",
+    "start": 20.595,
+    "end": 20.916
   }
 ]

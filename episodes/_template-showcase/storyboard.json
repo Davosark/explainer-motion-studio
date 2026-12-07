@@ -1,0 +1,140 @@
+{
+  "episodeId": "_template-showcase",
+  "accountId": "suaradongengkita",
+  "title": "Showcase Semua Template Motion",
+  "hook": "Showcase template",
+  "cta": "Selesai",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "sc-stickman",
+      "topicPill": "TEMPLATE: STICKMAN SKIT",
+      "topicBadge": "DUO",
+      "template": "stickman-skit",
+      "characterMode": "stickman",
+      "location": "minimal-stage",
+      "startSec": 0,
+      "endSec": 3.5,
+      "narration": "Ini template stickman duo dengan papan tulis!",
+      "pose": "pointing-board",
+      "expression": "happy",
+      "prop": "none",
+      "stickmanSkit": {
+        "mode": "duo",
+        "prop": "whiteboard",
+        "boardTitle": "Kenapa Stickman Efektif?",
+        "boardPoints": ["Visual bersih & ekspresif", "Bisa solo atau dialog berdua", "Cocok untuk sketsa & edukasi"],
+        "partnerPose": "thinking",
+        "partnerBubble": "Oh gitu ya?!"
+      }
+    },
+    {
+      "id": "sc-forest",
+      "topicPill": "TEMPLATE: DONGENG (HUTAN)",
+      "topicBadge": "BAB 1",
+      "template": "storybook-scene",
+      "characterMode": "stickman",
+      "location": "forest",
+      "startSec": 3.5,
+      "endSec": 7,
+      "narration": "Di tengah hutan hijau yang tenang...",
+      "pose": "walking",
+      "expression": "neutral",
+      "prop": "none",
+      "story": {
+        "chapterLabel": "BAB 1 • HUTAN RIMBA",
+        "captionTitle": "Pengembara Memasuki Hutan Ajaib",
+        "narrativeBeat": "Latar otomatis berubah mengikuti alur cerita"
+      }
+    },
+    {
+      "id": "sc-palace",
+      "topicPill": "TEMPLATE: DONGENG (ISTANA)",
+      "topicBadge": "BAB 2",
+      "template": "storybook-scene",
+      "characterMode": "stickman",
+      "location": "palace",
+      "startSec": 7,
+      "endSec": 10.5,
+      "narration": "Akhirnya ia tiba di istana kerajaan yang megah!",
+      "pose": "celebrating",
+      "expression": "amazed",
+      "prop": "none",
+      "story": {
+        "chapterLabel": "BAB 2 • ISTANA KERAJAAN",
+        "captionTitle": "Gerbang Istana Terbuka Lebar",
+        "narrativeBeat": "Pilar, karpet merah & lentera berganti mulus"
+      }
+    },
+    {
+      "id": "sc-ram",
+      "topicPill": "TEMPLATE: HARDWARE DIAGRAM",
+      "topicBadge": "NO PERSON",
+      "template": "hardware-diagram",
+      "characterMode": "none",
+      "location": "cyber-grid",
+      "startSec": 10.5,
+      "endSec": 14,
+      "narration": "Penjelasan RAM tanpa orang!",
+      "pose": "standing-explain",
+      "expression": "neutral",
+      "prop": "none",
+      "diagram": {
+        "preset": "ram-flow",
+        "title": "Cara Kerja RAM Komputer",
+        "subtitle": "Jembatan kilat antara SSD dan CPU",
+        "speedLabel": "⚡ 100 GB/detik",
+        "activeFlowText": "Menampung data aplikasi yang sedang aktif"
+      }
+    },
+    {
+      "id": "sc-infographic",
+      "topicPill": "TEMPLATE: DATA INFOGRAPHIC",
+      "topicBadge": "GRAFIK",
+      "template": "data-infographic",
+      "characterMode": "none",
+      "location": "minimal-stage",
+      "startSec": 14,
+      "endSec": 17.5,
+      "narration": "Perbandingan kecepatan memori!",
+      "pose": "standing-explain",
+      "expression": "neutral",
+      "prop": "none",
+      "infographic": {
+        "chartType": "bars",
+        "title": "Perbandingan Kecepatan Baca",
+        "subtitle": "Semakin tinggi, semakin responsif",
+        "items": [
+          { "label": "Harddisk (HDD)", "value": 15, "displayValue": "150 MB/s", "color": "#94A3B8" },
+          { "label": "NVMe SSD", "value": 45, "displayValue": "7.000 MB/s", "color": "#3B82F6" },
+          { "label": "RAM DDR5", "value": 98, "displayValue": "64.000 MB/s", "color": "#10B981" }
+        ]
+      }
+    },
+    {
+      "id": "sc-compare",
+      "topicPill": "TEMPLATE: SPLIT COMPARISON",
+      "topicBadge": "VS",
+      "template": "split-comparison",
+      "characterMode": "none",
+      "location": "minimal-stage",
+      "startSec": 17.5,
+      "endSec": 21,
+      "narration": "RAM kecil vs RAM cukup!",
+      "pose": "standing-explain",
+      "expression": "neutral",
+      "prop": "none",
+      "comparison": {
+        "title": "Dampak Kapasitas RAM",
+        "leftTitle": "RAM Terlalu Kecil (4 GB)",
+        "leftStatus": "bad",
+        "leftPoints": ["Multitasking patah-patah", "Data bolak-balik ke SSD yang lambat"],
+        "rightTitle": "RAM Lega (16 GB+)",
+        "rightStatus": "good",
+        "rightPoints": ["Pindah aplikasi super mulus", "CPU langsung olah data tanpa antre"]
+      }
+    }
+  ]
+}

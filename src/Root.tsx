@@ -1,6 +1,10 @@
 import React from 'react';
 import { Composition, type CalculateMetadataFunction } from 'remotion';
 import { ExplainerComposition } from './compositions/ExplainerComposition';
+import {
+  StoryboardSheetComposition,
+  type StoryboardSheetProps,
+} from './compositions/StoryboardSheetComposition';
 import { ACCOUNT_PRESETS, getAccountPreset } from './accounts/loader';
 import type { ExplainerCompositionProps } from './types/schema';
 
@@ -102,6 +106,22 @@ export const RemotionRoot: React.FC = () => {
           audioSrc: null,
           bgmSrc: null,
         }}
+      />
+      {/* Visual Storyboard Sheet (Check-Up 2) */}
+      <Composition
+        id="StoryboardSheet"
+        component={StoryboardSheetComposition}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1280}
+        defaultProps={
+          {
+            account: getAccountPreset('nalarmuda'),
+            storyboard: DEFAULT_STORYBOARD,
+            sceneThumbPaths: [],
+          } satisfies StoryboardSheetProps
+        }
       />
       {/* Quick preview compositions for each of the 5 accounts */}
       {Object.values(ACCOUNT_PRESETS).map((acc) => (

@@ -43,20 +43,33 @@ kendali penuh di setiap tahap penting.
 ---
 
 ### CHECK-UP 2: Naskah & Storyboard (TITIK HENTI #1)
-1. Susun naskah berdurasi ideal **35–60 detik** (~90–145 kata) sesuai persona akun:
+1. Pilih gaya visual & campuran template terbaik untuk ide user (baca [storyboard-schema.md](./references/storyboard-schema.md)):
+   - **Explainer Teknis / Diagram Tanpa Orang** (mis. cara kerja RAM, CPU, AI): gunakan `characterMode: "none"` + kombinasi template `kinetic-typography`, `hardware-diagram`, `split-comparison`, dan `data-infographic` dengan `location: "cyber-grid"`.
+   - **Dongeng / Cerita Berubah Tempat** (mis. `suaradongengkita`): gunakan template `storybook-scene` dengan `location` yang **berubah-ubah tiap scene** (`village` → `forest` → `palace` → `night-sky`) + `characterMode: "stickman"` atau `"voxel"`.
+   - **Sketsa / Logika / Micro-learning**: gunakan `stickman-skit` (solo/duo), `host-explainer` (`voxel`), `timeline-steps`, dan `data-infographic`.
+2. Susun naskah berdurasi ideal **35–60 detik** (~90–145 kata) sesuai persona akun:
+   - **Gaya Bahasa Lisan & Ekspresif**: Tulis kalimat pendek seperti orang ngobrol di kamera (hindari gaya bahasa buku yang kaku/datar). Gunakan tanda baca ekspresif (`!`, `?`, `—`, `...`) dan variasikan `expression` tiap scene (`amazed`, `happy`, `thinking`, `serious`) agar intonasi Voice Over AI terdengar hidup.
    - **Scene 1 (Hook, 0–5 detik)**: Kalimat pembuka kuat sesuai `hookFormula`.
    - **Scene 2–5 (Isi Terstruktur)**: 2–4 scene penjelasan padat dengan analogi/angka/langkah.
    - **Scene Terakhir (CTA, ~5 detik)**: Penutup interaktif sesuai `ctaFormula`.
-2. Susun file `episodes/<episode_id>/storyboard.json` mengikuti schema di
+3. Susun file `episodes/<episode_id>/storyboard.json` mengikuti schema di
    [storyboard-schema.md](./references/storyboard-schema.md).
-3. Tampilkan ringkasan **Naskah Lengkap + Tabel Storyboard per Scene** kepada user secara rapi:
+4. **WAJIB langsung buat Storyboard Bergambar** setelah `storyboard.json` selesai:
+   ```powershell
+   node .agents/skills/render-3d-explainer/scripts/generate_storyboard_sheet.mjs --episode episodes/<episode_id>
+   ```
+   Ini menghasilkan `episodes/<episode_id>/output/storyboard_sheet.png` berisi panel visual tiap scene lengkap dengan narasi dan catatan adegan (gunakan `read_file` untuk memeriksa hasilnya). *(Opsional: jika user meminta ilustrasi gaya komik konsep, boleh ditambah via subagent `image-generator`).*
+5. Tampilkan **Storyboard Bergambar** + ringkasan **Naskah Lengkap & Tabel Storyboard per Scene** kepada user secara rapi:
    - Nomor & judul scene (`topicPill`)
    - Teks narasi Voice Over
    - Pose & ekspresi karakter 3D
-   - Properti 3D & teks kartu UI on-screen
-4. **BERHENTI DI SINI.** Akhiri respons dengan pertanyaan konfirmasi:
+   - Properti 3D & teks kartu UI on-screen + catatan SFX/BGM otomatis
+6. **BERHENTI DI SINI.** Akhiri respons dengan pertanyaan konfirmasi:
    - Apakah naskah & storyboard sudah **SETUJU**, atau ada bagian yang ingin direvisi?
-   - Setelah setuju, apakah untuk tahap berikutnya ingin **Voice Over AI otomatis** (Edge TTS / API) atau **Upload Voice Manual**?
+   - Setelah setuju, ingin pakai mode suara yang mana:
+     1. **AI Gratis Ekspresif** (`Edge TTS` dengan variasi intonasi per ekspresi)
+     2. **AI Natural/Clone via API** (`MiniMax` / `ElevenLabs` / `Cartesia` / `OpenAI`)
+     3. **Upload Voice Manual** (rekam suara sendiri — paling otentik!)
 
 ---
 

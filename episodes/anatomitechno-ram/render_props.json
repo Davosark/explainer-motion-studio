@@ -1,0 +1,728 @@
+{
+  "account": {
+    "id": "anatomitechno",
+    "handle": "@anatomitechno",
+    "displayName": "Anatomi Techno",
+    "niche": "Bedah Teknologi, AI, Gadget, Software & Cara Kerja Sistem",
+    "logoMark": "AT",
+    "environment": "cyber-workshop",
+    "toneOfVoice": "Terstruktur, teknis tapi mudah dicerna (analogi visual), step-by-step, objektif & modern.",
+    "hookFormula": "Bongkar cara kerja atau mitos di balik teknologi populer dalam 1 kalimat tajam.",
+    "ctaFormula": "Mau dibedah teknologi apa lagi berikutnya? Komen di bawah & follow Anatomi Techno!",
+    "palette": {
+      "bgPrimary": "#EEF2FF",
+      "bgSecondary": "#E0E7FF",
+      "wallColor": "#E2E8F0",
+      "wallAccent": "#3B82F6",
+      "deskColor": "#CBD5E1",
+      "floorColor": "#CBD5E1",
+      "cardBg": "rgba(255, 255, 255, 0.96)",
+      "cardBorder": "#3B82F6",
+      "textPrimary": "#0F172A",
+      "textSecondary": "#475569",
+      "accentPrimary": "#2563EB",
+      "accentSecondary": "#10B981",
+      "captionBg": "#FFFFFF",
+      "captionText": "#0F172A",
+      "captionHighlightBg": "#60A5FA",
+      "captionHighlightText": "#FFFFFF",
+      "badgeBg": "#2563EB",
+      "badgeText": "#FFFFFF"
+    },
+    "character": {
+      "name": "Teno",
+      "skinColor": "#F2C6A5",
+      "hairColor": "#111827",
+      "hairStyle": "tech-cut",
+      "outfitColor": "#1E293B",
+      "outfitAccent": "#10B981",
+      "pantsColor": "#0F172A",
+      "shoeColor": "#3B82F6",
+      "eyeColor": "#0F172A",
+      "facialHair": "light-stubble",
+      "glasses": "square",
+      "accessory": "headset",
+      "accessoryColor": "#3B82F6",
+      "blushColor": "#FDA4AF"
+    },
+    "voice": {
+      "provider": "edge-tts",
+      "voiceId": "id-ID-ArdiNeural",
+      "rate": "+5%",
+      "pitch": "-1Hz",
+      "styleNotes": "Jelas, terstruktur, penekanan pada kata kunci teknis dan tahapan."
+    }
+  },
+  "storyboard": {
+    "episodeId": "anatomitechno-ram",
+    "accountId": "anatomitechno",
+    "title": "Cara Kerja RAM Tanpa Orang (Anatomi Techno)",
+    "hook": "Kenapa perangkat dengan RAM besar terasa jauh lebih ngebut, padahal prosesornya sama?",
+    "cta": "Mau dibedah komponen teknologi apa lagi? Komen di bawah dan follow Anatomi Techno!",
+    "characterMode": "none",
+    "defaultTemplate": "hardware-diagram",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "scenes": [
+      {
+        "id": "ram-scene-1",
+        "topicPill": "BEDAH KOMPONEN: RAM",
+        "topicBadge": "HOOK",
+        "template": "kinetic-typography",
+        "characterMode": "none",
+        "location": "cyber-grid",
+        "startSec": 0,
+        "endSec": 5.332,
+        "narration": "Pernah kepikiran gak — kenapa HP atau laptop dengan RAM besar kerasa jauh lebih ngebut?",
+        "pose": "standing-explain",
+        "expression": "amazed",
+        "prop": "none",
+        "kinetic": {
+          "kicker": "ANATOMI HARDWARE",
+          "lines": [
+            "Kenapa RAM Besar",
+            "Bikin Perangkat",
+            "Jauh Lebih Ngebut?"
+          ],
+          "highlightWord": "Jauh Lebih Ngebut?",
+          "subtext": "Bukan cuma soal penyimpanan — ini cara kerjanya di balik layar.",
+          "icon": "cpu"
+        }
+      },
+      {
+        "id": "ram-scene-2",
+        "topicPill": "MEKANISME DATA KILAT",
+        "topicBadge": "CPU ↔ RAM",
+        "template": "hardware-diagram",
+        "characterMode": "none",
+        "location": "cyber-grid",
+        "startSec": 5.332,
+        "endSec": 15.78,
+        "narration": "Bayangkan SSD itu gudang arsip, sedangkan RAM adalah meja kerja! Saat kamu buka aplikasi, datanya dipindah dulu ke RAM biar CPU bisa ngolahnya dalam hitungan nanodetik.",
+        "pose": "standing-explain",
+        "expression": "neutral",
+        "prop": "none",
+        "diagram": {
+          "preset": "ram-flow",
+          "title": "Alur Data: SSD → RAM → CPU",
+          "subtitle": "RAM menyimpan data aktif agar CPU tidak menunggu lama",
+          "speedLabel": "⚡ ~100 GB/detik",
+          "activeFlowText": "Menampung aplikasi & tab yang sedang terbuka"
+        }
+      },
+      {
+        "id": "ram-scene-3",
+        "topicPill": "PERBANDINGAN KECEPATAN",
+        "topicBadge": "BENCHMARK",
+        "template": "data-infographic",
+        "characterMode": "none",
+        "location": "cyber-grid",
+        "startSec": 15.78,
+        "endSec": 22.693,
+        "narration": "Soalnya, kecepatan baca RAM itu puluhan kali lipat lebih kencang dibanding SSD, apalagi harddisk lama!",
+        "pose": "standing-explain",
+        "expression": "amazed",
+        "prop": "none",
+        "infographic": {
+          "chartType": "bars",
+          "title": "Kecepatan Transfer Memori",
+          "subtitle": "Perbandingan rata-rata bandwidth baca data",
+          "items": [
+            {
+              "label": "Harddisk (HDD)",
+              "value": 8,
+              "displayValue": "~150 MB/s",
+              "color": "#94A3B8"
+            },
+            {
+              "label": "SSD NVMe",
+              "value": 32,
+              "displayValue": "~7.000 MB/s",
+              "color": "#38BDF8"
+            },
+            {
+              "label": "RAM DDR5",
+              "value": 98,
+              "displayValue": "~64.000 MB/s",
+              "color": "#10B981"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ram-scene-4",
+        "topicPill": "EFEK MULTITASKING",
+        "topicBadge": "RAM VS LAG",
+        "template": "split-comparison",
+        "characterMode": "none",
+        "location": "cyber-grid",
+        "startSec": 22.693,
+        "endSec": 33.353,
+        "narration": "Kalau kapasitas RAM kekecilan, meja kerjanya penuh! Akibatnya sistem harus bolak-balik ambil data ke SSD, dan di situlah layar mulai patah-patah.",
+        "pose": "standing-explain",
+        "expression": "serious",
+        "prop": "none",
+        "comparison": {
+          "title": "Saat Banyak Aplikasi Dibuka",
+          "leftTitle": "RAM Kekecilan (Penuh)",
+          "leftStatus": "bad",
+          "leftPoints": [
+            "Data terpaksa antre & pindah ke SSD (Swap)",
+            "Pindah antar aplikasi terasa patah-patah"
+          ],
+          "rightTitle": "RAM Cukup Lega",
+          "rightStatus": "good",
+          "rightPoints": [
+            "Semua data aktif siap di meja kerja",
+            "Multitasking & rendering berjalan mulus"
+          ]
+        }
+      },
+      {
+        "id": "ram-scene-5",
+        "topicPill": "RINGKASAN TEKNIS",
+        "topicBadge": "3 FAKTA RAM",
+        "template": "timeline-steps",
+        "characterMode": "none",
+        "location": "cyber-grid",
+        "startSec": 33.353,
+        "endSec": 43.978,
+        "narration": "Jadi intinya: RAM menyimpan data sementara, sifatnya hilang saat daya mati, dan makin lega RAM-nya makin lancar multitasking kamu! Mau dibedah komponen apa lagi?",
+        "pose": "waving-cta",
+        "expression": "happy",
+        "prop": "none",
+        "timeline": {
+          "title": "3 Fakta Inti Tentang RAM",
+          "steps": [
+            {
+              "stepLabel": "POIN 01",
+              "title": "Memori Kerja Sementara",
+              "detail": "Menyimpan data aplikasi yang sedang berjalan"
+            },
+            {
+              "stepLabel": "POIN 02",
+              "title": "Volatile (Hilang Saat Mati)",
+              "detail": "Berbeda dengan SSD yang menyimpan data permanen"
+            },
+            {
+              "stepLabel": "POIN 03",
+              "title": "Follow @anatomitechno",
+              "detail": "Komen komponen teknologi apa lagi yang mau dibedah!",
+              "highlight": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "captions": [
+    {
+      "word": "Pernah",
+      "start": 0,
+      "end": 0.414
+    },
+    {
+      "word": "kepikiran",
+      "start": 0.429,
+      "end": 1.058
+    },
+    {
+      "word": "gak",
+      "start": 1.073,
+      "end": 1.273
+    },
+    {
+      "word": "—",
+      "start": 1.288,
+      "end": 1.344
+    },
+    {
+      "word": "kenapa",
+      "start": 1.359,
+      "end": 1.774
+    },
+    {
+      "word": "HP",
+      "start": 1.789,
+      "end": 1.917
+    },
+    {
+      "word": "atau",
+      "start": 1.932,
+      "end": 2.203
+    },
+    {
+      "word": "laptop",
+      "start": 2.218,
+      "end": 2.632
+    },
+    {
+      "word": "dengan",
+      "start": 2.647,
+      "end": 3.062
+    },
+    {
+      "word": "RAM",
+      "start": 3.077,
+      "end": 3.276
+    },
+    {
+      "word": "besar",
+      "start": 3.291,
+      "end": 3.634
+    },
+    {
+      "word": "kerasa",
+      "start": 3.649,
+      "end": 4.063
+    },
+    {
+      "word": "jauh",
+      "start": 4.078,
+      "end": 4.35
+    },
+    {
+      "word": "lebih",
+      "start": 4.365,
+      "end": 4.707
+    },
+    {
+      "word": "ngebut?",
+      "start": 4.722,
+      "end": 5.137
+    },
+    {
+      "word": "Bayangkan",
+      "start": 5.332,
+      "end": 5.982
+    },
+    {
+      "word": "SSD",
+      "start": 5.997,
+      "end": 6.203
+    },
+    {
+      "word": "itu",
+      "start": 6.218,
+      "end": 6.425
+    },
+    {
+      "word": "gudang",
+      "start": 6.44,
+      "end": 6.868
+    },
+    {
+      "word": "arsip,",
+      "start": 6.883,
+      "end": 7.238
+    },
+    {
+      "word": "sedangkan",
+      "start": 7.253,
+      "end": 7.903
+    },
+    {
+      "word": "RAM",
+      "start": 7.918,
+      "end": 8.124
+    },
+    {
+      "word": "adalah",
+      "start": 8.139,
+      "end": 8.567
+    },
+    {
+      "word": "meja",
+      "start": 8.582,
+      "end": 8.863
+    },
+    {
+      "word": "kerja!",
+      "start": 8.878,
+      "end": 9.232
+    },
+    {
+      "word": "Saat",
+      "start": 9.247,
+      "end": 9.528
+    },
+    {
+      "word": "kamu",
+      "start": 9.543,
+      "end": 9.823
+    },
+    {
+      "word": "buka",
+      "start": 9.838,
+      "end": 10.119
+    },
+    {
+      "word": "aplikasi,",
+      "start": 10.134,
+      "end": 10.71
+    },
+    {
+      "word": "datanya",
+      "start": 10.725,
+      "end": 11.227
+    },
+    {
+      "word": "dipindah",
+      "start": 11.242,
+      "end": 11.818
+    },
+    {
+      "word": "dulu",
+      "start": 11.833,
+      "end": 12.113
+    },
+    {
+      "word": "ke",
+      "start": 12.128,
+      "end": 12.261
+    },
+    {
+      "word": "RAM",
+      "start": 12.276,
+      "end": 12.483
+    },
+    {
+      "word": "biar",
+      "start": 12.498,
+      "end": 12.778
+    },
+    {
+      "word": "CPU",
+      "start": 12.793,
+      "end": 13
+    },
+    {
+      "word": "bisa",
+      "start": 13.015,
+      "end": 13.295
+    },
+    {
+      "word": "ngolahnya",
+      "start": 13.31,
+      "end": 13.96
+    },
+    {
+      "word": "dalam",
+      "start": 13.975,
+      "end": 14.33
+    },
+    {
+      "word": "hitungan",
+      "start": 14.345,
+      "end": 14.921
+    },
+    {
+      "word": "nanodetik.",
+      "start": 14.936,
+      "end": 15.585
+    },
+    {
+      "word": "Soalnya,",
+      "start": 15.78,
+      "end": 16.32
+    },
+    {
+      "word": "kecepatan",
+      "start": 16.335,
+      "end": 17.032
+    },
+    {
+      "word": "baca",
+      "start": 17.047,
+      "end": 17.349
+    },
+    {
+      "word": "RAM",
+      "start": 17.364,
+      "end": 17.587
+    },
+    {
+      "word": "itu",
+      "start": 17.602,
+      "end": 17.825
+    },
+    {
+      "word": "puluhan",
+      "start": 17.84,
+      "end": 18.379
+    },
+    {
+      "word": "kali",
+      "start": 18.394,
+      "end": 18.696
+    },
+    {
+      "word": "lipat",
+      "start": 18.711,
+      "end": 19.092
+    },
+    {
+      "word": "lebih",
+      "start": 19.107,
+      "end": 19.488
+    },
+    {
+      "word": "kencang",
+      "start": 19.503,
+      "end": 20.043
+    },
+    {
+      "word": "dibanding",
+      "start": 20.058,
+      "end": 20.756
+    },
+    {
+      "word": "SSD,",
+      "start": 20.771,
+      "end": 20.993
+    },
+    {
+      "word": "apalagi",
+      "start": 21.008,
+      "end": 21.548
+    },
+    {
+      "word": "harddisk",
+      "start": 21.563,
+      "end": 22.181
+    },
+    {
+      "word": "lama!",
+      "start": 22.196,
+      "end": 22.261
+    },
+    {
+      "word": "Kalau",
+      "start": 22.693,
+      "end": 23.118
+    },
+    {
+      "word": "kapasitas",
+      "start": 23.133,
+      "end": 23.911
+    },
+    {
+      "word": "RAM",
+      "start": 23.926,
+      "end": 24.175
+    },
+    {
+      "word": "kekecilan,",
+      "start": 24.19,
+      "end": 24.968
+    },
+    {
+      "word": "meja",
+      "start": 24.983,
+      "end": 25.32
+    },
+    {
+      "word": "kerjanya",
+      "start": 25.335,
+      "end": 26.025
+    },
+    {
+      "word": "penuh!",
+      "start": 26.04,
+      "end": 26.465
+    },
+    {
+      "word": "Akibatnya",
+      "start": 26.48,
+      "end": 27.257
+    },
+    {
+      "word": "sistem",
+      "start": 27.272,
+      "end": 27.786
+    },
+    {
+      "word": "harus",
+      "start": 27.801,
+      "end": 28.226
+    },
+    {
+      "word": "bolak-balik",
+      "start": 28.241,
+      "end": 29.107
+    },
+    {
+      "word": "ambil",
+      "start": 29.122,
+      "end": 29.547
+    },
+    {
+      "word": "data",
+      "start": 29.562,
+      "end": 29.899
+    },
+    {
+      "word": "ke",
+      "start": 29.914,
+      "end": 30.076
+    },
+    {
+      "word": "SSD,",
+      "start": 30.091,
+      "end": 30.34
+    },
+    {
+      "word": "dan",
+      "start": 30.355,
+      "end": 30.604
+    },
+    {
+      "word": "di",
+      "start": 30.619,
+      "end": 30.78
+    },
+    {
+      "word": "situlah",
+      "start": 30.795,
+      "end": 31.397
+    },
+    {
+      "word": "layar",
+      "start": 31.412,
+      "end": 31.837
+    },
+    {
+      "word": "mulai",
+      "start": 31.852,
+      "end": 32.277
+    },
+    {
+      "word": "patah-patah.",
+      "start": 32.292,
+      "end": 33.158
+    },
+    {
+      "word": "Jadi",
+      "start": 33.353,
+      "end": 33.649
+    },
+    {
+      "word": "intinya:",
+      "start": 33.664,
+      "end": 34.194
+    },
+    {
+      "word": "RAM",
+      "start": 34.209,
+      "end": 34.428
+    },
+    {
+      "word": "menyimpan",
+      "start": 34.443,
+      "end": 35.128
+    },
+    {
+      "word": "data",
+      "start": 35.143,
+      "end": 35.44
+    },
+    {
+      "word": "sementara,",
+      "start": 35.455,
+      "end": 36.14
+    },
+    {
+      "word": "sifatnya",
+      "start": 36.155,
+      "end": 36.763
+    },
+    {
+      "word": "hilang",
+      "start": 36.778,
+      "end": 37.23
+    },
+    {
+      "word": "saat",
+      "start": 37.245,
+      "end": 37.542
+    },
+    {
+      "word": "daya",
+      "start": 37.557,
+      "end": 37.853
+    },
+    {
+      "word": "mati,",
+      "start": 37.868,
+      "end": 38.164
+    },
+    {
+      "word": "dan",
+      "start": 38.179,
+      "end": 38.398
+    },
+    {
+      "word": "makin",
+      "start": 38.413,
+      "end": 38.787
+    },
+    {
+      "word": "lega",
+      "start": 38.802,
+      "end": 39.098
+    },
+    {
+      "word": "RAM-nya",
+      "start": 39.113,
+      "end": 39.566
+    },
+    {
+      "word": "makin",
+      "start": 39.581,
+      "end": 39.955
+    },
+    {
+      "word": "lancar",
+      "start": 39.97,
+      "end": 40.422
+    },
+    {
+      "word": "multitasking",
+      "start": 40.437,
+      "end": 41.356
+    },
+    {
+      "word": "kamu!",
+      "start": 41.371,
+      "end": 41.667
+    },
+    {
+      "word": "Mau",
+      "start": 41.682,
+      "end": 41.901
+    },
+    {
+      "word": "dibedah",
+      "start": 41.916,
+      "end": 42.446
+    },
+    {
+      "word": "komponen",
+      "start": 42.461,
+      "end": 43.068
+    },
+    {
+      "word": "apa",
+      "start": 43.083,
+      "end": 43.302
+    },
+    {
+      "word": "lagi?",
+      "start": 43.317,
+      "end": 43.613
+    }
+  ],
+  "audioSrc": "_active/vo.mp3",
+  "bgmSrc": null
+}

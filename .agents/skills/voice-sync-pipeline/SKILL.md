@@ -11,22 +11,24 @@ description: >-
 
 Skill ini menangani **Check-Up 3** setelah user menyetujui Naskah & Storyboard.
 
-## Opsi A: AI Voice Over Gratis (Edge TTS — Default)
-Menghasilkan suara per scene, menyatukan dengan jeda natural, menormalisasi loudness
-(`-16 LUFS`), menghasilkan `voice/captions.json` kata-per-kata dari `WordBoundary`,
-dan otomatis memperbarui `startSec`/`endSec` di `storyboard.json`.
+## Opsi A: AI Voice Over Gratis Mode Ekspresif (Edge TTS — Default)
+Memecah narasi per frasa/tanda baca (`!`, `?`, `—`, `...`), memodulasi kecepatan &
+pitch otomatis sesuai `expression` tiap scene (`amazed`, `happy`, `thinking`, `serious`),
+menghilangkan jeda mati, menerapkan EQ vokal hangat + normalisasi (`-15 LUFS`),
+dan menghasilkan `voice/captions.json` serta auto-sync `storyboard.json`.
 
 ```powershell
 python .agents/skills/voice-sync-pipeline/scripts/tts_edge.py --episode episodes/<episode_id>
 ```
 
-Suara Indonesia bawaan Edge TTS:
-- `id-ID-ArdiNeural` (Pria, natural & tegas)
-- `id-ID-GadisNeural` (Wanita, hangat & jernih)
+Tips agar hasil Edge TTS tidak datar:
+- Gunakan tanda tanya `?`, tanda seru `!`, dan jeda `—` di `narration`.
+- Variasikan `expression` di tiap scene (`amazed` / `happy` / `thinking` / `serious`).
 
-## Opsi B: AI Voice Over via API (MiniMax / Cartesia / ElevenLabs / OpenAI)
-Pastikan API key tersedia di environment variable (`MINIMAX_API_KEY`, `CARTESIA_API_KEY`,
-`ELEVENLABS_API_KEY`, atau `OPENAI_API_KEY`), lalu jalankan:
+## Opsi B: AI Voice Over Ultra-Natural via API (MiniMax / ElevenLabs / OpenAI / Cartesia)
+Direkomendasikan jika ingin emosi & intonasi paling manusiawi atau voice cloning.
+Simpan API key di file `.env` (`MINIMAX_API_KEY`, `ELEVENLABS_API_KEY`,
+`OPENAI_API_KEY`, atau `CARTESIA_API_KEY`), lalu jalankan:
 
 ```powershell
 python .agents/skills/voice-sync-pipeline/scripts/tts_api.py --episode episodes/<episode_id> --provider minimax --voice-id <id>

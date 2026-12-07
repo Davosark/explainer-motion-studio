@@ -50,6 +50,16 @@ const captions = fs.existsSync(captionsPath)
 const activePublicDir = path.join(root, 'public', '_active');
 fs.mkdirSync(activePublicDir, { recursive: true });
 
+// Ensure SFX/BGM pack exists in public/sfx/
+const sfxDir = path.join(root, 'public', 'sfx');
+if (!fs.existsSync(path.join(sfxDir, 'pop.wav'))) {
+  const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+  const genScript = path.join(root, '.agents', 'skills', 'render-3d-explainer', 'scripts', 'generate_sfx_pack.py');
+  if (fs.existsSync(genScript)) {
+    execFileSync(pyBin, [genScript], { cwd: root, stdio: 'inherit' });
+  }
+}
+
 let audioSrc = null;
 const voMp3 = path.join(epDir, 'voice', 'vo.mp3');
 const voWav = path.join(epDir, 'voice', 'vo.wav');
@@ -61,12 +71,19 @@ if (fs.existsSync(voMp3)) {
   audioSrc = '_active/vo.wav';
 }
 
+let bgmSrc = null;
+const customBgm = path.join(epDir, 'voice', 'bgm.mp3');
+if (fs.existsSync(customBgm)) {
+  fs.copyFileSync(customBgm, path.join(activePublicDir, 'bgm.mp3'));
+  bgmSrc = '_active/bgm.mp3';
+}
+
 const renderProps = {
   account,
   storyboard,
   captions,
   audioSrc,
-  bgmSrc: null,
+  bgmSrc,
 };
 
 const propsPath = path.join(epDir, 'render_props.json');
