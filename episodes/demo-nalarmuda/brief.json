@@ -1,0 +1,13 @@
+{
+  "episodeId": "demo-nalarmuda",
+  "accountId": "nalarmuda",
+  "idea": "Kenapa beli kopi Rp35 ribu tiap hari terasa ringan, tapi di akhir tahun tembus Rp12 juta?",
+  "createdAt": "2026-12-04T09:35:00.000Z",
+  "checkpoints": {
+    "ide": "done",
+    "naskahStoryboard": "done",
+    "voiceOver": "pending",
+    "render3d": "done"
+  },
+  "outputVideo": "episodes\\demo-nalarmuda\\output\\demo-nalarmuda.mp4"
+}

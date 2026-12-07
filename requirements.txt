@@ -1,0 +1,3 @@
+edge-tts>=7.0.0
+# Optional (for higher-accuracy local forced-alignment on manual voice uploads):
+# faster-whisper>=1.0.0

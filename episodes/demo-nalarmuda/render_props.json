@@ -1,0 +1,389 @@
+{
+  "account": {
+    "id": "nalarmuda",
+    "handle": "@nalarmuda",
+    "displayName": "Nalar Muda",
+    "niche": "Logika Kritis, Psikologi, Finansial & Self-Growth Anak Muda",
+    "logoMark": "NM",
+    "environment": "warm-studio",
+    "toneOfVoice": "Conversational cerdas (gue/lo atau kita), rasional, membongkar mitos dengan hitung-hitungan atau logika nyata, hangat & relatable.",
+    "hookFormula": "Pernyataan kontroversial ringan atau perbandingan biaya/nilai yang bikin penonton langsung relate.",
+    "ctaFormula": "Menurut lo gimana, masuk akal gak? Tulis pendapat lo di kolom komentar!",
+    "palette": {
+      "bgPrimary": "#F5F2EB",
+      "bgSecondary": "#EAE4D7",
+      "wallColor": "#ECE6DA",
+      "wallAccent": "#C89B6E",
+      "deskColor": "#D6B28D",
+      "floorColor": "#DDD6C7",
+      "cardBg": "rgba(255, 255, 255, 0.96)",
+      "cardBorder": "#E2E8F0",
+      "textPrimary": "#0F172A",
+      "textSecondary": "#475569",
+      "accentPrimary": "#2563EB",
+      "accentSecondary": "#F59E0B",
+      "captionBg": "#FFFFFF",
+      "captionText": "#0F172A",
+      "captionHighlightBg": "#FACC15",
+      "captionHighlightText": "#0F172A",
+      "badgeBg": "#1E3A8A",
+      "badgeText": "#FFFFFF"
+    },
+    "character": {
+      "name": "Bima Nalar",
+      "skinColor": "#F3C19D",
+      "hairColor": "#271C19",
+      "hairStyle": "neat",
+      "outfitColor": "#1E3A5F",
+      "outfitAccent": "#38BDF8",
+      "pantsColor": "#334155",
+      "shoeColor": "#2DD4BF",
+      "eyeColor": "#111827",
+      "facialHair": "goatee-mustache",
+      "glasses": "none",
+      "accessory": "none",
+      "accessoryColor": "#F59E0B",
+      "blushColor": "#FDA4AF"
+    },
+    "voice": {
+      "provider": "edge-tts",
+      "voiceId": "id-ID-ArdiNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "styleNotes": "Santai seperti ngobrol dengan teman, tegas di angka dan kesimpulan."
+    }
+  },
+  "storyboard": {
+    "episodeId": "demo-nalarmuda",
+    "accountId": "nalarmuda",
+    "title": "Efek Kopi Rp35 Ribu per Hari",
+    "hook": "Kopi Rp35 ribu sehari itu murah banget... atau cuma kelihatannya aja?",
+    "cta": "Menurut lo worth it gak? Komen di bawah dan follow Nalar Muda!",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "scenes": [
+      {
+        "id": "scene-1",
+        "topicPill": "ANALISIS PENGELUARAN HARIAN",
+        "topicBadge": "Rp35 RB",
+        "startSec": 0,
+        "endSec": 5.728,
+        "narration": "Beli kopi tiga puluh lima ribu rupiah tiap hari kelihatannya sepele banget, tapi coba kita hitung.",
+        "pose": "sitting-desk",
+        "expression": "thinking",
+        "prop": "laptop",
+        "card": {
+          "type": "title-hook",
+          "kicker": "EFEK LATTE FACTOR",
+          "title": "Kopi Rp35 Ribu/Hari:",
+          "subtitle": "SEPELE ATAU BONCOS?"
+        }
+      },
+      {
+        "id": "scene-2",
+        "topicPill": "HITUNGAN SETAHUN PENUH",
+        "topicBadge": "Rp12,7 JUTA",
+        "startSec": 5.728,
+        "endSec": 11.936,
+        "narration": "Kalau dikali tiga ratus enam puluh lima hari, totalnya langsung tembus dua belas koma tujuh juta rupiah setahun!",
+        "pose": "standing-explain",
+        "expression": "amazed",
+        "prop": "bar-chart",
+        "card": {
+          "type": "checklist",
+          "title": "Simulasi Pengeluaran",
+          "badgeRight": "1 TAHUN",
+          "items": [
+            {
+              "label": "Per Hari",
+              "value": "Rp35.000",
+              "status": "info"
+            },
+            {
+              "label": "Per Bulan (30 Hari)",
+              "value": "Rp1,05 Jt",
+              "status": "info"
+            },
+            {
+              "label": "Per Tahun (365 Hari)",
+              "value": "Rp12,77 Jt",
+              "status": "highlight"
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene-3",
+        "topicPill": "KESIMPULAN LOGIS",
+        "topicBadge": "ATUR PORSI",
+        "startSec": 11.936,
+        "endSec": 19.154,
+        "narration": "Bukan berarti gak boleh ngopi, tapi sadar angka bikin lo bebas pilih mana yang prioritas. Setuju?",
+        "pose": "waving-cta",
+        "expression": "happy",
+        "prop": "tv-screen",
+        "card": {
+          "type": "title-hook",
+          "kicker": "KESIMPULAN",
+          "title": "Boleh Ngopi, Asal Sadar Angka!",
+          "subtitle": "FOLLOW @NALARMUDA"
+        }
+      }
+    ]
+  },
+  "captions": [
+    {
+      "word": "Beli",
+      "start": 0.11,
+      "end": 0.314
+    },
+    {
+      "word": "kopi",
+      "start": 0.314,
+      "end": 0.543
+    },
+    {
+      "word": "tiga",
+      "start": 0.543,
+      "end": 0.759
+    },
+    {
+      "word": "puluh",
+      "start": 0.759,
+      "end": 0.927
+    },
+    {
+      "word": "lima",
+      "start": 0.927,
+      "end": 1.096
+    },
+    {
+      "word": "ribu",
+      "start": 1.096,
+      "end": 1.252
+    },
+    {
+      "word": "rupiah",
+      "start": 1.252,
+      "end": 1.612
+    },
+    {
+      "word": "tiap",
+      "start": 1.613,
+      "end": 1.817
+    },
+    {
+      "word": "hari",
+      "start": 1.817,
+      "end": 1.985
+    },
+    {
+      "word": "kelihatannya",
+      "start": 1.985,
+      "end": 2.478
+    },
+    {
+      "word": "sepele",
+      "start": 2.478,
+      "end": 2.766
+    },
+    {
+      "word": "banget",
+      "start": 2.766,
+      "end": 3.247
+    },
+    {
+      "word": "tapi",
+      "start": 3.499,
+      "end": 3.74
+    },
+    {
+      "word": "coba",
+      "start": 3.74,
+      "end": 3.992
+    },
+    {
+      "word": "kita",
+      "start": 3.992,
+      "end": 4.161
+    },
+    {
+      "word": "hitung",
+      "start": 4.161,
+      "end": 4.641
+    },
+    {
+      "word": "Kalau",
+      "start": 5.838,
+      "end": 6.03
+    },
+    {
+      "word": "dikali",
+      "start": 6.03,
+      "end": 6.319
+    },
+    {
+      "word": "tiga",
+      "start": 6.319,
+      "end": 6.523
+    },
+    {
+      "word": "ratus",
+      "start": 6.523,
+      "end": 6.74
+    },
+    {
+      "word": "enam",
+      "start": 6.74,
+      "end": 6.908
+    },
+    {
+      "word": "puluh",
+      "start": 6.908,
+      "end": 7.052
+    },
+    {
+      "word": "lima",
+      "start": 7.052,
+      "end": 7.22
+    },
+    {
+      "word": "hari",
+      "start": 7.22,
+      "end": 7.677
+    },
+    {
+      "word": "totalnya",
+      "start": 7.977,
+      "end": 8.398
+    },
+    {
+      "word": "langsung",
+      "start": 8.398,
+      "end": 8.711
+    },
+    {
+      "word": "tembus",
+      "start": 8.711,
+      "end": 8.999
+    },
+    {
+      "word": "dua",
+      "start": 8.999,
+      "end": 9.131
+    },
+    {
+      "word": "belas",
+      "start": 9.131,
+      "end": 9.36
+    },
+    {
+      "word": "koma",
+      "start": 9.36,
+      "end": 9.54
+    },
+    {
+      "word": "tujuh",
+      "start": 9.54,
+      "end": 9.804
+    },
+    {
+      "word": "juta",
+      "start": 9.804,
+      "end": 10.021
+    },
+    {
+      "word": "rupiah",
+      "start": 10.021,
+      "end": 10.273
+    },
+    {
+      "word": "setahun",
+      "start": 10.273,
+      "end": 10.838
+    },
+    {
+      "word": "Bukan",
+      "start": 12.046,
+      "end": 12.31
+    },
+    {
+      "word": "berarti",
+      "start": 12.31,
+      "end": 12.647
+    },
+    {
+      "word": "gak",
+      "start": 12.647,
+      "end": 12.767
+    },
+    {
+      "word": "boleh",
+      "start": 12.767,
+      "end": 12.972
+    },
+    {
+      "word": "ngopi",
+      "start": 12.972,
+      "end": 13.464
+    },
+    {
+      "word": "tapi",
+      "start": 13.741,
+      "end": 13.969
+    },
+    {
+      "word": "sadar",
+      "start": 13.969,
+      "end": 14.21
+    },
+    {
+      "word": "angka",
+      "start": 14.21,
+      "end": 14.438
+    },
+    {
+      "word": "bikin",
+      "start": 14.438,
+      "end": 14.654
+    },
+    {
+      "word": "lo",
+      "start": 14.654,
+      "end": 14.738
+    },
+    {
+      "word": "bebas",
+      "start": 14.738,
+      "end": 15.087
+    },
+    {
+      "word": "pilih",
+      "start": 15.087,
+      "end": 15.291
+    },
+    {
+      "word": "mana",
+      "start": 15.291,
+      "end": 15.532
+    },
+    {
+      "word": "yang",
+      "start": 15.532,
+      "end": 15.664
+    },
+    {
+      "word": "prioritas",
+      "start": 15.664,
+      "end": 16.337
+    },
+    {
+      "word": "Setuju",
+      "start": 17.142,
+      "end": 17.887
+    }
+  ],
+  "audioSrc": "_active/vo.mp3",
+  "bgmSrc": null
+}

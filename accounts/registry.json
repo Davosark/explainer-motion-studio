@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "accounts": [
+    {
+      "id": "faktadimensi",
+      "handle": "@faktadimensi",
+      "displayName": "Fakta Dimensi",
+      "niche": "Fakta Unik, Sains, Fenomena Alam & Misteri Ruang/Waktu",
+      "configPath": "accounts/faktadimensi/account.json"
+    },
+    {
+      "id": "nalarmuda",
+      "handle": "@nalarmuda",
+      "displayName": "Nalar Muda",
+      "niche": "Logika Kritis, Psikologi, Finansial & Self-Growth",
+      "configPath": "accounts/nalarmuda/account.json"
+    },
+    {
+      "id": "anatomitechno",
+      "handle": "@anatomitechno",
+      "displayName": "Anatomi Techno",
+      "niche": "Bedah Teknologi, AI, Software & Cara Kerja Sistem",
+      "configPath": "accounts/anatomitechno/account.json"
+    },
+    {
+      "id": "suaradongengkita",
+      "handle": "@suaradongengkita",
+      "displayName": "Suara Dongeng Kita",
+      "niche": "Dongeng Moral, Cerita Rakyat & Kisah Inspiratif",
+      "configPath": "accounts/suaradongengkita/account.json"
+    },
+    {
+      "id": "kapsulpintar",
+      "handle": "@kapsulpintar",
+      "displayName": "Kapsul Pintar",
+      "niche": "Micro-learning 60 Detik, Tips Praktis & Edukasi Ringkas",
+      "configPath": "accounts/kapsulpintar/account.json"
+    }
+  ]
+}

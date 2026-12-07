@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+episodes/*/output/*.mp4
+episodes/*/voice/*.wav
+episodes/*/voice/*.mp3
+episodes/*/.cache/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,79 @@
+{
+  "episodeId": "demo-nalarmuda",
+  "accountId": "nalarmuda",
+  "title": "Efek Kopi Rp35 Ribu per Hari",
+  "hook": "Kopi Rp35 ribu sehari itu murah banget... atau cuma kelihatannya aja?",
+  "cta": "Menurut lo worth it gak? Komen di bawah dan follow Nalar Muda!",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "topicPill": "ANALISIS PENGELUARAN HARIAN",
+      "topicBadge": "Rp35 RB",
+      "startSec": 0.0,
+      "endSec": 5.728,
+      "narration": "Beli kopi tiga puluh lima ribu rupiah tiap hari kelihatannya sepele banget, tapi coba kita hitung.",
+      "pose": "sitting-desk",
+      "expression": "thinking",
+      "prop": "laptop",
+      "card": {
+        "type": "title-hook",
+        "kicker": "EFEK LATTE FACTOR",
+        "title": "Kopi Rp35 Ribu/Hari:",
+        "subtitle": "SEPELE ATAU BONCOS?"
+      }
+    },
+    {
+      "id": "scene-2",
+      "topicPill": "HITUNGAN SETAHUN PENUH",
+      "topicBadge": "Rp12,7 JUTA",
+      "startSec": 5.728,
+      "endSec": 11.936,
+      "narration": "Kalau dikali tiga ratus enam puluh lima hari, totalnya langsung tembus dua belas koma tujuh juta rupiah setahun!",
+      "pose": "standing-explain",
+      "expression": "amazed",
+      "prop": "bar-chart",
+      "card": {
+        "type": "checklist",
+        "title": "Simulasi Pengeluaran",
+        "badgeRight": "1 TAHUN",
+        "items": [
+          {
+            "label": "Per Hari",
+            "value": "Rp35.000",
+            "status": "info"
+          },
+          {
+            "label": "Per Bulan (30 Hari)",
+            "value": "Rp1,05 Jt",
+            "status": "info"
+          },
+          {
+            "label": "Per Tahun (365 Hari)",
+            "value": "Rp12,77 Jt",
+            "status": "highlight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-3",
+      "topicPill": "KESIMPULAN LOGIS",
+      "topicBadge": "ATUR PORSI",
+      "startSec": 11.936,
+      "endSec": 19.154,
+      "narration": "Bukan berarti gak boleh ngopi, tapi sadar angka bikin lo bebas pilih mana yang prioritas. Setuju?",
+      "pose": "waving-cta",
+      "expression": "happy",
+      "prop": "tv-screen",
+      "card": {
+        "type": "title-hook",
+        "kicker": "KESIMPULAN",
+        "title": "Boleh Ngopi, Asal Sadar Angka!",
+        "subtitle": "FOLLOW @NALARMUDA"
+      }
+    }
+  ]
+}
