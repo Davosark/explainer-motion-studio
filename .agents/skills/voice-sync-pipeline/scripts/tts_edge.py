@@ -9,10 +9,27 @@ capturing exact WordBoundary timestamps for captions.json, and auto-syncing scen
 import argparse
 import asyncio
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+
+def ensure_ffmpeg_in_path() -> None:
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        return
+    repo_root = Path(__file__).resolve().parents[4]
+    remotion_dir = repo_root / "node_modules" / "@remotion"
+    if remotion_dir.exists():
+        for comp in sorted(remotion_dir.glob("compositor-*")):
+            if (comp / "ffmpeg.exe").exists() or (comp / "ffmpeg").exists():
+                os.environ["PATH"] = str(comp) + os.pathsep + os.environ.get("PATH", "")
+                return
+
+
+ensure_ffmpeg_in_path()
 
 try:
     import edge_tts

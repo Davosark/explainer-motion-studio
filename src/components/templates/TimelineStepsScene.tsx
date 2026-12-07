@@ -103,11 +103,12 @@ export const TimelineStepsScene: React.FC<TimelineStepsSceneProps> = ({
               key={idx}
               style={{
                 position: 'relative',
-                backgroundColor: palette.cardBg,
-                border: `2px solid ${step.highlight ? palette.accentSecondary : palette.cardBorder}`,
-                borderRadius: 22,
-                padding: '20px 26px',
-                boxShadow: '0 14px 32px rgba(15, 23, 42, 0.14)',
+                backgroundColor: '#FFFFFF',
+                border: '3.5px solid #0F172A',
+                borderLeft: `12px solid ${step.highlight ? palette.accentSecondary : palette.accentPrimary}`,
+                borderRadius: 24,
+                padding: '22px 28px',
+                boxShadow: '10px 12px 0px #0F172A, 0 14px 32px rgba(15, 23, 42, 0.14)',
                 transform: `translateX(${(1 - itemSpring) * 38}px)`,
                 opacity: itemSpring,
               }}
@@ -116,22 +117,26 @@ export const TimelineStepsScene: React.FC<TimelineStepsSceneProps> = ({
               <div
                 style={{
                   position: 'absolute',
-                  left: -40,
+                  left: -44,
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  width: 24,
-                  height: 24,
+                  width: 28,
+                  height: 28,
                   borderRadius: '50%',
                   backgroundColor: step.highlight ? palette.accentSecondary : palette.accentPrimary,
-                  border: '4px solid #FFFFFF',
-                  boxShadow: '0 4px 10px rgba(0,0,0,0.2)',
+                  border: '3.5px solid #0F172A',
+                  boxShadow: '2px 2px 0px #0F172A',
                 }}
               />
               <div
                 style={{
+                  display: 'inline-block',
+                  backgroundColor: step.highlight ? palette.accentSecondary : `${palette.accentPrimary}18`,
+                  color: step.highlight ? '#0F172A' : palette.accentPrimary,
+                  padding: '4px 12px',
+                  borderRadius: 8,
                   fontSize: 17,
                   fontWeight: 900,
-                  color: step.highlight ? palette.accentSecondary : palette.accentPrimary,
                   textTransform: 'uppercase',
                   letterSpacing: '0.08em',
                 }}
@@ -140,10 +145,10 @@ export const TimelineStepsScene: React.FC<TimelineStepsSceneProps> = ({
               </div>
               <div
                 style={{
-                  fontSize: 27,
+                  fontSize: 29,
                   fontWeight: 900,
-                  color: palette.textPrimary,
-                  marginTop: 4,
+                  color: '#0F172A',
+                  marginTop: 8,
                 }}
               >
                 {step.title}
@@ -151,10 +156,11 @@ export const TimelineStepsScene: React.FC<TimelineStepsSceneProps> = ({
               {step.detail && (
                 <div
                   style={{
-                    fontSize: 20,
-                    fontWeight: 600,
-                    color: palette.textSecondary,
+                    fontSize: 22,
+                    fontWeight: 700,
+                    color: '#475569',
                     marginTop: 6,
+                    lineHeight: 1.35,
                   }}
                 >
                   {step.detail}

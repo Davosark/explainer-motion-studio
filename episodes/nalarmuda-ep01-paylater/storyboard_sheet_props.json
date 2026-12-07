@@ -1,0 +1,240 @@
+{
+  "account": {
+    "id": "nalarmuda",
+    "handle": "@nalarmuda",
+    "displayName": "Nalar Muda",
+    "niche": "Logika Kritis, Psikologi, Finansial & Self-Growth Anak Muda",
+    "logoMark": "NM",
+    "environment": "warm-studio",
+    "toneOfVoice": "Conversational cerdas (gue/lo atau kita), rasional, membongkar mitos dengan hitung-hitungan atau logika nyata, hangat & relatable.",
+    "hookFormula": "Pernyataan kontroversial ringan atau perbandingan biaya/nilai yang bikin penonton langsung relate.",
+    "ctaFormula": "Menurut lo gimana, masuk akal gak? Tulis pendapat lo di kolom komentar!",
+    "palette": {
+      "bgPrimary": "#F5F2EB",
+      "bgSecondary": "#EAE4D7",
+      "wallColor": "#ECE6DA",
+      "wallAccent": "#C89B6E",
+      "deskColor": "#D6B28D",
+      "floorColor": "#DDD6C7",
+      "cardBg": "rgba(255, 255, 255, 0.96)",
+      "cardBorder": "#E2E8F0",
+      "textPrimary": "#0F172A",
+      "textSecondary": "#475569",
+      "accentPrimary": "#2563EB",
+      "accentSecondary": "#F59E0B",
+      "captionBg": "#FFFFFF",
+      "captionText": "#0F172A",
+      "captionHighlightBg": "#FACC15",
+      "captionHighlightText": "#0F172A",
+      "badgeBg": "#1E3A8A",
+      "badgeText": "#FFFFFF"
+    },
+    "character": {
+      "name": "Bima Nalar",
+      "skinColor": "#F3C19D",
+      "hairColor": "#271C19",
+      "hairStyle": "neat",
+      "outfitColor": "#1E3A5F",
+      "outfitAccent": "#38BDF8",
+      "pantsColor": "#334155",
+      "shoeColor": "#2DD4BF",
+      "eyeColor": "#111827",
+      "facialHair": "goatee-mustache",
+      "glasses": "none",
+      "accessory": "none",
+      "accessoryColor": "#F59E0B",
+      "blushColor": "#FDA4AF"
+    },
+    "voice": {
+      "provider": "edge-tts",
+      "voiceId": "id-ID-ArdiNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "styleNotes": "Santai seperti ngobrol dengan teman, tegas di angka dan kesimpulan."
+    }
+  },
+  "storyboard": {
+    "episodeId": "nalarmuda-ep01-paylater",
+    "accountId": "nalarmuda",
+    "title": "Ilusi 'Cuma Rp5 Ribu Sehari' & Jebakan PayLater",
+    "hook": "Pernah gak lo batal beli barang satu setengah juta karena berasa mahal — tapi langsung checkout pas tulisannya cuma lima ribu sehari?",
+    "cta": "Di Nalar Muda, kita bedah jebakan uang dan logika yang jarang diajarin di sekolah! Masuk akal gak? Tulis di komentar dan langsung follow sekarang!",
+    "characterMode": "none",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "bgmMood": "warm",
+    "sfxEnabled": true,
+    "bgmEnabled": true,
+    "scenes": [
+      {
+        "id": "scene-1",
+        "topicPill": "JEBAKAN HARGA RECEH",
+        "topicBadge": "Rp5 RB/HARI",
+        "template": "phone-ui-mockup",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 0,
+        "endSec": 8.5,
+        "narration": "Pernah gak lo batal beli barang satu setengah juta karena berasa mahal — tapi langsung checkout pas tulisannya cuma lima ribu sehari?",
+        "pose": "sitting-desk",
+        "expression": "thinking",
+        "prop": "none",
+        "phoneMockup": {
+          "appTitle": "Checkout Keranjang",
+          "itemCategory": "WISHLIST ANAK MUDA",
+          "itemTitle": "Sneakers & Wireless Audio",
+          "cashLabel": "Opsi Bayar Tunai Penuh",
+          "cashPrice": "Rp1.500.000",
+          "cashSubtext": "Berasa berat keluar sekaligus",
+          "promoBadge": "PROMO PAYLATER",
+          "promoPrice": "Rp5.000 / hari",
+          "promoSubtext": "Cicilan 12 Bulan • Langsung Kirim Hari Ini!",
+          "ctaButtonText": "Checkout Sekarang",
+          "floatingNote": "Otak: 'Cuma seharga parkir!'"
+        }
+      },
+      {
+        "id": "scene-2",
+        "topicPill": "TRIK PRICE FRAMING",
+        "topicBadge": "PSIKOLOGI",
+        "template": "split-comparison",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 8.5,
+        "endSec": 18,
+        "narration": "Di psikologi uang, ini namanya trik pembingkaian harga! Angka receh harian sengaja dipakai buat mematikan rasa sakit di otak pas lo keluar duit.",
+        "pose": "standing-explain",
+        "expression": "serious",
+        "prop": "none",
+        "comparison": {
+          "title": "Cara Otak Membaca Harga yang Sama",
+          "leftTitle": "Bayar Lunas Rp1,5 Juta",
+          "leftStatus": "good",
+          "leftPoints": [
+            "Otak langsung waspada & mikir ulang",
+            "Nol bunga & bebas beban bulan depan"
+          ],
+          "rightTitle": "PayLater 'Rp5 Ribu/Hari'",
+          "rightStatus": "bad",
+          "rightPoints": [
+            "Terasa seharga parkir, padahal mengikat 12 bulan",
+            "Plus admin & bunga totalnya tembus Rp1,9 Juta+"
+          ]
+        }
+      },
+      {
+        "id": "scene-3",
+        "topicPill": "EFEK TUMPUKAN CICILAN",
+        "topicBadge": "37% GAJI!",
+        "template": "receipt-breakdown",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 18,
+        "endSec": 28,
+        "narration": "Bahayanya... karena berasa receh, orang jarang berhenti di satu cicilan! Tiga cicilan kecil digabung — tahu-tahu mengunci tiga puluh tujuh persen gaji lima juta!",
+        "pose": "standing-excited",
+        "expression": "amazed",
+        "prop": "none",
+        "receipt": {
+          "headerBadge": "STRUK REALITA AKHIR BULAN",
+          "title": "Tumpukan 3 Cicilan 'Receh'",
+          "subtitle": "Simulasi pada gaji Rp5.000.000 / bulan",
+          "items": [
+            {
+              "label": "HP / Gadget + Bunga",
+              "tag": "Terasa cuma Rp25 rb/hari",
+              "amount": "Rp750.000",
+              "color": "#2563EB"
+            },
+            {
+              "label": "Sneakers & Outfit",
+              "tag": "Terasa cuma Rp20 rb/hari",
+              "amount": "Rp600.000",
+              "color": "#F59E0B"
+            },
+            {
+              "label": "Tiket Konser & Nongkrong",
+              "tag": "Terasa cuma Rp16 rb/hari",
+              "amount": "Rp500.000",
+              "color": "#7C3AED"
+            }
+          ],
+          "totalLabel": "TOTAL POTONG GAJI",
+          "totalAmount": "Rp1,85 Jt/bln",
+          "meterPercent": 37,
+          "meterLabel": "Porsi Gaji Langsung Terkunci",
+          "stampText": "GAJI NUMPANG LEWAT!"
+        }
+      },
+      {
+        "id": "scene-4",
+        "topicPill": "FILTER LOGIS 3 DETIK",
+        "topicBadge": "ANTI BONCOS",
+        "template": "timeline-steps",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 28,
+        "endSec": 38.5,
+        "narration": "Solusinya simpel — sebelum klik PayLater, selalu kalikan total cicilan sampai lunas! Kalau lo gak rela bayar tunai angka aslinya hari ini, berarti barang itu kemahalan.",
+        "pose": "standing-explain",
+        "expression": "thinking",
+        "prop": "none",
+        "timeline": {
+          "title": "Filter Nalar Sebelum Klik PayLater",
+          "steps": [
+            {
+              "stepLabel": "TES 01 • HITUNG TOTAL ASLI",
+              "title": "Kalikan Cicilan Sampai Lunas",
+              "detail": "Tambahkan biaya admin & bunga — cek selisihnya dari harga tunai."
+            },
+            {
+              "stepLabel": "TES 02 • UJI RELA TUNAI",
+              "title": "Rela Bayar Penuh Hari Ini?",
+              "detail": "Kalau gak rela keluar Rp1,5 Juta sekarang, berarti barang itu kemahalan!"
+            },
+            {
+              "stepLabel": "TES 03 • BATAS AMAN DOMPET",
+              "title": "Kunci Maksimal 15% dari Gaji",
+              "detail": "Jangan biarkan cicilan mengunci kebebasan finansial lo bulan depan.",
+              "highlight": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene-5",
+        "topicPill": "KENALAN SAMA NALAR MUDA",
+        "topicBadge": "FOLLOW!",
+        "template": "social-cta-card",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 38.5,
+        "endSec": 47,
+        "narration": "Di Nalar Muda, kita bedah jebakan uang dan logika yang jarang diajarin di sekolah! Masuk akal gak? Tulis di komentar dan langsung follow sekarang!",
+        "pose": "waving-cta",
+        "expression": "happy",
+        "prop": "none",
+        "socialCta": {
+          "badge": "EPISODE 01 • DEBUT",
+          "headline": "Bedah Logika Uang & Psikologi yang Jarang Diajarin di Sekolah.",
+          "pillars": [
+            "Logika Uang",
+            "Psikologi Harga",
+            "Anti Ketipu Angka"
+          ],
+          "questionPrompt": "Menurut lo PayLater itu penyelamat atau jebakan? Tulis di komentar!",
+          "followButtonText": "+ Follow @nalarmuda",
+          "subNote": "Save video ini biar gak lupa pas mau checkout!"
+        }
+      }
+    ]
+  },
+  "sceneThumbPaths": [
+    "_active/sb_scene_1.png",
+    "_active/sb_scene_2.png",
+    "_active/sb_scene_3.png",
+    "_active/sb_scene_4.png",
+    "_active/sb_scene_5.png"
+  ]
+}

@@ -30,6 +30,9 @@ import { KineticTypographyScene } from '../components/templates/KineticTypograph
 import { DataInfographicScene } from '../components/templates/DataInfographicScene';
 import { TimelineStepsScene } from '../components/templates/TimelineStepsScene';
 import { SplitComparisonScene } from '../components/templates/SplitComparisonScene';
+import { PhoneMockupScene } from '../components/templates/PhoneMockupScene';
+import { ReceiptBreakdownScene } from '../components/templates/ReceiptBreakdownScene';
+import { SocialFollowCtaScene } from '../components/templates/SocialFollowCtaScene';
 
 const { fontFamily } = loadFont('normal', {
   weights: ['600', '700', '800'],
@@ -69,7 +72,10 @@ export const ExplainerComposition: React.FC<ExplainerCompositionProps> = ({
     template === 'kinetic-typography' ||
     template === 'data-infographic' ||
     template === 'timeline-steps' ||
-    template === 'split-comparison'
+    template === 'split-comparison' ||
+    template === 'phone-ui-mockup' ||
+    template === 'receipt-breakdown' ||
+    template === 'social-cta-card'
       ? 'none'
       : template === 'stickman-skit'
         ? 'stickman'
@@ -79,12 +85,17 @@ export const ExplainerComposition: React.FC<ExplainerCompositionProps> = ({
     scene.location ??
     (template === 'hardware-diagram'
       ? 'cyber-grid'
-      : characterMode === 'voxel'
-        ? 'studio'
-        : 'minimal-stage');
+      : template === 'phone-ui-mockup' ||
+          template === 'receipt-breakdown' ||
+          template === 'social-cta-card'
+        ? 'editorial-grid'
+        : characterMode === 'voxel'
+          ? 'studio'
+          : 'minimal-stage');
 
   const isDarkBackdrop =
     location === 'cyber-grid' ||
+    location === 'dark-spotlight' ||
     location === 'night-sky' ||
     location === 'space' ||
     location === 'ocean' ||
@@ -294,6 +305,39 @@ export const ExplainerComposition: React.FC<ExplainerCompositionProps> = ({
       {template === 'split-comparison' && (
         <SplitComparisonScene
           comparison={scene.comparison}
+          account={account}
+          isDarkBackdrop={isDarkBackdrop}
+          sceneStartSec={scene.startSec}
+          frame={frame}
+          fps={fps}
+        />
+      )}
+
+      {template === 'phone-ui-mockup' && (
+        <PhoneMockupScene
+          phoneMockup={scene.phoneMockup}
+          account={account}
+          isDarkBackdrop={isDarkBackdrop}
+          sceneStartSec={scene.startSec}
+          frame={frame}
+          fps={fps}
+        />
+      )}
+
+      {template === 'receipt-breakdown' && (
+        <ReceiptBreakdownScene
+          receipt={scene.receipt}
+          account={account}
+          isDarkBackdrop={isDarkBackdrop}
+          sceneStartSec={scene.startSec}
+          frame={frame}
+          fps={fps}
+        />
+      )}
+
+      {template === 'social-cta-card' && (
+        <SocialFollowCtaScene
+          socialCta={scene.socialCta}
           account={account}
           isDarkBackdrop={isDarkBackdrop}
           sceneStartSec={scene.startSec}

@@ -15,7 +15,10 @@ export type SceneTemplate =
   | 'kinetic-typography'
   | 'data-infographic'
   | 'timeline-steps'
-  | 'split-comparison';
+  | 'split-comparison'
+  | 'phone-ui-mockup'
+  | 'receipt-breakdown'
+  | 'social-cta-card';
 
 export type SceneLocation =
   | 'studio'
@@ -26,7 +29,9 @@ export type SceneLocation =
   | 'space'
   | 'ocean'
   | 'cyber-grid'
-  | 'minimal-stage';
+  | 'minimal-stage'
+  | 'editorial-grid'
+  | 'dark-spotlight';
 
 export type CharacterPose =
   | 'sitting-desk'
@@ -156,6 +161,48 @@ export interface StorySceneConfig {
   mood?: 'bright' | 'sunset' | 'night' | 'mystic';
 }
 
+export interface PhoneMockupConfig {
+  appTitle: string;
+  itemTitle: string;
+  itemCategory?: string;
+  cashLabel: string;
+  cashPrice: string;
+  cashSubtext?: string;
+  promoBadge: string;
+  promoPrice: string;
+  promoSubtext?: string;
+  ctaButtonText: string;
+  floatingNote?: string;
+}
+
+export interface ReceiptLineItem {
+  label: string;
+  tag?: string;
+  amount: string;
+  color?: string;
+}
+
+export interface ReceiptBreakdownConfig {
+  headerBadge?: string;
+  title: string;
+  subtitle?: string;
+  items: ReceiptLineItem[];
+  totalLabel: string;
+  totalAmount: string;
+  meterPercent?: number;
+  meterLabel?: string;
+  stampText?: string;
+}
+
+export interface SocialCtaConfig {
+  badge?: string;
+  headline: string;
+  pillars: string[];
+  questionPrompt?: string;
+  followButtonText: string;
+  subNote?: string;
+}
+
 export interface CharacterConfig {
   name: string;
   skinColor: string;
@@ -262,6 +309,9 @@ export interface StoryboardScene {
   kinetic?: KineticConfig;
   stickmanSkit?: StickmanSkitConfig;
   story?: StorySceneConfig;
+  phoneMockup?: PhoneMockupConfig;
+  receipt?: ReceiptBreakdownConfig;
+  socialCta?: SocialCtaConfig;
 }
 
 export interface EpisodeStoryboard {

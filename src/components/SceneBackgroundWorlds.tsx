@@ -304,6 +304,120 @@ export const SceneBackgroundWorlds: React.FC<SceneBackgroundWorldsProps> = ({
     );
   }
 
+  if (location === 'editorial-grid') {
+    const driftX = Math.sin(t * 1.1) * 18;
+    const driftY = Math.cos(t * 1.1) * 16;
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(180deg, #FAF8F3 0%, #F3EFE6 55%, #EBE5D8 100%)',
+          overflow: 'hidden',
+        }}
+      >
+        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0 }}>
+          <defs>
+            <pattern id="editorialDots" width="44" height="44" patternUnits="userSpaceOnUse">
+              <circle cx="22" cy="22" r="2.2" fill="#0F172A" opacity="0.14" />
+            </pattern>
+            <pattern id="editorialLines" width="220" height="220" patternUnits="userSpaceOnUse">
+              <path
+                d="M 220 0 L 0 0 0 220"
+                fill="none"
+                stroke="#0F172A"
+                strokeWidth="1.2"
+                opacity="0.06"
+              />
+            </pattern>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#editorialLines)" />
+          <rect width="1080" height="1920" fill="url(#editorialDots)" />
+
+          {/* Soft Editorial Color Wash Orbs */}
+          <circle
+            cx={160 + driftX}
+            cy={430 + driftY}
+            r="250"
+            fill={palette.accentPrimary}
+            opacity="0.11"
+          />
+          <circle
+            cx={930 - driftX}
+            cy={1420 - driftY}
+            r="270"
+            fill={palette.accentSecondary}
+            opacity="0.16"
+          />
+
+          {/* Subtle Neo-Editorial Geometric Shapes */}
+          <g transform={`translate(${915 + driftX * 0.4}, ${310 + driftY * 0.4}) rotate(${t * 12})`}>
+            <rect
+              x="-34"
+              y="-34"
+              width="68"
+              height="68"
+              rx="16"
+              fill={palette.accentSecondary}
+              stroke="#0F172A"
+              strokeWidth="4"
+              opacity="0.85"
+            />
+          </g>
+          <g transform={`translate(${125 - driftX * 0.4}, ${1530 - driftY * 0.4}) rotate(${-t * 10})`}>
+            <circle
+              cx="0"
+              cy="0"
+              r="32"
+              fill={palette.accentPrimary}
+              stroke="#0F172A"
+              strokeWidth="4"
+              opacity="0.85"
+            />
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
+  if (location === 'dark-spotlight') {
+    const shift = (t * 36) % 90;
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at 50% 38%, #172554 0%, #0B1120 58%, #060913 100%)',
+          overflow: 'hidden',
+        }}
+      >
+        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0 }}>
+          <defs>
+            <pattern
+              id="darkBentoGrid"
+              width="90"
+              height="90"
+              patternUnits="userSpaceOnUse"
+              patternTransform={`translate(0, ${shift})`}
+            >
+              <path
+                d="M 90 0 L 0 0 0 90"
+                fill="none"
+                stroke="#38BDF8"
+                strokeWidth="1.2"
+                opacity="0.12"
+              />
+              <circle cx="0" cy="0" r="2.2" fill="#FACC15" opacity="0.22" />
+            </pattern>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#darkBentoGrid)" />
+          <circle cx="200" cy="460" r="280" fill="#2563EB" opacity="0.16" />
+          <circle cx="880" cy="1380" r="290" fill="#F59E0B" opacity="0.12" />
+        </svg>
+      </div>
+    );
+  }
+
   // 'minimal-stage' fallback
   return (
     <div

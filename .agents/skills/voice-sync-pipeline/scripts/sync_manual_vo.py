@@ -12,10 +12,27 @@ silence-detection + syllable-weighted alignment so it always works offline!
 
 import argparse
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+
+def ensure_ffmpeg_in_path() -> None:
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        return
+    repo_root = Path(__file__).resolve().parents[4]
+    remotion_dir = repo_root / "node_modules" / "@remotion"
+    if remotion_dir.exists():
+        for comp in sorted(remotion_dir.glob("compositor-*")):
+            if (comp / "ffmpeg.exe").exists() or (comp / "ffmpeg").exists():
+                os.environ["PATH"] = str(comp) + os.pathsep + os.environ.get("PATH", "")
+                return
+
+
+ensure_ffmpeg_in_path()
 
 
 def get_duration(audio_path: Path) -> float:
@@ -37,14 +54,19 @@ def get_duration(audio_path: Path) -> float:
     return float(res.stdout.strip())
 
 
-def detect_speech_intervals(audio_path: Path, total_dur: float) -> list[tuple[float, float]]:
+def detect_speech_intervals(
+    audio_path: Path,
+    total_dur: float,
+    noise_db: str = "-32dB",
+    min_silence_dur: str = "0.16",
+) -> list[tuple[float, float]]:
     res = subprocess.run(
         [
             "ffmpeg",
             "-i",
             str(audio_path),
             "-af",
-            "silencedetect=noise=-32dB:d=0.16",
+            f"silencedetect=noise={noise_db}:d={min_silence_dur}",
             "-f",
             "null",
             "-",
@@ -185,14 +207,27 @@ def process_scene_clips(
 
     for idx, (scene, src_clip) in enumerate(zip(scenes, clip_files)):
         clean_clip = tmp_dir / f"clean_scene_{idx+1:02d}.mp3"
+        raw_dur = get_duration(src_clip)
+        speech_bounds = detect_speech_intervals(
+            src_clip, raw_dur, noise_db="-40dB", min_silence_dur="0.06"
+        )
+        trim_start = max(0.0, speech_bounds[0][0] - 0.03)
+        trim_end = min(raw_dur, speech_bounds[-1][1] + 0.06)
+        if trim_end <= trim_start + 0.08:
+            trim_start, trim_end = 0.0, raw_dur
+
         subprocess.run(
             [
                 "ffmpeg",
                 "-y",
+                "-ss",
+                f"{trim_start:.3f}",
+                "-to",
+                f"{trim_end:.3f}",
                 "-i",
                 str(src_clip),
                 "-af",
-                "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB:stop_periods=-1:stop_duration=0.12:stop_threshold=-42dB,highpass=f=80,loudnorm=I=-15:TP=-1.5:LRA=9",
+                "loudnorm=I=-15:TP=-1.5:LRA=9",
                 "-ar",
                 "44100",
                 "-ac",
@@ -296,14 +331,22 @@ def main() -> None:
     voice_dir.mkdir(parents=True, exist_ok=True)
     final_vo = voice_dir / "vo.mp3"
 
+    raw_input_dur = get_duration(input_audio)
+    in_bounds = detect_speech_intervals(
+        input_audio, raw_input_dur, noise_db="-40dB", min_silence_dur="0.06"
+    )
+    in_trim_start = max(0.0, in_bounds[0][0] - 0.04)
+
     subprocess.run(
         [
             "ffmpeg",
             "-y",
+            "-ss",
+            f"{in_trim_start:.3f}",
             "-i",
             str(input_audio),
             "-af",
-            "silenceremove=start_periods=1:start_duration=0.05:start_threshold=-40dB,highpass=f=80,loudnorm=I=-15:TP=-1.5:LRA=9",
+            "loudnorm=I=-15:TP=-1.5:LRA=9",
             "-ar",
             "44100",
             "-ac",

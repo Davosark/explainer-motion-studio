@@ -38,9 +38,14 @@ Setiap scene dalam satu video **boleh berganti template dan lokasi** sesuai kebu
 | `data-infographic` | Grafik batang (`bars`) atau lingkaran persentase (`rings`) beranimasi | `infographic` |
 | `timeline-steps` | Urutan langkah, kronologi sejarah, atau proses bertahap | `timeline` |
 | `split-comparison` | Perbandingan Sebelum/Sesudah, Mitos/Fakta, atau dua teknologi | `comparison` |
+| `phone-ui-mockup` | Simulasi layar smartphone/checkout/promo modern ala Gen-Z | `phoneMockup` |
+| `receipt-breakdown` | Struk tagihan fintech + meter porsi gaji + stempel neo-brutalist | `receipt` |
+| `social-cta-card` | Kartu profil kreator modern + topik akun + tombol Follow interaktif | `socialCta` |
 
-## 3. Sembilan Lokasi / Dunia Dinamis (`location` per scene)
+## 3. Sebelas Lokasi / Dunia Dinamis (`location` per scene)
 - `"studio"` — Ruang studio 3D konsisten akun (default untuk `voxel`)
+- `"editorial-grid"` — Kertas editorial modern + dot-matrix grid & aksen neo-brutalist (ideal untuk konten anak muda tanpa voxel)
+- `"dark-spotlight"` — Kanvas bento gelap modern dengan sorotan warna kontras tinggi
 - `"forest"` — Hutan dongeng + kunang-kunang
 - `"village"` — Desa tradisional + gunung + jalan setapak
 - `"palace"` — Istana kerajaan + pilar + lentera

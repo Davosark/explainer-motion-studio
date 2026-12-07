@@ -25,11 +25,17 @@ Tips agar hasil Edge TTS tidak datar:
 - Gunakan tanda tanya `?`, tanda seru `!`, dan jeda `—` di `narration`.
 - Variasikan `expression` di tiap scene (`amazed` / `happy` / `thinking` / `serious`).
 
-## Opsi B: AI Voice Over Ultra-Natural via API (MiniMax / ElevenLabs / OpenAI / Cartesia)
+## Opsi B: AI Voice Over Ultra-Natural via ElevenLabs SDK (`eleven_v4`) atau API Lainnya
 Direkomendasikan jika ingin emosi & intonasi paling manusiawi atau voice cloning.
-Simpan API key di file `.env` (`MINIMAX_API_KEY`, `ELEVENLABS_API_KEY`,
-`OPENAI_API_KEY`, atau `CARTESIA_API_KEY`), lalu jalankan:
+Simpan API key di `API_KEY.env` atau `.env` (`ELEVENLABS_API_KEY`, `MINIMAX_API_KEY`,
+`OPENAI_API_KEY`, atau `CARTESIA_API_KEY`).
 
+Untuk **ElevenLabs (`@elevenlabs/elevenlabs-js`, model `eleven_v4` + Request Stitching)**:
+```powershell
+node .agents/skills/voice-sync-pipeline/scripts/tts_elevenlabs.mjs --episode episodes/<episode_id> --voice-id JBFqnCBsd6RMkjVDRZzb
+```
+
+Untuk provider API lainnya (MiniMax / OpenAI / Cartesia):
 ```powershell
 python .agents/skills/voice-sync-pipeline/scripts/tts_api.py --episode episodes/<episode_id> --provider minimax --voice-id <id>
 ```

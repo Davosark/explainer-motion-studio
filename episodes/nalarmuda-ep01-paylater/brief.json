@@ -1,0 +1,12 @@
+{
+  "episodeId": "nalarmuda-ep01-paylater",
+  "accountId": "nalarmuda",
+  "idea": "Ilusi Cuma Rp5 Ribu Sehari dan Jebakan PayLater",
+  "createdAt": "2026-12-07T11:34:22.317Z",
+  "checkpoints": {
+    "ide": "done",
+    "naskahStoryboard": "done",
+    "voiceOver": "waiting_approval",
+    "render3d": "pending"
+  }
+}

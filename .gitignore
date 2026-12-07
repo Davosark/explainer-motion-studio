@@ -10,3 +10,8 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+.env
+.env.*
+*.env
+# Local secrets written by `elevenlabs onboard`
+/API_KEY.env

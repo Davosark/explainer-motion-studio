@@ -53,11 +53,12 @@ export const SplitComparisonScene: React.FC<SplitComparisonSceneProps> = ({
       <div
         style={{
           flex: 1,
-          backgroundColor: palette.cardBg,
-          border: `3px solid ${borderCol}`,
-          borderRadius: 26,
-          padding: '24px 24px',
-          boxShadow: '0 18px 40px rgba(15, 23, 42, 0.16)',
+          backgroundColor: '#FFFFFF',
+          border: '3.5px solid #0F172A',
+          borderLeft: `14px solid ${borderCol}`,
+          borderRadius: 28,
+          padding: '26px 28px',
+          boxShadow: '10px 12px 0px #0F172A, 0 18px 40px rgba(15, 23, 42, 0.16)',
           transform: `translateY(${(1 - anim) * 32}px) scale(${0.95 + 0.05 * anim})`,
           opacity: anim,
         }}
@@ -66,19 +67,20 @@ export const SplitComparisonScene: React.FC<SplitComparisonSceneProps> = ({
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 12,
+            gap: 14,
             marginBottom: 16,
-            paddingBottom: 12,
-            borderBottom: `2px solid ${borderCol}33`,
+            paddingBottom: 14,
+            borderBottom: '2px solid #E2E8F0',
           }}
         >
           <div
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: '50%',
+              width: 44,
+              height: 44,
+              borderRadius: 14,
               backgroundColor: badgeCol,
               color: '#FFFFFF',
+              border: '2.5px solid #0F172A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -86,14 +88,14 @@ export const SplitComparisonScene: React.FC<SplitComparisonSceneProps> = ({
             }}
           >
             {status === 'bad' ? (
-              <X size={22} strokeWidth={3} />
+              <X size={24} strokeWidth={3.2} />
             ) : status === 'good' ? (
-              <Check size={22} strokeWidth={3} />
+              <Check size={24} strokeWidth={3.2} />
             ) : (
-              <ArrowRight size={22} strokeWidth={3} />
+              <ArrowRight size={24} strokeWidth={3.2} />
             )}
           </div>
-          <span style={{ fontSize: 27, fontWeight: 900, color: palette.textPrimary }}>{title}</span>
+          <span style={{ fontSize: 30, fontWeight: 900, color: '#0F172A' }}>{title}</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -101,12 +103,13 @@ export const SplitComparisonScene: React.FC<SplitComparisonSceneProps> = ({
             <div
               key={idx}
               style={{
-                fontSize: 22,
-                fontWeight: 700,
-                color: palette.textSecondary,
-                backgroundColor: 'rgba(148, 163, 184, 0.1)',
-                padding: '12px 16px',
-                borderRadius: 14,
+                fontSize: 23,
+                fontWeight: 800,
+                color: '#1E293B',
+                backgroundColor: status === 'bad' ? '#FEF2F2' : status === 'good' ? '#ECFDF5' : '#F8FAFC',
+                border: `2px solid ${status === 'bad' ? '#FECACA' : status === 'good' ? '#A7F3D0' : '#E2E8F0'}`,
+                padding: '14px 18px',
+                borderRadius: 16,
                 lineHeight: 1.35,
               }}
             >
@@ -154,6 +157,23 @@ export const SplitComparisonScene: React.FC<SplitComparisonSceneProps> = ({
         }}
       >
         {renderSide(comparison.leftTitle, comparison.leftStatus ?? 'bad', comparison.leftPoints, leftEnter)}
+        <div style={{ display: 'flex', justifyContent: 'center', margin: '-10px 0', zIndex: 2 }}>
+          <div
+            style={{
+              backgroundColor: '#FACC15',
+              color: '#0F172A',
+              border: '3px solid #0F172A',
+              boxShadow: '4px 4px 0px #0F172A',
+              borderRadius: 999,
+              padding: '6px 22px',
+              fontSize: 21,
+              fontWeight: 900,
+              letterSpacing: '0.06em',
+            }}
+          >
+            VS
+          </div>
+        </div>
         {renderSide(comparison.rightTitle, comparison.rightStatus ?? 'good', comparison.rightPoints, rightEnter)}
       </div>
     </div>

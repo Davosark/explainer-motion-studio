@@ -9,6 +9,7 @@ merges with snappy pauses, and runs sync_manual_vo.py for exact caption alignmen
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import urllib.error
@@ -16,16 +17,32 @@ import urllib.request
 from pathlib import Path
 
 
-def load_dotenv(repo_root: Path) -> None:
-    env_file = repo_root / ".env"
-    if not env_file.exists():
+def ensure_ffmpeg_in_path() -> None:
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
         return
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
+    repo_root = Path(__file__).resolve().parents[4]
+    remotion_dir = repo_root / "node_modules" / "@remotion"
+    if remotion_dir.exists():
+        for comp in sorted(remotion_dir.glob("compositor-*")):
+            if (comp / "ffmpeg.exe").exists() or (comp / "ffmpeg").exists():
+                os.environ["PATH"] = str(comp) + os.pathsep + os.environ.get("PATH", "")
+                return
+
+
+ensure_ffmpeg_in_path()
+
+
+def load_dotenv(repo_root: Path) -> None:
+    for env_name in ("API_KEY.env", ".env.local", ".env"):
+        env_file = repo_root / env_name
+        if not env_file.exists():
             continue
-        k, v = line.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
 def post_json(url: str, headers: dict, payload: dict) -> bytes:
@@ -63,8 +80,9 @@ def expression_to_minimax_emotion(expression: str) -> str:
 def synth_elevenlabs(text: str, voice_id: str, out_path: Path) -> None:
     api_key = os.environ.get("ELEVENLABS_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing ELEVENLABS_API_KEY (set in environment or .env).")
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
+        raise RuntimeError("Missing ELEVENLABS_API_KEY (set in environment, API_KEY.env, or .env).")
+    resolved_voice = voice_id or "JBFqnCBsd6RMkjVDRZzb"
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{resolved_voice}"
     audio_bytes = post_json(
         url,
         headers={
@@ -74,12 +92,12 @@ def synth_elevenlabs(text: str, voice_id: str, out_path: Path) -> None:
         },
         payload={
             "text": text,
-            "model_id": "eleven_multilingual_v2",
+            "model_id": "eleven_v4",
+            "language_code": "id",
+            "apply_text_normalization": "on",
             "voice_settings": {
-                "stability": 0.36,
-                "similarity_boost": 0.80,
-                "style": 0.55,
-                "use_speaker_boost": True,
+                "stability": 0.42,
+                "similarity_boost": 0.78,
             },
         },
     )
