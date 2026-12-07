@@ -163,6 +163,7 @@ export interface StorySceneConfig {
 
 export interface PhoneMockupConfig {
   appTitle: string;
+  appRightTag?: string;
   itemTitle: string;
   itemCategory?: string;
   cashLabel: string;
@@ -184,6 +185,8 @@ export interface ReceiptLineItem {
 
 export interface ReceiptBreakdownConfig {
   headerBadge?: string;
+  receiptCode?: string;
+  tone?: 'danger' | 'success';
   title: string;
   subtitle?: string;
   items: ReceiptLineItem[];
@@ -191,6 +194,7 @@ export interface ReceiptBreakdownConfig {
   totalAmount: string;
   meterPercent?: number;
   meterLabel?: string;
+  meterRightLabel?: string;
   stampText?: string;
 }
 

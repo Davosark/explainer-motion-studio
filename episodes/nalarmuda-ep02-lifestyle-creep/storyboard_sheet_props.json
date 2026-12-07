@@ -1,0 +1,284 @@
+{
+  "account": {
+    "id": "nalarmuda",
+    "handle": "@nalarmuda",
+    "displayName": "Nalar Muda",
+    "niche": "Logika Kritis, Psikologi, Finansial & Self-Growth Anak Muda",
+    "logoMark": "NM",
+    "environment": "warm-studio",
+    "toneOfVoice": "Conversational cerdas (gue/lo atau kita), rasional, membongkar mitos dengan hitung-hitungan atau logika nyata, hangat & relatable.",
+    "hookFormula": "Pernyataan kontroversial ringan atau perbandingan biaya/nilai yang bikin penonton langsung relate.",
+    "ctaFormula": "Menurut lo gimana, masuk akal gak? Tulis pendapat lo di kolom komentar!",
+    "palette": {
+      "bgPrimary": "#F5F2EB",
+      "bgSecondary": "#EAE4D7",
+      "wallColor": "#ECE6DA",
+      "wallAccent": "#C89B6E",
+      "deskColor": "#D6B28D",
+      "floorColor": "#DDD6C7",
+      "cardBg": "rgba(255, 255, 255, 0.96)",
+      "cardBorder": "#E2E8F0",
+      "textPrimary": "#0F172A",
+      "textSecondary": "#475569",
+      "accentPrimary": "#2563EB",
+      "accentSecondary": "#F59E0B",
+      "captionBg": "#FFFFFF",
+      "captionText": "#0F172A",
+      "captionHighlightBg": "#FACC15",
+      "captionHighlightText": "#0F172A",
+      "badgeBg": "#1E3A8A",
+      "badgeText": "#FFFFFF"
+    },
+    "character": {
+      "name": "Bima Nalar",
+      "skinColor": "#F3C19D",
+      "hairColor": "#271C19",
+      "hairStyle": "neat",
+      "outfitColor": "#1E3A5F",
+      "outfitAccent": "#38BDF8",
+      "pantsColor": "#334155",
+      "shoeColor": "#2DD4BF",
+      "eyeColor": "#111827",
+      "facialHair": "goatee-mustache",
+      "glasses": "none",
+      "accessory": "none",
+      "accessoryColor": "#F59E0B",
+      "blushColor": "#FDA4AF"
+    },
+    "voice": {
+      "provider": "edge-tts",
+      "voiceId": "id-ID-ArdiNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "styleNotes": "Santai seperti ngobrol dengan teman, tegas di angka dan kesimpulan."
+    }
+  },
+  "storyboard": {
+    "episodeId": "nalarmuda-ep02-lifestyle-creep",
+    "accountId": "nalarmuda",
+    "title": "Sistem Anti 'Gaji Numpang Lewat': Rumus 50/30/20 & 3 Kantong",
+    "hook": "Kenapa gaji selalu numpang lewat sebelum akhir bulan? Masalahnya bukan seberapa besar gaji lo — tapi urutan keluarnya yang kebalik!",
+    "cta": "Save video ini biar langsung lo praktikkan pas gajian nanti! Lo sendiri pakai pembagian berapa persen sekarang? Tulis di komentar dan follow Nalar Muda!",
+    "characterMode": "none",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "bgmMood": "warm",
+    "sfxEnabled": true,
+    "bgmEnabled": true,
+    "scenes": [
+      {
+        "id": "scene-1",
+        "topicPill": "KENAPA GAJI NUMPANG LEWAT?",
+        "topicBadge": "SALAH URUTAN",
+        "template": "split-comparison",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 0,
+        "endSec": 9,
+        "narration": "Kenapa gaji selalu numpang lewat sebelum akhir bulan? Masalahnya bukan seberapa besar gaji lo — tapi urutan keluarnya yang kebalik! Kebanyakan orang jajan dulu, baru nabung dari sisanya.",
+        "pose": "standing-explain",
+        "expression": "serious",
+        "prop": "none",
+        "comparison": {
+          "title": "Urutan Keluar Gaji yang Menentukan",
+          "leftTitle": "Urutan Salah (Gaji Selalu Habis)",
+          "leftStatus": "bad",
+          "leftPoints": [
+            "Gaji Masuk → Dipakai Jajan & Belanja Dulu",
+            "Sisa Baru Ditabung (Ujungnya Gak Pernah Sisa!)"
+          ],
+          "rightTitle": "Urutan Benar (Pay Yourself First)",
+          "rightStatus": "good",
+          "rightPoints": [
+            "Hari Pertama Gajian → Kunci Tabungan Di Awal",
+            "Baru Pakai Jatah Kebutuhan Pokok & Gaya Hidup"
+          ]
+        }
+      },
+      {
+        "id": "scene-2",
+        "topicPill": "RUMUS ALOKASI DASAR",
+        "topicBadge": "50 / 30 / 20",
+        "template": "data-infographic",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 9,
+        "endSec": 19.5,
+        "narration": "Begitu gaji masuk, langsung pecah pakai rumus lima puluh, tiga puluh, dua puluh! Lima puluh persen kebutuhan pokok, tiga puluh persen keinginan, dan dua puluh persen wajib kunci buat tabungan.",
+        "pose": "standing-explain",
+        "expression": "thinking",
+        "prop": "none",
+        "infographic": {
+          "chartType": "bars",
+          "title": "Rumus Alokasi Gaji 50 / 30 / 20",
+          "subtitle": "Fleksibel: bisa 60/20/20 atau 70/10/20 (Tabungan min. 10–20%!)",
+          "items": [
+            {
+              "label": "Kebutuhan Pokok (Makan, Bensin, Tagihan)",
+              "value": 50,
+              "displayValue": "50%",
+              "color": "#2563EB"
+            },
+            {
+              "label": "Keinginan & Gaya Hidup (Ngopi, Hiburan)",
+              "value": 30,
+              "displayValue": "30%",
+              "color": "#F59E0B"
+            },
+            {
+              "label": "Tabungan & Investasi (Wajib Di Awal!)",
+              "value": 20,
+              "displayValue": "20%",
+              "color": "#10B981"
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene-3",
+        "topicPill": "SISTEM 3 REKENING / KANTONG",
+        "topicBadge": "PAY YOURSELF FIRST",
+        "template": "timeline-steps",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 19.5,
+        "endSec": 30.5,
+        "narration": "Jangan pernah campur semua uang di satu rekening! Pisahkan ke tiga kantong di hari yang sama — kantong tabungan tanpa QRIS, kantong operasional wajib, dan e-wallet khusus jajan.",
+        "pose": "standing-explain",
+        "expression": "serious",
+        "prop": "none",
+        "timeline": {
+          "title": "Pisahkan 3 Kantong Di Hari Gajian",
+          "steps": [
+            {
+              "stepLabel": "KANTONG 01 • TABUNGAN (20%)",
+              "title": "Rekening Tanpa QRIS & App Belanja",
+              "detail": "Anggap uang ini sudah 'hilang' & dilarang tarik kecuali darurat.",
+              "highlight": true
+            },
+            {
+              "stepLabel": "KANTONG 02 • OPERASIONAL WAJIB (50%)",
+              "title": "Khusus Tagihan, Bensin & Makan Harian",
+              "detail": "Kebutuhan dasar aman tanpa kecampur dana nongkrong."
+            },
+            {
+              "stepLabel": "KANTONG 03 • JAJAN & QRIS (30%)",
+              "title": "Habis Tanggal 20 = Puasa Jajan!",
+              "detail": "Pantang ambil saldo dari Kantong 1 atau Kantong 2."
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene-4",
+        "topicPill": "TRIK JATAH JAJAN",
+        "topicBadge": "BAGI 4 MINGGU",
+        "template": "phone-ui-mockup",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 30.5,
+        "endSec": 40.5,
+        "narration": "Biar gak kalap minggu pertama, jangan taruh uang jajan sebulan sekaligus di QRIS! Kalau jatah lo delapan ratus ribu, pindahkan dua ratus ribu aja setiap hari Senin.",
+        "pose": "sitting-desk",
+        "expression": "amazed",
+        "prop": "none",
+        "phoneMockup": {
+          "appTitle": "Kantong Jajan • QRIS",
+          "appRightTag": "4 Minggu",
+          "itemCategory": "SIMULASI BUDGET JAJAN",
+          "itemTitle": "Jatah Sebulan: Rp800.000",
+          "cashLabel": "Cara Salah (Isi Penuh Awal Bulan)",
+          "cashPrice": "Rp800.000",
+          "cashSubtext": "Rawan kalap & ludes di minggu ke-1!",
+          "promoBadge": "TRIK TOP-UP TIAP SENIN",
+          "promoPrice": "Rp200.000 / Senin",
+          "promoSubtext": "Jatah terkontrol • Aman 4 minggu penuh!",
+          "ctaButtonText": "Transfer Jatah Senin Ini",
+          "floatingNote": "Anti kalap minggu pertama!"
+        }
+      },
+      {
+        "id": "scene-5",
+        "topicPill": "REM IMPULSIF & BOCOR HALUS",
+        "topicBadge": "ATURAN 48 JAM",
+        "template": "receipt-breakdown",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 40.5,
+        "endSec": 50.5,
+        "narration": "Terakhir, pakai aturan tunggu empat puluh delapan jam sebelum checkout barang diskon, dan catat jajan receh harian kayak ongkir atau kopi — karena di situlah gaji paling sering bocor!",
+        "pose": "standing-explain",
+        "expression": "thinking",
+        "prop": "none",
+        "receipt": {
+          "headerBadge": "DISIPLIN ANTI BOCOR HALUS",
+          "receiptCode": "#48-HOUR-RULE",
+          "tone": "success",
+          "title": "2 Rem Penjaga Saldo Bulanan",
+          "subtitle": "Kebiasaan simpel pencegah belanja impulsif",
+          "items": [
+            {
+              "label": "Aturan Tunggu 48 Jam",
+              "tag": "Tahan 2 hari sebelum checkout barang diskon",
+              "amount": "Impulsif Hilang",
+              "color": "#10B981"
+            },
+            {
+              "label": "Catat Kopi Rp15–25 Rb/hari",
+              "tag": "Terasa receh, padahal sebulan tembus Rp600 Rb+",
+              "amount": "Wajib Catat",
+              "color": "#F59E0B"
+            },
+            {
+              "label": "Pantau Ongkir & Jajan Kecil",
+              "tag": "Sumber utama bocor halus tanpa terasa",
+              "amount": "Terkendali",
+              "color": "#2563EB"
+            }
+          ],
+          "totalLabel": "POS TABUNGAN AMAN",
+          "totalAmount": "Min. 10–20%",
+          "meterPercent": 100,
+          "meterLabel": "Disiplin Gajian Terjaga",
+          "meterRightLabel": "Pantang Diganggu!",
+          "stampText": "ANTI NUMPANG LEWAT!"
+        }
+      },
+      {
+        "id": "scene-6",
+        "topicPill": "PRAKTIK MULAI GAJIAN INI",
+        "topicBadge": "SAVE & FOLLOW",
+        "template": "social-cta-card",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 50.5,
+        "endSec": 58.5,
+        "narration": "Save video ini biar langsung lo praktikkan pas gajian nanti! Lo sendiri pakai pembagian berapa persen sekarang? Tulis di komentar dan follow Nalar Muda!",
+        "pose": "waving-cta",
+        "expression": "happy",
+        "prop": "none",
+        "socialCta": {
+          "badge": "EPISODE 02 • SISTEM GAJIAN",
+          "headline": "Bukan Seberapa Besar Gajinya, Tapi Urutan Mengelolanya.",
+          "pillars": [
+            "Rumus 50/30/20",
+            "Sistem 3 Kantong",
+            "Trik 4 Senin & 48 Jam"
+          ],
+          "questionPrompt": "Lo sekarang tim 50/30/20 atau 70/10/20? Tulis di kolom komentar!",
+          "followButtonText": "+ Follow @nalarmuda",
+          "subNote": "Save panduan ini buat dibuka pas hari gajian!"
+        }
+      }
+    ]
+  },
+  "sceneThumbPaths": [
+    "_active/sb_scene_1.png",
+    "_active/sb_scene_2.png",
+    "_active/sb_scene_3.png",
+    "_active/sb_scene_4.png",
+    "_active/sb_scene_5.png",
+    "_active/sb_scene_6.png"
+  ]
+}

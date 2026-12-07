@@ -1,0 +1,13 @@
+{
+  "episodeId": "nalarmuda-ep03-efek-diderot",
+  "accountId": "nalarmuda",
+  "idea": "Psikologi Belanja Efek Diderot dan Aturan 48 Jam Sebelum Checkout",
+  "createdAt": "2026-12-07T17:52:43.805Z",
+  "checkpoints": {
+    "ide": "done",
+    "naskahStoryboard": "done",
+    "voiceOver": "done",
+    "render3d": "done"
+  },
+  "outputVideo": "episodes\\nalarmuda-ep03-efek-diderot\\output\\nalarmuda-ep03-efek-diderot.mp4"
+}

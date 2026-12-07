@@ -37,13 +37,17 @@ export const AudioLayer: React.FC<AudioLayerProps> = ({
           const timelineSteps = scene.timeline?.steps ?? [];
           const kineticLines = scene.kinetic?.lines ?? [];
           const boardPoints = scene.stickmanSkit?.boardPoints ?? [];
+          const receiptItems = scene.receipt?.items ?? [];
+          const socialPillars = scene.socialCta?.pillars ?? [];
 
           const staggeredCount = Math.max(
             cardItems.length,
             diagramNodes.length,
             timelineSteps.length,
             kineticLines.length,
-            boardPoints.length
+            boardPoints.length,
+            receiptItems.length,
+            socialPillars.length
           );
 
           return (
@@ -56,7 +60,16 @@ export const AudioLayer: React.FC<AudioLayerProps> = ({
               )}
 
               {/* Scene Entrance Pop or Highlight Ding */}
-              {(scene.card || scene.story || scene.diagram || scene.infographic || scene.comparison) && (
+              {(scene.card ||
+                scene.story ||
+                scene.diagram ||
+                scene.infographic ||
+                scene.comparison ||
+                scene.kinetic ||
+                scene.timeline ||
+                scene.phoneMockup ||
+                scene.receipt ||
+                scene.socialCta) && (
                 <Sequence from={sceneFrame + 2} durationInFrames={18}>
                   <Audio
                     src={staticFile(

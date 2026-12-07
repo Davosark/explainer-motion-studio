@@ -44,18 +44,30 @@ export const DataInfographicScene: React.FC<DataInfographicSceneProps> = ({
         style={{
           width: '100%',
           maxWidth: 880,
-          backgroundColor: palette.cardBg,
-          border: `2px solid ${palette.cardBorder}`,
-          borderRadius: 30,
-          padding: '32px 34px',
-          boxShadow: '0 24px 52px rgba(15, 23, 42, 0.2)',
+          backgroundColor: '#FFFFFF',
+          border: '4px solid #0F172A',
+          borderRadius: 32,
+          padding: '34px 36px',
+          boxShadow: '14px 16px 0px #0F172A, 0 24px 52px rgba(15, 23, 42, 0.2)',
         }}
       >
-        <div style={{ fontSize: 34, fontWeight: 900, color: palette.textPrimary }}>
+        <div style={{ fontSize: 36, fontWeight: 900, color: '#0F172A', letterSpacing: '-0.02em' }}>
           {infographic.title}
         </div>
         {infographic.subtitle && (
-          <div style={{ fontSize: 21, fontWeight: 600, color: palette.textSecondary, marginTop: 6 }}>
+          <div
+            style={{
+              display: 'inline-block',
+              backgroundColor: '#FEF3C7',
+              border: '2px solid #0F172A',
+              borderRadius: 12,
+              padding: '6px 14px',
+              fontSize: 20,
+              fontWeight: 800,
+              color: '#0F172A',
+              marginTop: 12,
+            }}
+          >
             {infographic.subtitle}
           </div>
         )}
@@ -150,19 +162,20 @@ export const DataInfographicScene: React.FC<DataInfographicSceneProps> = ({
                       marginBottom: 8,
                     }}
                   >
-                    <span style={{ fontSize: 24, fontWeight: 800, color: palette.textPrimary }}>
+                    <span style={{ fontSize: 25, fontWeight: 800, color: '#0F172A' }}>
                       {item.label}
                     </span>
-                    <span style={{ fontSize: 25, fontWeight: 900, color }}>
+                    <span style={{ fontSize: 28, fontWeight: 900, color }}>
                       {item.displayValue}
                     </span>
                   </div>
                   <div
                     style={{
                       width: '100%',
-                      height: 36,
+                      height: 38,
                       borderRadius: 14,
-                      backgroundColor: 'rgba(148, 163, 184, 0.18)',
+                      border: '2.5px solid #0F172A',
+                      backgroundColor: '#F1F5F9',
                       overflow: 'hidden',
                     }}
                   >

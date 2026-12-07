@@ -1,0 +1,206 @@
+{
+  "episodeId": "nalarmuda-ep03-efek-diderot",
+  "accountId": "nalarmuda",
+  "title": "Efek Diderot: Kenapa Beli 1 Barang Baru Memicu Belanja Berantai?",
+  "hook": "Pernah gak lo niatnya cuma beli satu barang baru — eh sebulan kemudian malah merembet checkout aksesoris, pelengkap, sampai barang lain yang awalnya gak kepikiran?",
+  "cta": "Lo pernah kena Efek Diderot pas beli barang apa nih? Ceritain di kolom komentar, save video ini, dan langsung follow Nalar Muda!",
+  "characterMode": "none",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgmMood": "warm",
+  "sfxEnabled": true,
+  "bgmEnabled": true,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "topicPill": "JEBAKAN BELI 1 BARANG",
+      "topicBadge": "EFEK DOMINO",
+      "template": "phone-ui-mockup",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 0.0,
+      "endSec": 9.59,
+      "narration": "Pernah gak lo niatnya cuma beli satu barang baru — eh sebulan kemudian malah merembet checkout aksesoris, pelengkap, sampai barang lain yang awalnya gak kepikiran?",
+      "pose": "sitting-desk",
+      "expression": "thinking",
+      "prop": "none",
+      "phoneMockup": {
+        "appTitle": "Riwayat Pesanan • Bulan Ini",
+        "appRightTag": "5 Paket!",
+        "itemCategory": "NIAT AWAL CUMA 1 BARANG",
+        "itemTitle": "Beli 1 Barang Impian",
+        "cashLabel": "Rencana Awal Di Kepala",
+        "cashPrice": "Cuma 1x Beli",
+        "cashSubtext": "Janji gak bakal belanja lagi...",
+        "promoBadge": "REALITA SEBULAN KEMUDIAN",
+        "promoPrice": "+4 Pelengkap!",
+        "promoSubtext": "Casing • Charger • Tas • Outfit Serasi",
+        "ctaButtonText": "Kok Merembet Terus?!",
+        "floatingNote": "Dompet bocor berantai!"
+      }
+    },
+    {
+      "id": "scene-2",
+      "topicPill": "PSIKOLOGI BELANJA",
+      "topicBadge": "EFEK DIDEROT",
+      "template": "kinetic-typography",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 9.59,
+      "endSec": 20.46,
+      "narration": "Di psikologi belanja, fenomena domino ini disebut Efek Diderot! Satu barang baru bikin barang lama lo kelihatan kusam dan memicu dorongan buat menyeragamkan semuanya.",
+      "pose": "standing-explain",
+      "expression": "serious",
+      "prop": "none",
+      "kinetic": {
+        "icon": "brain",
+        "kicker": "ISTILAH PSIKOLOGI KONSUMSI",
+        "lines": [
+          "EFEK DIDEROT",
+          "1 Barang Baru Bikin",
+          "Yang Lama Terasa Kusam"
+        ],
+        "highlightWord": "EFEK DIDEROT",
+        "subtext": "Berawal dari filsuf Denis Diderot yang bangkrut gara-gara satu jubah baru memicu ganti seluruh isi rumahnya."
+      }
+    },
+    {
+      "id": "scene-3",
+      "topicPill": "SIMULASI DOMINO NYATA",
+      "topicBadge": "BENGKAK 3,6X!",
+      "template": "receipt-breakdown",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 20.46,
+      "endSec": 31.435,
+      "narration": "Contohnya simpel! Niat awal cuma beli sepatu lari tujuh ratus ribu — tahu-tahu merembet beli jersey, kaos kaki, sampai jam pintar yang totalnya tembus dua setengah juta!",
+      "pose": "standing-excited",
+      "expression": "amazed",
+      "prop": "none",
+      "receipt": {
+        "headerBadge": "STRUK BELANJA BERANTAI",
+        "receiptCode": "#DIDEROT-SPIRAL",
+        "tone": "danger",
+        "title": "Niatnya Cuma Beli Sepatu Lari",
+        "subtitle": "Efek domino dari budget awal Rp700.000",
+        "items": [
+          {
+            "label": "Sepatu Lari Baru (Niat Awal)",
+            "tag": "Pembelian pemicu pertama",
+            "amount": "Rp700.000",
+            "color": "#2563EB"
+          },
+          {
+            "label": "Jersey, Celana & Tas Lari",
+            "tag": "Alasan: 'Biar serasi sama sepatunya'",
+            "amount": "+Rp650.000",
+            "color": "#F59E0B"
+          },
+          {
+            "label": "Smartwatch & TWS Olahraga",
+            "tag": "Alasan: 'Sekalian biar makin niat lari'",
+            "amount": "+Rp1.200.000",
+            "color": "#7C3AED"
+          }
+        ],
+        "totalLabel": "TOTAL AKHIR MEMBENGKAK",
+        "totalAmount": "Rp2,55 Juta!",
+        "meterPercent": 92,
+        "meterLabel": "Lonjakan Dari Rencana Awal",
+        "meterRightLabel": "3,6x Budget!",
+        "stampText": "EFEK DOMINO!"
+      }
+    },
+    {
+      "id": "scene-4",
+      "topicPill": "JEBAKAN IDENTITAS BARU",
+      "topicBadge": "ILUSI LENGKAP",
+      "template": "split-comparison",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 31.435,
+      "endSec": 41.809,
+      "narration": "Otak kita terjebak ilusi kalau satu pembelian lagi bakal bikin semuanya lengkap. Padahal setiap upgrade baru cuma membuka daftar keinginan berikutnya tanpa ujung!",
+      "pose": "standing-explain",
+      "expression": "serious",
+      "prop": "none",
+      "comparison": {
+        "title": "Ilusi Di Kepala vs Realita Efek Diderot",
+        "leftTitle": "Janji Manis Otak Kita",
+        "leftStatus": "good",
+        "leftPoints": [
+          "“Habis beli pelengkap yang ini, udah cukup kok!”",
+          "Merasa pembelian ekstra itu 'kebutuhan wajib'"
+        ],
+        "rightTitle": "Realita Spiral Konsumsi",
+        "rightStatus": "bad",
+        "rightPoints": [
+          "Standar naik terus → muncul rasa kurang yang baru",
+          "Barang menumpuk, tabungan habis tanpa terasa"
+        ]
+      }
+    },
+    {
+      "id": "scene-5",
+      "topicPill": "CARA PUTUS EFEK DOMINO",
+      "topicBadge": "ATURAN 48 JAM",
+      "template": "timeline-steps",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 41.809,
+      "endSec": 52.052,
+      "narration": "Cara putus rantainya? Pakai Aturan Empat Puluh Delapan Jam! Tahan keranjang belanja dua hari penuh, dan hitung dulu biaya ekor pelengkapnya sebelum lo klik bayar!",
+      "pose": "standing-explain",
+      "expression": "thinking",
+      "prop": "none",
+      "timeline": {
+        "title": "3 Tameng Pemutus Efek Diderot",
+        "steps": [
+          {
+            "stepLabel": "TAMENG 01 • ATURAN TUNGGU 48 JAM",
+            "title": "Parkir Di Keranjang Selama 2 Hari",
+            "detail": "Biarkan euforia dopamin turun — 70% keinginan impulsif bakal hilang sendiri.",
+            "highlight": true
+          },
+          {
+            "stepLabel": "TAMENG 02 • HITUNG BIAYA EKOR",
+            "title": "Cek Barang Ini Butuh Pelengkap Apa",
+            "detail": "Kalau butuh aksesoris tambahan mahal, masukkan ke hitungan harga asli!"
+          },
+          {
+            "stepLabel": "TAMENG 03 • ATURAN 1 MASUK 1 KELUAR",
+            "title": "Pakai Barang Lama Sampai Benar-Benar Rusak",
+            "detail": "Jangan ganti barang yang masih berfungsi cuma demi estetika seragam."
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6",
+      "topicPill": "CERITA PENGALAMAN LO!",
+      "topicBadge": "EPISODE 03",
+      "template": "social-cta-card",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 52.052,
+      "endSec": 59.769,
+      "narration": "Lo pernah kena Efek Diderot pas beli barang apa nih? Ceritain di kolom komentar, save video ini, dan langsung follow Nalar Muda!",
+      "pose": "waving-cta",
+      "expression": "happy",
+      "prop": "none",
+      "socialCta": {
+        "badge": "EPISODE 03 • PSIKOLOGI BELANJA",
+        "headline": "Waspadai Biaya Ekor Di Balik Satu Barang Baru.",
+        "pillars": [
+          "Efek Diderot",
+          "Aturan 48 Jam",
+          "Anti Impulsif"
+        ],
+        "questionPrompt": "Lo pernah merembet belanja gara-gara beli 1 barang apa? Komen di bawah!",
+        "followButtonText": "+ Follow @nalarmuda",
+        "subNote": "Save video ini buat pengingat sebelum buka aplikasi belanja!"
+      }
+    }
+  ]
+}

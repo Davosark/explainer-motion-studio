@@ -1,0 +1,13 @@
+{
+  "episodeId": "nalarmuda-ep02-lifestyle-creep",
+  "accountId": "nalarmuda",
+  "idea": "Paradoks Gaji Naik: Gaji 4 Juta vs 10 Juta Sama-Sama Habis Tanggal 20",
+  "createdAt": "2026-12-07T17:10:53.579Z",
+  "checkpoints": {
+    "ide": "done",
+    "naskahStoryboard": "done",
+    "voiceOver": "done",
+    "render3d": "done"
+  },
+  "outputVideo": "episodes\\nalarmuda-ep02-lifestyle-creep\\output\\nalarmuda-ep02-lifestyle-creep.mp4"
+}

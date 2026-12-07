@@ -171,7 +171,7 @@ export const PhoneMockupScene: React.FC<PhoneMockupSceneProps> = ({
                   borderRadius: 999,
                 }}
               >
-                1 Barang
+                {phoneMockup.appRightTag ?? '1 Barang'}
               </span>
             </div>
 

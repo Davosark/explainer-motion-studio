@@ -6,7 +6,8 @@
   "checkpoints": {
     "ide": "done",
     "naskahStoryboard": "done",
-    "voiceOver": "waiting_approval",
-    "render3d": "pending"
-  }
+    "voiceOver": "done",
+    "render3d": "done"
+  },
+  "outputVideo": "episodes\\nalarmuda-ep01-paylater\\output\\nalarmuda-ep01-paylater.mp4"
 }

@@ -63,10 +63,10 @@ export const KineticTypographyScene: React.FC<KineticTypographySceneProps> = ({
     <div
       style={{
         position: 'absolute',
-        top: 230,
-        left: 54,
-        right: 54,
-        bottom: 260,
+        top: 225,
+        left: 52,
+        right: 52,
+        bottom: 245,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -74,92 +74,118 @@ export const KineticTypographyScene: React.FC<KineticTypographySceneProps> = ({
         textAlign: 'center',
       }}
     >
-      {/* Floating Hero Icon */}
       <div
         style={{
-          width: 132,
-          height: 132,
+          width: '100%',
+          maxWidth: 860,
+          backgroundColor: isDarkBackdrop ? 'rgba(15, 23, 42, 0.92)' : '#FFFFFF',
+          border: '4px solid #0F172A',
           borderRadius: 36,
-          backgroundColor: palette.accentPrimary,
+          padding: '42px 38px',
+          boxShadow: '14px 18px 0px #0F172A, 0 26px 54px rgba(15, 23, 42, 0.2)',
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'center',
-          marginBottom: 34,
-          boxShadow: `0 18px 42px ${palette.accentPrimary}55`,
-          transform: `scale(${iconEnter}) translateY(${Math.sin(t * 2.5) * 8}px)`,
         }}
       >
-        <IconComp size={68} color="#FFFFFF" strokeWidth={2.5} />
-      </div>
-
-      {kinetic.kicker && (
+        {/* Floating Hero Icon */}
         <div
           style={{
-            fontSize: 22,
-            fontWeight: 800,
-            color: palette.accentSecondary,
-            textTransform: 'uppercase',
-            letterSpacing: '0.12em',
-            marginBottom: 16,
+            width: 118,
+            height: 118,
+            borderRadius: 30,
+            backgroundColor: palette.accentPrimary,
+            border: '3.5px solid #0F172A',
+            boxShadow: '6px 6px 0px #0F172A',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginBottom: 26,
+            transform: `scale(${iconEnter}) translateY(${Math.sin(t * 2.5) * 6}px)`,
           }}
         >
-          {kinetic.kicker}
+          <IconComp size={60} color="#FFFFFF" strokeWidth={2.6} />
         </div>
-      )}
 
-      {/* Staggered Kinetic Headline Lines */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 14, width: '100%' }}>
-        {kinetic.lines.map((line, idx) => {
-          const lineSpring = spring({
-            frame: Math.max(0, localFrame - idx * 6),
-            fps,
-            config: { damping: 13, stiffness: 185 },
-          });
-          const isHighlight =
-            kinetic.highlightWord &&
-            line.toLowerCase().includes(kinetic.highlightWord.toLowerCase());
+        {kinetic.kicker && (
+          <div
+            style={{
+              backgroundColor: '#FEF3C7',
+              color: '#0F172A',
+              border: '2.5px solid #0F172A',
+              borderRadius: 999,
+              padding: '7px 20px',
+              fontSize: 19,
+              fontWeight: 900,
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
+              marginBottom: 22,
+            }}
+          >
+            {kinetic.kicker}
+          </div>
+        )}
 
-          return (
-            <div
-              key={idx}
-              style={{
-                fontSize: 64,
-                fontWeight: 900,
-                lineHeight: 1.12,
-                letterSpacing: '-0.03em',
-                color: isHighlight ? '#0F172A' : headingColor,
-                backgroundColor: isHighlight ? palette.accentSecondary : 'transparent',
-                padding: isHighlight ? '10px 26px' : '0px',
-                borderRadius: isHighlight ? 22 : 0,
-                alignSelf: 'center',
-                transform: `translateY(${(1 - lineSpring) * 34}px) scale(${0.92 + 0.08 * lineSpring})`,
-                opacity: lineSpring,
-              }}
-            >
-              {line}
-            </div>
-          );
-        })}
-      </div>
-
-      {kinetic.subtext && (
-        <div
-          style={{
-            marginTop: 28,
-            fontSize: 27,
-            fontWeight: 700,
-            color: subColor,
-            maxWidth: 780,
-            lineHeight: 1.4,
-            opacity: spring({
-              frame: Math.max(0, localFrame - kinetic.lines.length * 6),
+        {/* Staggered Kinetic Headline Lines */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, width: '100%' }}>
+          {kinetic.lines.map((line, idx) => {
+            const lineSpring = spring({
+              frame: Math.max(0, localFrame - idx * 6),
               fps,
-            }),
-          }}
-        >
-          {kinetic.subtext}
+              config: { damping: 13, stiffness: 185 },
+            });
+            const isHighlight =
+              kinetic.highlightWord &&
+              line.toLowerCase().includes(kinetic.highlightWord.toLowerCase());
+
+            return (
+              <div
+                key={idx}
+                style={{
+                  fontSize: 54,
+                  fontWeight: 900,
+                  lineHeight: 1.14,
+                  letterSpacing: '-0.03em',
+                  color: isHighlight ? '#0F172A' : headingColor,
+                  backgroundColor: isHighlight ? palette.accentSecondary : 'transparent',
+                  border: isHighlight ? '3px solid #0F172A' : 'none',
+                  boxShadow: isHighlight ? '5px 5px 0px #0F172A' : 'none',
+                  padding: isHighlight ? '10px 26px' : '0px',
+                  borderRadius: isHighlight ? 20 : 0,
+                  alignSelf: 'center',
+                  transform: `translateY(${(1 - lineSpring) * 30}px) scale(${0.92 + 0.08 * lineSpring})`,
+                  opacity: lineSpring,
+                }}
+              >
+                {line}
+              </div>
+            );
+          })}
         </div>
-      )}
+
+        {kinetic.subtext && (
+          <div
+            style={{
+              marginTop: 26,
+              fontSize: 24,
+              fontWeight: 800,
+              color: isDarkBackdrop ? subColor : '#334155',
+              backgroundColor: isDarkBackdrop ? 'rgba(255,255,255,0.06)' : '#F8FAFC',
+              border: '2px solid #CBD5E1',
+              borderRadius: 18,
+              padding: '16px 24px',
+              maxWidth: 760,
+              lineHeight: 1.4,
+              opacity: spring({
+                frame: Math.max(0, localFrame - kinetic.lines.length * 6),
+                fps,
+              }),
+            }}
+          >
+            {kinetic.subtext}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

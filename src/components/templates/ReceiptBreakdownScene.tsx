@@ -1,6 +1,6 @@
 import React from 'react';
 import { spring } from 'remotion';
-import { Receipt, AlertTriangle } from 'lucide-react';
+import { Receipt, AlertTriangle, ShieldCheck } from 'lucide-react';
 import type { AccountProfile, ReceiptBreakdownConfig } from '../../types/schema';
 
 interface ReceiptBreakdownSceneProps {
@@ -46,6 +46,16 @@ export const ReceiptBreakdownScene: React.FC<ReceiptBreakdownSceneProps> = ({
   });
 
   const pct = Math.min(100, Math.max(0, receipt.meterPercent ?? 37));
+  const isSuccess = receipt.tone === 'success';
+  const badgeBg = isSuccess ? '#DCFCE7' : '#FEE2E2';
+  const badgeColor = isSuccess ? '#15803D' : '#B91C1C';
+  const totalBg = isSuccess ? '#ECFDF5' : '#FEF2F2';
+  const totalBorder = isSuccess ? '#10B981' : '#EF4444';
+  const totalTextCol = isSuccess ? '#065F46' : '#991B1B';
+  const totalNumCol = isSuccess ? '#059669' : '#DC2626';
+  const barGradient = isSuccess
+    ? 'linear-gradient(90deg, #34D399 0%, #10B981 65%, #059669 100%)'
+    : 'linear-gradient(90deg, #F59E0B 0%, #EF4444 65%, #DC2626 100%)';
 
   return (
     <div
@@ -89,8 +99,8 @@ export const ReceiptBreakdownScene: React.FC<ReceiptBreakdownSceneProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: 10,
-              backgroundColor: '#FEE2E2',
-              color: '#B91C1C',
+              backgroundColor: badgeBg,
+              color: badgeColor,
               border: '2.5px solid #0F172A',
               padding: '6px 16px',
               borderRadius: 999,
@@ -101,7 +111,9 @@ export const ReceiptBreakdownScene: React.FC<ReceiptBreakdownSceneProps> = ({
             <Receipt size={20} strokeWidth={2.6} />
             <span>{receipt.headerBadge ?? 'STRUK TAGIHAN BULANAN'}</span>
           </div>
-          <span style={{ fontSize: 19, fontWeight: 800, color: '#64748B' }}>#PAYLATER-TRAP</span>
+          <span style={{ fontSize: 19, fontWeight: 800, color: '#64748B' }}>
+            {receipt.receiptCode ?? '#REALITY-CHECK'}
+          </span>
         </div>
 
         <div style={{ fontSize: 38, fontWeight: 900, color: '#0F172A', letterSpacing: '-0.02em' }}>
@@ -198,24 +210,28 @@ export const ReceiptBreakdownScene: React.FC<ReceiptBreakdownSceneProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#FEF2F2',
-            border: '3px solid #EF4444',
+            backgroundColor: totalBg,
+            border: `3px solid ${totalBorder}`,
             borderRadius: 22,
             padding: '18px 24px',
             marginBottom: 22,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <AlertTriangle size={30} color="#DC2626" strokeWidth={2.8} />
-            <span style={{ fontSize: 26, fontWeight: 900, color: '#991B1B' }}>
+            {isSuccess ? (
+              <ShieldCheck size={30} color={totalNumCol} strokeWidth={2.8} />
+            ) : (
+              <AlertTriangle size={30} color={totalNumCol} strokeWidth={2.8} />
+            )}
+            <span style={{ fontSize: 26, fontWeight: 900, color: totalTextCol }}>
               {receipt.totalLabel}
             </span>
           </div>
           <span
             style={{
-              fontSize: 40,
+              fontSize: 38,
               fontWeight: 900,
-              color: '#DC2626',
+              color: totalNumCol,
               letterSpacing: '-0.02em',
             }}
           >
@@ -223,7 +239,7 @@ export const ReceiptBreakdownScene: React.FC<ReceiptBreakdownSceneProps> = ({
           </span>
         </div>
 
-        {/* Salary Drain Gauge Bar */}
+        {/* Salary Drain / Target Gauge Bar */}
         {receipt.meterPercent !== undefined && (
           <div>
             <div
@@ -237,7 +253,9 @@ export const ReceiptBreakdownScene: React.FC<ReceiptBreakdownSceneProps> = ({
               }}
             >
               <span>{receipt.meterLabel ?? 'Porsi Gaji Terkunci'}</span>
-              <span style={{ color: '#DC2626', fontWeight: 900 }}>{pct}% Gaji!</span>
+              <span style={{ color: totalNumCol, fontWeight: 900 }}>
+                {receipt.meterRightLabel ?? `${pct}% Gaji!`}
+              </span>
             </div>
             <div
               style={{
@@ -253,7 +271,7 @@ export const ReceiptBreakdownScene: React.FC<ReceiptBreakdownSceneProps> = ({
                 style={{
                   width: `${pct * meterProgress}%`,
                   height: '100%',
-                  background: 'linear-gradient(90deg, #F59E0B 0%, #EF4444 65%, #DC2626 100%)',
+                  background: barGradient,
                   borderRadius: 999,
                 }}
               />

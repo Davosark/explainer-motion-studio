@@ -1,0 +1,1110 @@
+{
+  "account": {
+    "id": "nalarmuda",
+    "handle": "@nalarmuda",
+    "displayName": "Nalar Muda",
+    "niche": "Logika Kritis, Psikologi, Finansial & Self-Growth Anak Muda",
+    "logoMark": "NM",
+    "environment": "warm-studio",
+    "toneOfVoice": "Conversational cerdas (gue/lo atau kita), rasional, membongkar mitos dengan hitung-hitungan atau logika nyata, hangat & relatable.",
+    "hookFormula": "Pernyataan kontroversial ringan atau perbandingan biaya/nilai yang bikin penonton langsung relate.",
+    "ctaFormula": "Menurut lo gimana, masuk akal gak? Tulis pendapat lo di kolom komentar!",
+    "palette": {
+      "bgPrimary": "#F5F2EB",
+      "bgSecondary": "#EAE4D7",
+      "wallColor": "#ECE6DA",
+      "wallAccent": "#C89B6E",
+      "deskColor": "#D6B28D",
+      "floorColor": "#DDD6C7",
+      "cardBg": "rgba(255, 255, 255, 0.96)",
+      "cardBorder": "#E2E8F0",
+      "textPrimary": "#0F172A",
+      "textSecondary": "#475569",
+      "accentPrimary": "#2563EB",
+      "accentSecondary": "#F59E0B",
+      "captionBg": "#FFFFFF",
+      "captionText": "#0F172A",
+      "captionHighlightBg": "#FACC15",
+      "captionHighlightText": "#0F172A",
+      "badgeBg": "#1E3A8A",
+      "badgeText": "#FFFFFF"
+    },
+    "character": {
+      "name": "Bima Nalar",
+      "skinColor": "#F3C19D",
+      "hairColor": "#271C19",
+      "hairStyle": "neat",
+      "outfitColor": "#1E3A5F",
+      "outfitAccent": "#38BDF8",
+      "pantsColor": "#334155",
+      "shoeColor": "#2DD4BF",
+      "eyeColor": "#111827",
+      "facialHair": "goatee-mustache",
+      "glasses": "none",
+      "accessory": "none",
+      "accessoryColor": "#F59E0B",
+      "blushColor": "#FDA4AF"
+    },
+    "voice": {
+      "provider": "edge-tts",
+      "voiceId": "id-ID-ArdiNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "styleNotes": "Santai seperti ngobrol dengan teman, tegas di angka dan kesimpulan."
+    }
+  },
+  "storyboard": {
+    "episodeId": "nalarmuda-ep02-lifestyle-creep",
+    "accountId": "nalarmuda",
+    "title": "Sistem Anti 'Gaji Numpang Lewat': Rumus 50/30/20 & 3 Kantong",
+    "hook": "Kenapa gaji selalu numpang lewat sebelum akhir bulan? Masalahnya bukan seberapa besar gaji lo — tapi urutan keluarnya yang kebalik!",
+    "cta": "Save video ini biar langsung lo praktikkan pas gajian nanti! Lo sendiri pakai pembagian berapa persen sekarang? Tulis di komentar dan follow Nalar Muda!",
+    "characterMode": "none",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "bgmMood": "warm",
+    "sfxEnabled": true,
+    "bgmEnabled": true,
+    "scenes": [
+      {
+        "id": "scene-1",
+        "topicPill": "KENAPA GAJI NUMPANG LEWAT?",
+        "topicBadge": "SALAH URUTAN",
+        "template": "split-comparison",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 0,
+        "endSec": 11.967,
+        "narration": "Kenapa gaji selalu numpang lewat sebelum akhir bulan? Masalahnya bukan seberapa besar gaji lo — tapi urutan keluarnya yang kebalik! Kebanyakan orang jajan dulu, baru nabung dari sisanya.",
+        "pose": "standing-explain",
+        "expression": "serious",
+        "prop": "none",
+        "comparison": {
+          "title": "Urutan Keluar Gaji yang Menentukan",
+          "leftTitle": "Urutan Salah (Gaji Selalu Habis)",
+          "leftStatus": "bad",
+          "leftPoints": [
+            "Gaji Masuk → Dipakai Jajan & Belanja Dulu",
+            "Sisa Baru Ditabung (Ujungnya Gak Pernah Sisa!)"
+          ],
+          "rightTitle": "Urutan Benar (Pay Yourself First)",
+          "rightStatus": "good",
+          "rightPoints": [
+            "Hari Pertama Gajian → Kunci Tabungan Di Awal",
+            "Baru Pakai Jatah Kebutuhan Pokok & Gaya Hidup"
+          ]
+        }
+      },
+      {
+        "id": "scene-2",
+        "topicPill": "RUMUS ALOKASI DASAR",
+        "topicBadge": "50 / 30 / 20",
+        "template": "data-infographic",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 11.967,
+        "endSec": 24.065,
+        "narration": "Begitu gaji masuk, langsung pecah pakai rumus lima puluh, tiga puluh, dua puluh! Lima puluh persen kebutuhan pokok, tiga puluh persen keinginan, dan dua puluh persen wajib kunci buat tabungan.",
+        "pose": "standing-explain",
+        "expression": "thinking",
+        "prop": "none",
+        "infographic": {
+          "chartType": "bars",
+          "title": "Rumus Alokasi Gaji 50 / 30 / 20",
+          "subtitle": "Fleksibel: bisa 60/20/20 atau 70/10/20 (Tabungan min. 10–20%!)",
+          "items": [
+            {
+              "label": "Kebutuhan Pokok (Makan, Bensin, Tagihan)",
+              "value": 50,
+              "displayValue": "50%",
+              "color": "#2563EB"
+            },
+            {
+              "label": "Keinginan & Gaya Hidup (Ngopi, Hiburan)",
+              "value": 30,
+              "displayValue": "30%",
+              "color": "#F59E0B"
+            },
+            {
+              "label": "Tabungan & Investasi (Wajib Di Awal!)",
+              "value": 20,
+              "displayValue": "20%",
+              "color": "#10B981"
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene-3",
+        "topicPill": "SISTEM 3 REKENING / KANTONG",
+        "topicBadge": "PAY YOURSELF FIRST",
+        "template": "timeline-steps",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 24.065,
+        "endSec": 35.301,
+        "narration": "Jangan pernah campur semua uang di satu rekening! Pisahkan ke tiga kantong di hari yang sama — kantong tabungan tanpa QRIS, kantong operasional wajib, dan e-wallet khusus jajan.",
+        "pose": "standing-explain",
+        "expression": "serious",
+        "prop": "none",
+        "timeline": {
+          "title": "Pisahkan 3 Kantong Di Hari Gajian",
+          "steps": [
+            {
+              "stepLabel": "KANTONG 01 • TABUNGAN (20%)",
+              "title": "Rekening Tanpa QRIS & App Belanja",
+              "detail": "Anggap uang ini sudah 'hilang' & dilarang tarik kecuali darurat.",
+              "highlight": true
+            },
+            {
+              "stepLabel": "KANTONG 02 • OPERASIONAL WAJIB (50%)",
+              "title": "Khusus Tagihan, Bensin & Makan Harian",
+              "detail": "Kebutuhan dasar aman tanpa kecampur dana nongkrong."
+            },
+            {
+              "stepLabel": "KANTONG 03 • JAJAN & QRIS (30%)",
+              "title": "Habis Tanggal 20 = Puasa Jajan!",
+              "detail": "Pantang ambil saldo dari Kantong 1 atau Kantong 2."
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene-4",
+        "topicPill": "TRIK JATAH JAJAN",
+        "topicBadge": "BAGI 4 MINGGU",
+        "template": "phone-ui-mockup",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 35.301,
+        "endSec": 45.048,
+        "narration": "Biar gak kalap minggu pertama, jangan taruh uang jajan sebulan sekaligus di QRIS! Kalau jatah lo delapan ratus ribu, pindahkan dua ratus ribu aja setiap hari Senin.",
+        "pose": "sitting-desk",
+        "expression": "amazed",
+        "prop": "none",
+        "phoneMockup": {
+          "appTitle": "Kantong Jajan • QRIS",
+          "appRightTag": "4 Minggu",
+          "itemCategory": "SIMULASI BUDGET JAJAN",
+          "itemTitle": "Jatah Sebulan: Rp800.000",
+          "cashLabel": "Cara Salah (Isi Penuh Awal Bulan)",
+          "cashPrice": "Rp800.000",
+          "cashSubtext": "Rawan kalap & ludes di minggu ke-1!",
+          "promoBadge": "TRIK TOP-UP TIAP SENIN",
+          "promoPrice": "Rp200.000 / Senin",
+          "promoSubtext": "Jatah terkontrol • Aman 4 minggu penuh!",
+          "ctaButtonText": "Transfer Jatah Senin Ini",
+          "floatingNote": "Anti kalap minggu pertama!"
+        }
+      },
+      {
+        "id": "scene-5",
+        "topicPill": "REM IMPULSIF & BOCOR HALUS",
+        "topicBadge": "ATURAN 48 JAM",
+        "template": "receipt-breakdown",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 45.048,
+        "endSec": 56.676,
+        "narration": "Terakhir, pakai aturan tunggu empat puluh delapan jam sebelum checkout barang diskon, dan catat jajan receh harian kayak ongkir atau kopi — karena di situlah gaji paling sering bocor!",
+        "pose": "standing-explain",
+        "expression": "thinking",
+        "prop": "none",
+        "receipt": {
+          "headerBadge": "DISIPLIN ANTI BOCOR HALUS",
+          "receiptCode": "#48-HOUR-RULE",
+          "tone": "success",
+          "title": "2 Rem Penjaga Saldo Bulanan",
+          "subtitle": "Kebiasaan simpel pencegah belanja impulsif",
+          "items": [
+            {
+              "label": "Aturan Tunggu 48 Jam",
+              "tag": "Tahan 2 hari sebelum checkout barang diskon",
+              "amount": "Impulsif Hilang",
+              "color": "#10B981"
+            },
+            {
+              "label": "Catat Kopi Rp15–25 Rb/hari",
+              "tag": "Terasa receh, padahal sebulan tembus Rp600 Rb+",
+              "amount": "Wajib Catat",
+              "color": "#F59E0B"
+            },
+            {
+              "label": "Pantau Ongkir & Jajan Kecil",
+              "tag": "Sumber utama bocor halus tanpa terasa",
+              "amount": "Terkendali",
+              "color": "#2563EB"
+            }
+          ],
+          "totalLabel": "POS TABUNGAN AMAN",
+          "totalAmount": "Min. 10–20%",
+          "meterPercent": 100,
+          "meterLabel": "Disiplin Gajian Terjaga",
+          "meterRightLabel": "Pantang Diganggu!",
+          "stampText": "ANTI NUMPANG LEWAT!"
+        }
+      },
+      {
+        "id": "scene-6",
+        "topicPill": "PRAKTIK MULAI GAJIAN INI",
+        "topicBadge": "SAVE & FOLLOW",
+        "template": "social-cta-card",
+        "characterMode": "none",
+        "location": "editorial-grid",
+        "startSec": 56.676,
+        "endSec": 66.117,
+        "narration": "Save video ini biar langsung lo praktikkan pas gajian nanti! Lo sendiri pakai pembagian berapa persen sekarang? Tulis di komentar dan follow Nalar Muda!",
+        "pose": "waving-cta",
+        "expression": "happy",
+        "prop": "none",
+        "socialCta": {
+          "badge": "EPISODE 02 • SISTEM GAJIAN",
+          "headline": "Bukan Seberapa Besar Gajinya, Tapi Urutan Mengelolanya.",
+          "pillars": [
+            "Rumus 50/30/20",
+            "Sistem 3 Kantong",
+            "Trik 4 Senin & 48 Jam"
+          ],
+          "questionPrompt": "Lo sekarang tim 50/30/20 atau 70/10/20? Tulis di kolom komentar!",
+          "followButtonText": "+ Follow @nalarmuda",
+          "subNote": "Save panduan ini buat dibuka pas hari gajian!"
+        }
+      }
+    ]
+  },
+  "captions": [
+    {
+      "word": "Kenapa",
+      "start": 0,
+      "end": 0.389
+    },
+    {
+      "word": "gaji",
+      "start": 0.404,
+      "end": 0.659
+    },
+    {
+      "word": "selalu",
+      "start": 0.674,
+      "end": 1.063
+    },
+    {
+      "word": "numpang",
+      "start": 1.078,
+      "end": 1.534
+    },
+    {
+      "word": "lewat",
+      "start": 1.549,
+      "end": 1.871
+    },
+    {
+      "word": "sebelum",
+      "start": 1.886,
+      "end": 2.343
+    },
+    {
+      "word": "akhir",
+      "start": 2.358,
+      "end": 2.679
+    },
+    {
+      "word": "bulan?",
+      "start": 2.694,
+      "end": 3.538
+    },
+    {
+      "word": "Masalahnya",
+      "start": 3.553,
+      "end": 4.211
+    },
+    {
+      "word": "bukan",
+      "start": 4.226,
+      "end": 4.548
+    },
+    {
+      "word": "seberapa",
+      "start": 4.563,
+      "end": 5.087
+    },
+    {
+      "word": "besar",
+      "start": 5.102,
+      "end": 5.424
+    },
+    {
+      "word": "gaji",
+      "start": 5.439,
+      "end": 6.076
+    },
+    {
+      "word": "lo",
+      "start": 6.091,
+      "end": 6.211
+    },
+    {
+      "word": "—",
+      "start": 6.226,
+      "end": 6.278
+    },
+    {
+      "word": "tapi",
+      "start": 6.293,
+      "end": 6.548
+    },
+    {
+      "word": "urutan",
+      "start": 6.563,
+      "end": 6.952
+    },
+    {
+      "word": "keluarnya",
+      "start": 6.967,
+      "end": 7.558
+    },
+    {
+      "word": "yang",
+      "start": 7.573,
+      "end": 7.828
+    },
+    {
+      "word": "kebalik!",
+      "start": 7.843,
+      "end": 8.761
+    },
+    {
+      "word": "Kebanyakan",
+      "start": 8.776,
+      "end": 9.435
+    },
+    {
+      "word": "orang",
+      "start": 9.45,
+      "end": 9.772
+    },
+    {
+      "word": "jajan",
+      "start": 9.787,
+      "end": 10.108
+    },
+    {
+      "word": "dulu,",
+      "start": 10.123,
+      "end": 10.378
+    },
+    {
+      "word": "baru",
+      "start": 10.393,
+      "end": 10.647
+    },
+    {
+      "word": "nabung",
+      "start": 10.662,
+      "end": 11.051
+    },
+    {
+      "word": "dari",
+      "start": 11.066,
+      "end": 11.321
+    },
+    {
+      "word": "sisanya.",
+      "start": 11.336,
+      "end": 11.401
+    },
+    {
+      "word": "Begitu",
+      "start": 11.967,
+      "end": 12.38
+    },
+    {
+      "word": "gaji",
+      "start": 12.395,
+      "end": 12.665
+    },
+    {
+      "word": "masuk,",
+      "start": 12.68,
+      "end": 13.021
+    },
+    {
+      "word": "langsung",
+      "start": 13.036,
+      "end": 13.591
+    },
+    {
+      "word": "pecah",
+      "start": 13.606,
+      "end": 14.119
+    },
+    {
+      "word": "pakai",
+      "start": 14.134,
+      "end": 14.476
+    },
+    {
+      "word": "rumus",
+      "start": 14.491,
+      "end": 14.832
+    },
+    {
+      "word": "lima",
+      "start": 14.847,
+      "end": 15.117
+    },
+    {
+      "word": "puluh,",
+      "start": 15.132,
+      "end": 15.473
+    },
+    {
+      "word": "tiga",
+      "start": 15.488,
+      "end": 15.758
+    },
+    {
+      "word": "puluh,",
+      "start": 15.773,
+      "end": 16.115
+    },
+    {
+      "word": "dua",
+      "start": 16.13,
+      "end": 16.329
+    },
+    {
+      "word": "puluh!",
+      "start": 16.344,
+      "end": 16.685
+    },
+    {
+      "word": "Lima",
+      "start": 16.7,
+      "end": 16.97
+    },
+    {
+      "word": "puluh",
+      "start": 16.985,
+      "end": 17.728
+    },
+    {
+      "word": "persen",
+      "start": 17.743,
+      "end": 18.156
+    },
+    {
+      "word": "kebutuhan",
+      "start": 18.171,
+      "end": 18.797
+    },
+    {
+      "word": "pokok,",
+      "start": 18.812,
+      "end": 19.4
+    },
+    {
+      "word": "tiga",
+      "start": 19.415,
+      "end": 19.685
+    },
+    {
+      "word": "puluh",
+      "start": 19.7,
+      "end": 20.042
+    },
+    {
+      "word": "persen",
+      "start": 20.057,
+      "end": 20.469
+    },
+    {
+      "word": "keinginan,",
+      "start": 20.484,
+      "end": 21.111
+    },
+    {
+      "word": "dan",
+      "start": 21.126,
+      "end": 21.324
+    },
+    {
+      "word": "dua",
+      "start": 21.339,
+      "end": 21.538
+    },
+    {
+      "word": "puluh",
+      "start": 21.553,
+      "end": 21.895
+    },
+    {
+      "word": "persen",
+      "start": 21.91,
+      "end": 22.322
+    },
+    {
+      "word": "wajib",
+      "start": 22.337,
+      "end": 22.678
+    },
+    {
+      "word": "kunci",
+      "start": 22.693,
+      "end": 23.035
+    },
+    {
+      "word": "buat",
+      "start": 23.05,
+      "end": 23.32
+    },
+    {
+      "word": "tabungan.",
+      "start": 23.335,
+      "end": 23.4
+    },
+    {
+      "word": "Jangan",
+      "start": 24.065,
+      "end": 24.449
+    },
+    {
+      "word": "pernah",
+      "start": 24.464,
+      "end": 24.848
+    },
+    {
+      "word": "campur",
+      "start": 24.863,
+      "end": 25.246
+    },
+    {
+      "word": "semua",
+      "start": 25.261,
+      "end": 25.579
+    },
+    {
+      "word": "uang",
+      "start": 25.594,
+      "end": 25.845
+    },
+    {
+      "word": "di",
+      "start": 25.86,
+      "end": 25.977
+    },
+    {
+      "word": "satu",
+      "start": 25.992,
+      "end": 26.243
+    },
+    {
+      "word": "rekening!",
+      "start": 26.258,
+      "end": 26.775
+    },
+    {
+      "word": "Pisahkan",
+      "start": 26.79,
+      "end": 27.729
+    },
+    {
+      "word": "ke",
+      "start": 27.744,
+      "end": 27.862
+    },
+    {
+      "word": "tiga",
+      "start": 27.877,
+      "end": 28.128
+    },
+    {
+      "word": "kantong",
+      "start": 28.143,
+      "end": 28.594
+    },
+    {
+      "word": "di",
+      "start": 28.609,
+      "end": 28.726
+    },
+    {
+      "word": "hari",
+      "start": 28.741,
+      "end": 28.992
+    },
+    {
+      "word": "yang",
+      "start": 29.007,
+      "end": 29.258
+    },
+    {
+      "word": "sama",
+      "start": 29.273,
+      "end": 29.524
+    },
+    {
+      "word": "—",
+      "start": 29.539,
+      "end": 30.01
+    },
+    {
+      "word": "kantong",
+      "start": 30.025,
+      "end": 30.475
+    },
+    {
+      "word": "tabungan",
+      "start": 30.49,
+      "end": 31.007
+    },
+    {
+      "word": "tanpa",
+      "start": 31.022,
+      "end": 31.339
+    },
+    {
+      "word": "QRIS,",
+      "start": 31.354,
+      "end": 31.945
+    },
+    {
+      "word": "kantong",
+      "start": 31.96,
+      "end": 32.411
+    },
+    {
+      "word": "operasional",
+      "start": 32.426,
+      "end": 33.398
+    },
+    {
+      "word": "wajib,",
+      "start": 33.413,
+      "end": 33.73
+    },
+    {
+      "word": "dan",
+      "start": 33.745,
+      "end": 33.93
+    },
+    {
+      "word": "e-wallet",
+      "start": 33.945,
+      "end": 34.395
+    },
+    {
+      "word": "khusus",
+      "start": 34.41,
+      "end": 34.794
+    },
+    {
+      "word": "jajan.",
+      "start": 34.809,
+      "end": 34.874
+    },
+    {
+      "word": "Biar",
+      "start": 35.301,
+      "end": 35.551
+    },
+    {
+      "word": "gak",
+      "start": 35.566,
+      "end": 35.75
+    },
+    {
+      "word": "kalap",
+      "start": 35.765,
+      "end": 36.081
+    },
+    {
+      "word": "minggu",
+      "start": 36.096,
+      "end": 36.478
+    },
+    {
+      "word": "pertama,",
+      "start": 36.493,
+      "end": 36.942
+    },
+    {
+      "word": "jangan",
+      "start": 36.957,
+      "end": 37.339
+    },
+    {
+      "word": "taruh",
+      "start": 37.354,
+      "end": 37.671
+    },
+    {
+      "word": "uang",
+      "start": 37.686,
+      "end": 37.936
+    },
+    {
+      "word": "jajan",
+      "start": 37.951,
+      "end": 38.267
+    },
+    {
+      "word": "sebulan",
+      "start": 38.282,
+      "end": 38.73
+    },
+    {
+      "word": "sekaligus",
+      "start": 38.745,
+      "end": 39.327
+    },
+    {
+      "word": "di",
+      "start": 39.342,
+      "end": 39.459
+    },
+    {
+      "word": "QRIS!",
+      "start": 39.474,
+      "end": 39.724
+    },
+    {
+      "word": "Kalau",
+      "start": 39.739,
+      "end": 40.576
+    },
+    {
+      "word": "jatah",
+      "start": 40.591,
+      "end": 40.908
+    },
+    {
+      "word": "lo",
+      "start": 40.923,
+      "end": 41.04
+    },
+    {
+      "word": "delapan",
+      "start": 41.055,
+      "end": 41.504
+    },
+    {
+      "word": "ratus",
+      "start": 41.519,
+      "end": 41.835
+    },
+    {
+      "word": "ribu,",
+      "start": 41.85,
+      "end": 42.1
+    },
+    {
+      "word": "pindahkan",
+      "start": 42.115,
+      "end": 42.886
+    },
+    {
+      "word": "dua",
+      "start": 42.901,
+      "end": 43.084
+    },
+    {
+      "word": "ratus",
+      "start": 43.099,
+      "end": 43.416
+    },
+    {
+      "word": "ribu",
+      "start": 43.431,
+      "end": 43.681
+    },
+    {
+      "word": "aja",
+      "start": 43.696,
+      "end": 43.879
+    },
+    {
+      "word": "setiap",
+      "start": 43.894,
+      "end": 44.277
+    },
+    {
+      "word": "hari",
+      "start": 44.292,
+      "end": 44.542
+    },
+    {
+      "word": "Senin.",
+      "start": 44.557,
+      "end": 44.622
+    },
+    {
+      "word": "Terakhir,",
+      "start": 45.048,
+      "end": 45.59
+    },
+    {
+      "word": "pakai",
+      "start": 45.605,
+      "end": 46.331
+    },
+    {
+      "word": "aturan",
+      "start": 46.346,
+      "end": 46.749
+    },
+    {
+      "word": "tunggu",
+      "start": 46.764,
+      "end": 47.167
+    },
+    {
+      "word": "empat",
+      "start": 47.182,
+      "end": 47.515
+    },
+    {
+      "word": "puluh",
+      "start": 47.53,
+      "end": 47.864
+    },
+    {
+      "word": "delapan",
+      "start": 47.879,
+      "end": 48.351
+    },
+    {
+      "word": "jam",
+      "start": 48.366,
+      "end": 48.56
+    },
+    {
+      "word": "sebelum",
+      "start": 48.575,
+      "end": 49.048
+    },
+    {
+      "word": "checkout",
+      "start": 49.063,
+      "end": 49.606
+    },
+    {
+      "word": "barang",
+      "start": 49.621,
+      "end": 50.31
+    },
+    {
+      "word": "diskon,",
+      "start": 50.325,
+      "end": 50.728
+    },
+    {
+      "word": "dan",
+      "start": 50.743,
+      "end": 50.937
+    },
+    {
+      "word": "catat",
+      "start": 50.952,
+      "end": 51.286
+    },
+    {
+      "word": "jajan",
+      "start": 51.301,
+      "end": 51.634
+    },
+    {
+      "word": "receh",
+      "start": 51.649,
+      "end": 51.982
+    },
+    {
+      "word": "harian",
+      "start": 51.997,
+      "end": 52.401
+    },
+    {
+      "word": "kayak",
+      "start": 52.416,
+      "end": 52.749
+    },
+    {
+      "word": "ongkir",
+      "start": 52.764,
+      "end": 53.167
+    },
+    {
+      "word": "atau",
+      "start": 53.182,
+      "end": 53.446
+    },
+    {
+      "word": "kopi",
+      "start": 53.461,
+      "end": 53.923
+    },
+    {
+      "word": "—",
+      "start": 53.938,
+      "end": 53.992
+    },
+    {
+      "word": "karena",
+      "start": 54.007,
+      "end": 54.41
+    },
+    {
+      "word": "di",
+      "start": 54.425,
+      "end": 54.55
+    },
+    {
+      "word": "situlah",
+      "start": 54.565,
+      "end": 55.037
+    },
+    {
+      "word": "gaji",
+      "start": 55.052,
+      "end": 55.316
+    },
+    {
+      "word": "paling",
+      "start": 55.331,
+      "end": 55.734
+    },
+    {
+      "word": "sering",
+      "start": 55.749,
+      "end": 56.152
+    },
+    {
+      "word": "bocor!",
+      "start": 56.167,
+      "end": 56.501
+    },
+    {
+      "word": "Save",
+      "start": 56.676,
+      "end": 56.92
+    },
+    {
+      "word": "video",
+      "start": 56.935,
+      "end": 57.243
+    },
+    {
+      "word": "ini",
+      "start": 57.258,
+      "end": 57.438
+    },
+    {
+      "word": "biar",
+      "start": 57.453,
+      "end": 57.697
+    },
+    {
+      "word": "langsung",
+      "start": 57.712,
+      "end": 58.214
+    },
+    {
+      "word": "lo",
+      "start": 58.229,
+      "end": 58.344
+    },
+    {
+      "word": "praktikkan",
+      "start": 58.359,
+      "end": 58.991
+    },
+    {
+      "word": "pas",
+      "start": 59.006,
+      "end": 59.185
+    },
+    {
+      "word": "gajian",
+      "start": 59.2,
+      "end": 59.573
+    },
+    {
+      "word": "nanti!",
+      "start": 59.588,
+      "end": 59.897
+    },
+    {
+      "word": "Lo",
+      "start": 59.912,
+      "end": 60.027
+    },
+    {
+      "word": "sendiri",
+      "start": 60.042,
+      "end": 61.008
+    },
+    {
+      "word": "pakai",
+      "start": 61.023,
+      "end": 61.331
+    },
+    {
+      "word": "pembagian",
+      "start": 61.346,
+      "end": 61.914
+    },
+    {
+      "word": "berapa",
+      "start": 61.929,
+      "end": 62.302
+    },
+    {
+      "word": "persen",
+      "start": 62.317,
+      "end": 62.69
+    },
+    {
+      "word": "sekarang?",
+      "start": 62.705,
+      "end": 63.616
+    },
+    {
+      "word": "Tulis",
+      "start": 63.631,
+      "end": 63.939
+    },
+    {
+      "word": "di",
+      "start": 63.954,
+      "end": 64.069
+    },
+    {
+      "word": "komentar",
+      "start": 64.084,
+      "end": 64.587
+    },
+    {
+      "word": "dan",
+      "start": 64.602,
+      "end": 64.781
+    },
+    {
+      "word": "follow",
+      "start": 64.796,
+      "end": 65.169
+    },
+    {
+      "word": "Nalar",
+      "start": 65.184,
+      "end": 65.493
+    },
+    {
+      "word": "Muda!",
+      "start": 65.508,
+      "end": 65.752
+    }
+  ],
+  "audioSrc": "_active/vo.mp3",
+  "bgmSrc": null
+}
