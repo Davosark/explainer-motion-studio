@@ -1,0 +1,199 @@
+{
+  "episodeId": "nalarmuda-ep04-mental-accounting",
+  "accountId": "nalarmuda",
+  "title": "Mental Accounting: Kenapa Uang Bonus Lebih Cepat Habis?",
+  "hook": "Halo, kenalin gue Bima dari Nalar Muda! Pernah gak sih lo ngerasa uang THR atau bonus tuh ngilang jauh lebih cepat daripada gaji bulanan?",
+  "cta": "Untuk konten berikutnya, lo mau kita bahas topik apa lagi? Silakan komen di bawah, dan jangan lupa follow Nalar Muda!",
+  "characterMode": "none",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgmMood": "warm",
+  "sfxEnabled": true,
+  "bgmEnabled": true,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "topicPill": "KENALAN SAMA BIMA • EPISODE 04",
+      "topicBadge": "MENTAL ACCOUNTING",
+      "template": "host-explainer",
+      "characterMode": "stylized-3d",
+      "characterPlacement": "center",
+      "location": "editorial-grid",
+      "startSec": 0.0,
+      "endSec": 8.982,
+      "narration": "Halo, kenalin gue Bima dari Nalar Muda! Pernah gak sih lo ngerasa uang THR atau bonus tuh ngilang jauh lebih cepat daripada uang gaji bulanan?",
+      "pose": "waving-cta",
+      "expression": "happy",
+      "prop": "none",
+      "card": {
+        "type": "title-hook",
+        "kicker": "SALAM KENAL! • HOST @NALARMUDA",
+        "title": "Halo, Gue Bima!",
+        "subtitle": "Kenapa Uang Bonus Lebih Cepat Habis?"
+      }
+    },
+    {
+      "id": "scene-2",
+      "topicPill": "ILUSI AMPLOP DI KEPALA",
+      "topicBadge": "RICHARD THALER",
+      "template": "kinetic-typography",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 8.982,
+      "endSec": 19.704,
+      "narration": "Padahal nilai seratus ribu dari gaji sama bonus itu persis! Tapi otak kita kena jebakan Mental Accounting — diam-diam ngasih label berbeda ke tiap sumber uang.",
+      "pose": "standing-explain",
+      "expression": "serious",
+      "prop": "none",
+      "kinetic": {
+        "icon": "brain",
+        "kicker": "PSIKOLOGI EKONOMI PERILAKU",
+        "lines": [
+          "MENTAL ACCOUNTING",
+          "Nilai Uangnya Sama,",
+          "Perlakuan Otak Beda!"
+        ],
+        "highlightWord": "MENTAL ACCOUNTING",
+        "subtext": "Otak memisahkan uang ke 'amplop gaji' yang ketat dan 'amplop rezeki dadakan' yang longgar."
+      }
+    },
+    {
+      "id": "scene-3",
+      "topicPill": "SIMULASI SALDO HP LO",
+      "topicBadge": "GAJI VS BONUS",
+      "template": "phone-ui-mockup",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 19.704,
+      "endSec": 31.524,
+      "narration": "Lihat bedanya: pas megang gaji, lo mikir keras sebelum jajan. Tapi begitu masuk notifikasi bonus dua juta, suara di kepala langsung bilang — ah, ini kan uang kaget!",
+      "pose": "thinking",
+      "expression": "thinking",
+      "prop": "none",
+      "phoneMockup": {
+        "appTitle": "Dompet Digital • Notifikasi Masuk",
+        "appRightTag": "BONUS CAIR!",
+        "itemCategory": "LABEL OTOMATIS DI KEPALA LO",
+        "itemTitle": "Saldo Gaji vs Saldo Bonus",
+        "cashLabel": "Amplop Uang Gaji (Kerja Keras)",
+        "cashPrice": "Dijaga Ketat",
+        "cashSubtext": "Cek harga, bandingin promo, tahan jajan",
+        "promoBadge": "AMPLOP BONUS / THR (+RP2 JT)",
+        "promoPrice": "Mode Foya-Foya!",
+        "promoSubtext": "“Ah, ini uang ekstra — gampang dicari lagi!”",
+        "ctaButtonText": "Checkout Sekarang Deh!",
+        "floatingNote": "Padahal rupiahnya sama!"
+      }
+    },
+    {
+      "id": "scene-4",
+      "topicPill": "JEJAK REKENING AKHIR PEKAN",
+      "topicBadge": "LUDES 3 HARI",
+      "template": "receipt-breakdown",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 31.524,
+      "endSec": 41.265,
+      "narration": "Akibatnya? Dalam tiga hari aja uang bonus dua juta langsung menguap buat traktiran, checkout keranjang lama, sampai self-reward yang gak masuk budget!",
+      "pose": "shocked",
+      "expression": "amazed",
+      "prop": "none",
+      "receipt": {
+        "headerBadge": "STRUK UANG KAGET",
+        "receiptCode": "#BONUS-LUDES",
+        "tone": "danger",
+        "title": "Nasib Bonus Rp2.000.000",
+        "subtitle": "Keluar tanpa rasa bersalah dalam 72 jam",
+        "items": [
+          {
+            "label": "Traktir & Nongkrong Dadakan",
+            "tag": "“Mumpung lagi ada rezeki lebih!”",
+            "amount": "Rp550.000",
+            "color": "#F59E0B"
+          },
+          {
+            "label": "Checkout Wishlist Keranjang",
+            "tag": "Barang yang tertunda 2 bulan",
+            "amount": "Rp850.000",
+            "color": "#2563EB"
+          },
+          {
+            "label": "Self-Reward & Jajan Impulsif",
+            "tag": "Kopi, dessert & ongkir instan",
+            "amount": "Rp600.000",
+            "color": "#7C3AED"
+          }
+        ],
+        "totalLabel": "SISA BONUS AKHIR PEKAN",
+        "totalAmount": "Rp0 (Ludes!)",
+        "meterPercent": 100,
+        "meterLabel": "Kecepatan Habis vs Gaji",
+        "meterRightLabel": "3x Lebih Cepat!",
+        "stampText": "MENTAL ACCOUNTING!"
+      }
+    },
+    {
+      "id": "scene-5",
+      "topicPill": "CARA AKALI OTAK LO",
+      "topicBadge": "3 ATURAN EMAS",
+      "template": "timeline-steps",
+      "characterMode": "none",
+      "location": "editorial-grid",
+      "startSec": 41.265,
+      "endSec": 53.549,
+      "narration": "Biar bonus lo gak cuma lewat doang, gabungin dulu ke rekening utama! Lalu langsung bagi di menit pertama: setengah buat tabungan atau investasi, baru sisanya lo nikmatin tanpa rasa bersalah.",
+      "pose": "standing-explain",
+      "expression": "neutral",
+      "prop": "none",
+      "timeline": {
+        "title": "3 Jurus Amankan Uang Bonus & THR",
+        "steps": [
+          {
+            "stepLabel": "LANGKAH 01 • NETRALKAN LABEL",
+            "title": "Gabung Ke Rekening Utama Dulu",
+            "detail": "Jangan pisahkan jadi 'uang kaget' — perlakukan sama persis seperti gaji kerja keras.",
+            "highlight": true
+          },
+          {
+            "stepLabel": "LANGKAH 02 • POTONG DI MENIT PERTAMA",
+            "title": "Langsung Bagi 50% Tabung — 50% Pakai",
+            "detail": "Sisihkan separuh ke dana darurat/investasi sebelum sempat lihat promo belanja."
+          },
+          {
+            "stepLabel": "LANGKAH 03 • REM 72 JAM",
+            "title": "Tunggu 3 Hari Sebelum Checkout Besar",
+            "detail": "Beri waktu logika menang atas euforia saldo baru masuk."
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6",
+      "topicPill": "GILIRAN LO PILIH TOPIK!",
+      "topicBadge": "EPISODE 04",
+      "template": "social-cta-card",
+      "characterMode": "stylized-3d",
+      "characterPlacement": "center",
+      "location": "editorial-grid",
+      "startSec": 53.549,
+      "endSec": 63.092,
+      "narration": "Gue Bima — dan untuk konten berikutnya, lo pengen kita bahas topik apa lagi nih? Silakan komen di bawah, save video ini, dan follow Nalar Muda!",
+      "pose": "waving-cta",
+      "expression": "happy",
+      "prop": "none",
+      "socialCta": {
+        "badge": "EPISODE 04 • BIMA @NALARMUDA",
+        "headline": "Semua Rupiah Nilainya Sama — Jangan Kasih Label Beda.",
+        "pillars": [
+          "Mental Accounting",
+          "Aturan 50/50",
+          "Anti Boncos"
+        ],
+        "questionPrompt": "Konten berikutnya mau bahas apa lagi nih? Silakan komen di bawah ya!",
+        "followButtonText": "+ Follow @nalarmuda",
+        "subNote": "Komen ide lo — topik paling menarik bakal gue bedah di Episode 05!"
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "episodeId": "suaradongengkita-kotak-kakek-p1",
+  "accountId": "suaradongengkita",
+  "title": "Kotak Kayu Tanpa Kunci Warisan Kakek (Part 1)",
+  "hook": "Waktu Kakek meninggal, ia cuma mewariskan kotak kayu rapat tanpa lubang kunci dan peta tiga lokasi rahasia!",
+  "cta": "Siapa sosok di foto itu? Follow Suara Dongeng Kita dan komen Lanjut Part Dua!",
+  "characterMode": "voxel",
+  "defaultTemplate": "storybook-scene",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "p1-scene-1",
+      "topicPill": "WARISAN ANEH KAKEK",
+      "topicBadge": "PART 1",
+      "template": "storybook-scene",
+      "characterMode": "voxel",
+      "location": "studio",
+      "startSec": 0.0,
+      "endSec": 9.0,
+      "narration": "Waktu Kakek meninggal, ia gak mewariskan uang sepeser pun — cuma sebuah kotak kayu rapat tanpa lubang kunci, dan sepucuk peta bertuliskan tiga lokasi!",
+      "pose": "holding-book",
+      "expression": "thinking",
+      "prop": "lantern",
+      "story": {
+        "chapterLabel": "PART 1 • RUANG PENINGGALAN",
+        "captionTitle": "Kotak Kayu Tanpa Lubang Kunci",
+        "narrativeBeat": "Hanya ada sepucuk surat & peta tiga lokasi rahasia"
+      }
+    },
+    {
+      "id": "p1-scene-2",
+      "topicPill": "JEJAK PERTAMA: DESA",
+      "topicBadge": "PETUNJUK 1",
+      "template": "storybook-scene",
+      "characterMode": "voxel",
+      "location": "village",
+      "startSec": 9.0,
+      "endSec": 19.5,
+      "narration": "Di suratnya tertulis: jangan paksa buka kotak ini! Temui tiga orang di peta, lalu tanyakan apa yang pernah Kakek titipkan. Aku pun berangkat ke toko roti tua di ujung desa.",
+      "pose": "walking",
+      "expression": "neutral",
+      "prop": "none",
+      "story": {
+        "chapterLabel": "LOKASI 1 • DESA LEMBAH",
+        "captionTitle": "Pesan Terakhir di Surat Kakek",
+        "narrativeBeat": "“Tanyakan: Apa yang pernah Kakek titipkan padamu?”"
+      }
+    },
+    {
+      "id": "p1-scene-3",
+      "topicPill": "RAHASIA DI BALIK HUTAN",
+      "topicBadge": "20 TAHUN LALU",
+      "template": "storybook-scene",
+      "characterMode": "voxel",
+      "location": "forest",
+      "startSec": 19.5,
+      "endSec": 31.0,
+      "narration": "Anehnya, pemilik toko roti itu langsung menangis! Katanya dua puluh tahun lalu Kakek menolongnya dari bangkrut, dengan satu syarat aneh — rutin mengantar makanan ke sebuah gubuk di tengah hutan!",
+      "pose": "running",
+      "expression": "amazed",
+      "prop": "lantern",
+      "story": {
+        "chapterLabel": "LOKASI 2 • HUTAN RIMBA",
+        "captionTitle": "Pengakuan Mengejutkan Tukang Roti",
+        "narrativeBeat": "Janji rahasia mengantar makanan ke gubuk tengah hutan"
+      }
+    },
+    {
+      "id": "p1-scene-4",
+      "topicPill": "KEJUTAN DI TITIK KEDUA",
+      "topicBadge": "BUKAN GUBUK!",
+      "template": "storybook-scene",
+      "characterMode": "voxel",
+      "location": "palace",
+      "startSec": 31.0,
+      "endSec": 41.5,
+      "narration": "Aku nekat menembus hutan... tapi bukannya gubuk tua, di sana berdiri kediaman super megah! Dan pemiliknya keluar sambil memegang kepingan kayu yang ukirannya persis sama dengan kotak Kakek!",
+      "pose": "shocked",
+      "expression": "amazed",
+      "prop": "book",
+      "story": {
+        "chapterLabel": "LOKASI 3 • KEDIAMAN MEGAH",
+        "captionTitle": "Gubuk Tua Itu Kini Bak Istana!",
+        "narrativeBeat": "Pemiliknya memegang kepingan kayu berukir sama persis"
+      }
+    },
+    {
+      "id": "p1-scene-5",
+      "topicPill": "FOTO MISTERIUS KELUAR!",
+      "topicBadge": "LANJUT PART 2",
+      "template": "storybook-scene",
+      "characterMode": "voxel",
+      "location": "night-sky",
+      "startSec": 41.5,
+      "endSec": 52.0,
+      "narration": "Begitu kepingannya ditempel, terdengar bunyi klik — dan dari celah kotak keluar foto seseorang yang harusnya mustahil dikenal Kakek! Siapa dia? Follow Suara Dongeng Kita dan komen Lanjut Part Dua!",
+      "pose": "waving-cta",
+      "expression": "amazed",
+      "prop": "lantern",
+      "story": {
+        "chapterLabel": "CLIFFHANGER • MALAM BERBINTANG",
+        "captionTitle": "Bunyi 'KLIK' & Foto yang Mustahil!",
+        "narrativeBeat": "Komen “LANJUT PART 2” untuk membuka rahasia berikutnya!"
+      }
+    }
+  ]
+}

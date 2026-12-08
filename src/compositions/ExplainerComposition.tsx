@@ -16,6 +16,7 @@ import type {
 import { getActiveScene, getTalkingIntensity } from '../utils/sync';
 import { StudioEnvironment3D } from '../components/StudioEnvironment3D';
 import { VoxelCharacter3D } from '../components/VoxelCharacter3D';
+import { StylizedCharacter3D } from '../components/StylizedCharacter3D';
 import { Props3D } from '../components/Props3D';
 import { StickmanCharacter } from '../components/StickmanCharacter';
 import { SceneBackgroundWorlds } from '../components/SceneBackgroundWorlds';
@@ -101,9 +102,29 @@ export const ExplainerComposition: React.FC<ExplainerCompositionProps> = ({
     location === 'ocean' ||
     (location === 'studio' && account.environment === 'cosmic-lab');
 
+  const is3DCharacter = characterMode === 'voxel' || characterMode === 'stylized-3d';
+  const placement = scene.characterPlacement ?? 'center';
   const hasSideProp = scene.prop !== 'none' && scene.prop !== 'laptop';
-  const charX = hasSideProp ? -0.45 : 0;
-  const charRotY = hasSideProp ? 0.16 : 0;
+  const charX =
+    placement === 'corner-right'
+      ? 0.84
+      : placement === 'corner-left'
+        ? -0.84
+        : hasSideProp
+          ? -0.45
+          : 0;
+  const charRotY =
+    placement === 'corner-right'
+      ? -0.26
+      : placement === 'corner-left'
+        ? 0.26
+        : hasSideProp
+          ? 0.16
+          : 0;
+  const charScale =
+    template === 'social-cta-card' ? 0.84 : placement === 'center' ? 1 : 0.78;
+  const charYOffset =
+    template === 'social-cta-card' ? -1.78 : placement === 'center' ? -0.85 : -0.98;
 
   return (
     <AbsoluteFill
@@ -130,8 +151,8 @@ export const ExplainerComposition: React.FC<ExplainerCompositionProps> = ({
         />
       )}
 
-      {/* 3D Voxel Stage (active when characterMode === 'voxel') */}
-      {characterMode === 'voxel' && (
+      {/* 3D Character Stage (active when characterMode === 'voxel' or 'stylized-3d') */}
+      {is3DCharacter && (
         <ThreeCanvas
           width={width}
           height={height}
@@ -164,8 +185,8 @@ export const ExplainerComposition: React.FC<ExplainerCompositionProps> = ({
           <directionalLight position={[-3.5, 3, 2]} intensity={0.45} color={palette.accentPrimary} />
           <pointLight position={[0, 3.2, 2.5]} intensity={0.5} color="#FFFBEB" />
 
-          <group position={[0, -0.85, 0]}>
-            {location === 'studio' && (
+          <group position={[0, charYOffset, 0]}>
+            {location === 'studio' ? (
               <StudioEnvironment3D
                 preset={account.environment}
                 palette={palette}
@@ -173,18 +194,38 @@ export const ExplainerComposition: React.FC<ExplainerCompositionProps> = ({
                 frame={frame}
                 fps={fps}
               />
+            ) : (
+              /* Ground Contact Shadow so 3D Character stands naturally on 2D/2.5D worlds */
+              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[charX, 0.01, 0]}>
+                <circleGeometry args={[0.72 * charScale, 32]} />
+                <meshBasicMaterial color="#000000" transparent opacity={0.22} />
+              </mesh>
             )}
 
-            <VoxelCharacter3D
-              config={account.character}
-              pose={scene.pose}
-              expression={scene.expression}
-              talkingIntensity={talkingIntensity}
-              frame={frame}
-              fps={fps}
-              position={[charX, 0, 0]}
-              rotationY={charRotY}
-            />
+            {characterMode === 'stylized-3d' ? (
+              <StylizedCharacter3D
+                config={account.character}
+                pose={scene.pose}
+                expression={scene.expression}
+                talkingIntensity={talkingIntensity}
+                frame={frame}
+                fps={fps}
+                position={[charX, 0, 0]}
+                rotationY={charRotY}
+                scale={charScale}
+              />
+            ) : (
+              <VoxelCharacter3D
+                config={account.character}
+                pose={scene.pose}
+                expression={scene.expression}
+                talkingIntensity={talkingIntensity}
+                frame={frame}
+                fps={fps}
+                position={[charX, 0, 0]}
+                rotationY={charRotY}
+              />
+            )}
 
             <Props3D
               prop={scene.prop}
@@ -340,6 +381,7 @@ export const ExplainerComposition: React.FC<ExplainerCompositionProps> = ({
           socialCta={scene.socialCta}
           account={account}
           isDarkBackdrop={isDarkBackdrop}
+          has3dHost={is3DCharacter}
           sceneStartSec={scene.startSec}
           frame={frame}
           fps={fps}

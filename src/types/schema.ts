@@ -5,7 +5,7 @@ export type EnvironmentPreset =
   | 'storybook-library'
   | 'pop-minimal';
 
-export type CharacterMode = 'voxel' | 'stickman' | 'none';
+export type CharacterMode = 'voxel' | 'stylized-3d' | 'stickman' | 'none';
 
 export type SceneTemplate =
   | 'host-explainer'
@@ -300,6 +300,7 @@ export interface StoryboardScene {
   narrationSpoken?: string;
   template?: SceneTemplate; // Defaults to 'host-explainer'
   characterMode?: CharacterMode; // Overrides storyboard.characterMode
+  characterPlacement?: 'center' | 'corner-left' | 'corner-right'; // Position when paired with UI templates
   location?: SceneLocation; // Dynamic world/backdrop per scene
   pose: CharacterPose;
   expression: CharacterExpression;

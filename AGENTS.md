@@ -24,6 +24,10 @@ Setiap kali user meminta pembuatan video baru (cukup dari 1 ide/perintah singkat
    - Laporkan file audio hasil proses, total durasi, dan hasil sinkronisasi scene.
    - **WAJIB BERHENTI**: Tunggu user mendengarkan/mengecek dan menyatakan **SETUJU RENDER 3D**.
 
-4. **CHECK-UP 4 — Render 3D Final**
+4. **CHECK-UP 4 — Render 3D Final & Auto-Upload Google Drive**
    - Jalankan `render_episode.mjs` untuk merender MP4 1080x1920.
-   - Laporkan lokasi file `.mp4` hasil akhir.
+   - **WAJIB AUTO-UPLOAD KE GOOGLE DRIVE**:
+     - Folder Utama Drive: `1rLK-FgGWF3Rde62xEvjIIAUZTcIIsFlh` (`https://drive.google.com/drive/folders/1rLK-FgGWF3Rde62xEvjIIAUZTcIIsFlh?usp=sharing`).
+     - Cek apakah subfolder sesuai ID akun (`<account_id>`, misal `nalarmuda`, `anatomitechno`, `faktadimensi`, `suaradongengkita`, `kapsulpintar`) sudah ada di dalam folder Drive utama tersebut. Jika belum ada, **buat dulu foldernya**.
+     - Upload file `.mp4` hasil render ke dalam subfolder `<account_id>` tersebut (menggunakan plugin Google Drive Antigravity atau tool Drive yang aktif).
+   - Laporkan lokasi file `.mp4` lokal beserta tautan/status upload Google Drive hasil akhir.

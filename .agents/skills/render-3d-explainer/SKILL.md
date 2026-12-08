@@ -35,14 +35,22 @@ node .agents/skills/render-3d-explainer/scripts/render_episode.mjs --episode epi
 ```
 Hasil PNG disimpan di `episodes/<episode_id>/output/preview_frame_*.png`.
 
-## 2. Render Video 3D Final (Check-Up 4)
+## 3. Render Video 3D Final & Auto-Upload Google Drive (Check-Up 4)
 Hanya jalankan setelah user menyetujui hasil Voice Over:
 ```powershell
 node .agents/skills/render-3d-explainer/scripts/render_episode.mjs --episode episodes/<episode_id>
 ```
-Hasil akhir tersimpan di `episodes/<episode_id>/output/<episode_id>.mp4`.
+Hasil akhir lokal tersimpan di `episodes/<episode_id>/output/<episode_id>.mp4`.
 
-## 3. Membuka Studio Preview Interaktif
+**Aturan Wajib Setelah Render Selesai — Upload ke Google Drive:**
+1. Buka/akses folder Google Drive utama proyek:
+   - **Folder ID**: `1rLK-FgGWF3Rde62xEvjIIAUZTcIIsFlh`
+   - **URL**: `https://drive.google.com/drive/folders/1rLK-FgGWF3Rde62xEvjIIAUZTcIIsFlh?usp=sharing`
+2. Cari subfolder dengan nama `<account_id>` (contoh: `nalarmuda`, `anatomitechno`, `faktadimensi`, `suaradongengkita`, `kapsulpintar`) di dalam folder utama tersebut.
+3. Jika subfolder `<account_id>` belum ada, **buat foldernya terlebih dahulu**.
+4. Upload `<episode_id>.mp4` ke dalam subfolder `<account_id>` menggunakan plugin **Google Drive** (`antigravity-plugins-official/plugin/gdrive`).
+
+## 4. Membuka Studio Preview Interaktif
 Untuk pratinjau langsung di browser oleh tim:
 ```powershell
 npm run studio

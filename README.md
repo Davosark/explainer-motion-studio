@@ -39,7 +39,7 @@ Saat Anda mengirim ide singkat ke AI di Antigravity (misal: *"Buatkan video untu
 1. **Check-Up 1 — Input Ide & Akun**: Memilih profil akun & membuat folder `episodes/<episode_id>/`.
 2. **Check-Up 2 — Naskah & Storyboard Bergambar *(BERHENTI & TUNGGU SETUJU)***: Menyusun `storyboard.json` dan merender `output/storyboard_sheet.png`, lalu **berhenti** menunggu persetujuan naskah & pilihan mode suara Anda.
 3. **Check-Up 3 — Voice Over & Auto-Sync *(BERHENTI & TUNGGU SETUJU)***: Menghasilkan/menyinkronkan `voice/vo.mp3` + `voice/captions.json`, lalu **berhenti** menunggu Anda mendengarkan audio dan menyatakan **"Setuju render 3D"**.
-4. **Check-Up 4 — Render 3D Final**: Merender video `output/<episode_id>.mp4` (`1080×1920`, H.264 + AAC) siap upload.
+4. **Check-Up 4 — Render 3D Final & Auto-Upload Google Drive**: Merender video `output/<episode_id>.mp4` (`1080×1920`, H.264 + AAC) lalu otomatis mengunggahnya ke subfolder `<account_id>` di Google Drive tim (`1rLK-FgGWF3Rde62xEvjIIAUZTcIIsFlh`, membuatkan folder akun secara otomatis bila belum ada).
 
 ---
 

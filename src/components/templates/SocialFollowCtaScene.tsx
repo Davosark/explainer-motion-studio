@@ -7,6 +7,7 @@ interface SocialFollowCtaSceneProps {
   socialCta?: SocialCtaConfig;
   account: AccountProfile;
   isDarkBackdrop?: boolean;
+  has3dHost?: boolean;
   sceneStartSec: number;
   frame: number;
   fps: number;
@@ -15,6 +16,7 @@ interface SocialFollowCtaSceneProps {
 export const SocialFollowCtaScene: React.FC<SocialFollowCtaSceneProps> = ({
   socialCta,
   account,
+  has3dHost = false,
   sceneStartSec,
   frame,
   fps,
@@ -46,26 +48,27 @@ export const SocialFollowCtaScene: React.FC<SocialFollowCtaSceneProps> = ({
     <div
       style={{
         position: 'absolute',
-        top: 225,
+        top: has3dHost ? 205 : 225,
         left: 50,
         right: 50,
         bottom: 245,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: has3dHost ? 'flex-start' : 'center',
       }}
     >
       <div
         style={{
           width: '100%',
-          maxWidth: 850,
+          maxWidth: has3dHost ? 840 : 850,
           backgroundColor: '#FFFFFF',
           border: '4px solid #0F172A',
-          borderRadius: 36,
-          padding: '36px 38px',
+          borderRadius: 34,
+          padding: has3dHost ? '24px 32px' : '36px 38px',
           boxShadow: '14px 18px 0px #0F172A, 0 28px 56px rgba(15, 23, 42, 0.2)',
-          transform: `translateY(${(1 - cardEnter) * 44}px) scale(${0.93 + 0.07 * cardEnter})`,
+          transform: `translateY(${(1 - cardEnter) * 44}px) scale(${(has3dHost ? 0.88 : 0.93) + (has3dHost ? 0.04 : 0.07) * cardEnter})`,
+          transformOrigin: 'top center',
           opacity: cardEnter,
         }}
       >

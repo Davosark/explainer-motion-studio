@@ -1,0 +1,13 @@
+{
+  "episodeId": "nalarmuda-ep04-mental-accounting",
+  "accountId": "nalarmuda",
+  "idea": "Mental Accounting: Kenapa uang bonus atau THR jauh lebih cepat habis dibanding gaji bulanan, plus perkenalan karakter 3D Bima (non-voxel) dan ajakan komentar topik berikutnya",
+  "createdAt": "2026-12-08T03:53:26.470Z",
+  "checkpoints": {
+    "ide": "done",
+    "naskahStoryboard": "done",
+    "voiceOver": "done",
+    "render3d": "done"
+  },
+  "outputVideo": "episodes\\nalarmuda-ep04-mental-accounting\\output\\nalarmuda-ep04-mental-accounting.mp4"
+}

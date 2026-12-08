@@ -22,6 +22,7 @@ Simpan di `episodes/<episode_id>/storyboard.json`.
 
 ## 1. Pilihan Mode Karakter (`characterMode` di root atau per scene)
 - `"voxel"` — Karakter Voxel 3D konsisten milik akun (Raka, Bima, Teno, Sora, Kapi).
+- `"stylized-3d"` — Karakter 3D bergaya halus/membulat (non-voxel) dengan animasi kedip, lip-sync & pose modern.
 - `"stickman"` — Karakter Stickman SVG beranimasi halus (cocok untuk sketsa, cerita, & edukasi cepat).
 - `"none"` — **Tanpa orang / karakter!** Fokus 100% penuh pada objek, diagram teknis, data, atau tipografi.
 

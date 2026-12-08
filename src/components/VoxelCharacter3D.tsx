@@ -30,9 +30,15 @@ export const VoxelCharacter3D: React.FC<VoxelCharacter3DProps> = ({
   const t = frame / fps;
   const blink = getBlinkOpenness(frame, fps);
   const isSitting = pose === 'sitting-desk' || pose === 'sitting-popcorn';
+  const isWalking = pose === 'walking';
+  const isRunning = pose === 'running';
+
+  const strideSpeed = isRunning ? 9.5 : isWalking ? 5.5 : 0;
+  const legSwing = isWalking || isRunning ? Math.sin(t * strideSpeed) * (isRunning ? 0.65 : 0.42) : 0;
+  const strideBounce = isWalking || isRunning ? Math.abs(Math.sin(t * strideSpeed)) * (isRunning ? 0.1 : 0.055) : 0;
 
   // Gentle organic breathing & head motion
-  const breathY = Math.sin(t * 2.6) * 0.025;
+  const breathY = Math.sin(t * 2.6) * 0.025 + strideBounce;
   const headNod =
     talkingIntensity > 0.1
       ? Math.sin(t * 9.5) * 0.04 * talkingIntensity
@@ -40,9 +46,11 @@ export const VoxelCharacter3D: React.FC<VoxelCharacter3DProps> = ({
   const headTilt =
     pose === 'thinking'
       ? 0.12
-      : pose === 'waving-cta'
-        ? -0.06 + Math.sin(t * 3) * 0.04
-        : Math.sin(t * 1.4) * 0.035;
+      : pose === 'shocked'
+        ? Math.sin(t * 14) * 0.03
+        : pose === 'waving-cta' || pose === 'celebrating'
+          ? -0.06 + Math.sin(t * 3) * 0.04
+          : Math.sin(t * 1.4) * 0.035;
 
   // Arm animations by pose
   let leftArmRotX = 0.08 + Math.sin(t * 2.2) * 0.05;
@@ -50,15 +58,15 @@ export const VoxelCharacter3D: React.FC<VoxelCharacter3DProps> = ({
   let rightArmRotX = -0.15 + Math.sin(t * 2.8 + 1) * 0.08;
   let rightArmRotZ = -0.14;
 
-  if (pose === 'standing-explain') {
+  if (pose === 'standing-explain' || pose === 'pointing-board') {
     leftArmRotX = -0.55 + Math.sin(t * 4.5) * 0.18 * (0.4 + talkingIntensity);
     leftArmRotZ = 0.35;
-    rightArmRotX = -0.25 + Math.cos(t * 3.2) * 0.12;
-    rightArmRotZ = -0.22;
-  } else if (pose === 'standing-excited') {
-    leftArmRotX = -1.1 + Math.sin(t * 5) * 0.15;
+    rightArmRotX = pose === 'pointing-board' ? -1.05 : -0.25 + Math.cos(t * 3.2) * 0.12;
+    rightArmRotZ = pose === 'pointing-board' ? -0.42 : -0.22;
+  } else if (pose === 'standing-excited' || pose === 'celebrating') {
+    leftArmRotX = -1.35 + Math.sin(t * 6) * 0.18;
     leftArmRotZ = 0.55;
-    rightArmRotX = -1.1 + Math.cos(t * 5) * 0.15;
+    rightArmRotX = -1.35 + Math.cos(t * 6) * 0.18;
     rightArmRotZ = -0.55;
   } else if (pose === 'waving-cta') {
     leftArmRotX = -0.2;
@@ -70,6 +78,16 @@ export const VoxelCharacter3D: React.FC<VoxelCharacter3DProps> = ({
     rightArmRotZ = 0.35;
     leftArmRotX = -0.2;
     leftArmRotZ = 0.15;
+  } else if (pose === 'shocked') {
+    leftArmRotX = -1.35;
+    leftArmRotZ = -0.28;
+    rightArmRotX = -1.35;
+    rightArmRotZ = 0.28;
+  } else if (isWalking || isRunning) {
+    leftArmRotX = -legSwing * 0.9;
+    leftArmRotZ = 0.16;
+    rightArmRotX = legSwing * 0.9;
+    rightArmRotZ = -0.16;
   } else if (pose === 'sitting-desk') {
     leftArmRotX = -0.75 + Math.sin(t * 6) * 0.06;
     rightArmRotX = -0.75 + Math.cos(t * 6) * 0.06;
@@ -85,16 +103,16 @@ export const VoxelCharacter3D: React.FC<VoxelCharacter3DProps> = ({
     rightArmRotZ = 0.18;
   }
 
-  const mouthHeight = 0.04 + talkingIntensity * 0.14;
-  const mouthWidth = expression === 'happy' ? 0.24 : 0.19 + talkingIntensity * 0.05;
-  const showHappyEyes = expression === 'happy' || pose === 'waving-cta';
+  const mouthHeight = pose === 'shocked' ? 0.18 : 0.04 + talkingIntensity * 0.14;
+  const mouthWidth = expression === 'happy' ? 0.24 : pose === 'shocked' ? 0.16 : 0.19 + talkingIntensity * 0.05;
+  const showHappyEyes = expression === 'happy' || pose === 'waving-cta' || pose === 'celebrating';
 
   return (
     <group position={[position[0], position[1] + (isSitting ? -0.22 : 0), position[2]]} rotation={[0, rotationY, 0]}>
       {/* Legs */}
-      <group position={[0, isSitting ? 0.48 : 0.42, isSitting ? 0.18 : 0]}>
+      <group position={[0, isSitting ? 0.48 : 0.42 + strideBounce * 0.6, isSitting ? 0.18 : 0]}>
         {/* Left Leg */}
-        <group position={[-0.22, 0, 0]} rotation={[isSitting ? -Math.PI / 2.2 : 0, 0, 0]}>
+        <group position={[-0.22, 0, 0]} rotation={[isSitting ? -Math.PI / 2.2 : legSwing, 0, 0]}>
           <mesh position={[0, -0.22, 0]} castShadow>
             <boxGeometry args={[0.3, 0.48, 0.32]} />
             <meshStandardMaterial color={config.pantsColor} roughness={0.75} />
@@ -105,7 +123,7 @@ export const VoxelCharacter3D: React.FC<VoxelCharacter3DProps> = ({
           </mesh>
         </group>
         {/* Right Leg */}
-        <group position={[0.22, 0, 0]} rotation={[isSitting ? -Math.PI / 2.2 : 0, 0, 0]}>
+        <group position={[0.22, 0, 0]} rotation={[isSitting ? -Math.PI / 2.2 : -legSwing, 0, 0]}>
           <mesh position={[0, -0.22, 0]} castShadow>
             <boxGeometry args={[0.3, 0.48, 0.32]} />
             <meshStandardMaterial color={config.pantsColor} roughness={0.75} />

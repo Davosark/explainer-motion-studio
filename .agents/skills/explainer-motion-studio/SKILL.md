@@ -96,7 +96,7 @@ Ikuti detail teknis di skill `voice-sync-pipeline`:
 
 ---
 
-### CHECK-UP 4: Render Video 3D Final
+### CHECK-UP 4: Render Video 3D Final & Auto-Upload Google Drive
 Jalankan tahap ini **hanya setelah user menyetujui Voice Over**.
 Ikuti skill `render-3d-explainer`:
 1. Jalankan render penuh:
@@ -104,4 +104,8 @@ Ikuti skill `render-3d-explainer`:
    node .agents/skills/render-3d-explainer/scripts/render_episode.mjs --episode episodes/<episode_id>
    ```
 2. Verifikasi file output `episodes/<episode_id>/output/<episode_id>.mp4` ada dan berdurasi sesuai `voice_meta.json`.
-3. Laporkan path lengkap video MP4 final kepada user!
+3. **WAJIB Auto-Upload ke Google Drive sesuai Akun**:
+   - Target Root Folder ID: `1rLK-FgGWF3Rde62xEvjIIAUZTcIIsFlh` (`https://drive.google.com/drive/folders/1rLK-FgGWF3Rde62xEvjIIAUZTcIIsFlh?usp=sharing`).
+   - Cek di dalam folder tersebut apakah sudah ada subfolder bernama `<account_id>` (mis. `nalarmuda`, `anatomitechno`, dll.). Jika belum ada, **buat subfolder `<account_id>` terlebih dahulu**.
+   - Upload file `<episode_id>.mp4` ke dalam subfolder `<account_id>` tersebut menggunakan tool/plugin Google Drive (`antigravity-plugins-official/plugin/gdrive`).
+4. Laporkan path lengkap video MP4 lokal serta konfirmasi/link hasil upload Google Drive kepada user!
