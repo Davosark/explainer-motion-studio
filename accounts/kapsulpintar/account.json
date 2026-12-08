@@ -30,6 +30,13 @@
   },
   "character": {
     "name": "Kapi",
+    "personaTitle": "Kurator Ilmu Kilat 60 Detik",
+    "defaultPov": "hero-3q-left",
+    "crestType": "lightning-capsule",
+    "crestColor": "#FACC15",
+    "shellColor": "#5B21B6",
+    "screenColor": "#FFFFFF",
+    "limbColor": "#F8FAFC",
     "skinColor": "#F3C3A1",
     "hairColor": "#1E1B4B",
     "hairStyle": "casual-cap",

@@ -304,6 +304,118 @@ export const SceneBackgroundWorlds: React.FC<SceneBackgroundWorldsProps> = ({
     );
   }
 
+  if (location === 'story-room') {
+    // ATM from storytelling reference: Warm sand plaster wall + directional upper-left golden spotlight pool +
+    // rich walnut/mahogany wainscoting rail + perspective honey-oak plank floor with warm window gobo rays
+    const dustShift = t * 18;
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(180deg, #E8CEA2 0%, #D9B989 54%, #5A270F 54.1%, #B6874E 100%)',
+          overflow: 'hidden',
+        }}
+      >
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <defs>
+            <radialGradient id="storyWallLight" cx="32%" cy="28%" r="68%">
+              <stop offset="0%" stopColor="#FFF7E2" stopOpacity="0.88" />
+              <stop offset="52%" stopColor="#E7CC9E" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#9A7243" stopOpacity="0.42" />
+            </radialGradient>
+            <linearGradient id="storyWainscot" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#6F3215" />
+              <stop offset="50%" stopColor="#58250D" />
+              <stop offset="100%" stopColor="#3F1907" />
+            </linearGradient>
+            <linearGradient id="storyFloor" x1="25%" y1="0%" x2="75%" y2="100%">
+              <stop offset="0%" stopColor="#C89B60" />
+              <stop offset="55%" stopColor="#B28349" />
+              <stop offset="100%" stopColor="#895F2E" />
+            </linearGradient>
+            <linearGradient id="sunBeam" x1="0%" y1="0%" x2="75%" y2="100%">
+              <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.28" />
+              <stop offset="65%" stopColor="#FDE68A" stopOpacity="0.09" />
+              <stop offset="100%" stopColor="#FDE68A" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* 1. Upper Warm Plaster Wall + Spotlight Pool Vignette */}
+          <rect x="0" y="0" width="1080" height="1060" fill="#E3C79A" />
+          <rect x="0" y="0" width="1080" height="1060" fill="url(#storyWallLight)" />
+
+          {/* 2. Rich Walnut / Mahogany Wainscoting Wood Paneling */}
+          <rect x="0" y="1060" width="1080" height="310" fill="url(#storyWainscot)" />
+          {/* Top Chair-Rail Molding & Highlight */}
+          <rect x="0" y="1050" width="1080" height="22" fill="#843D1B" stroke="#2D1105" strokeWidth="3" />
+          <line x1="0" y1="1053" x2="1080" y2="1053" stroke="#C57B4B" strokeWidth="3" opacity="0.55" />
+          {/* Recessed Wainscot Trim Panels */}
+          {[70, 395, 720].map((wx, idx) => (
+            <rect
+              key={idx}
+              x={wx}
+              y="1102"
+              width="290"
+              height="210"
+              rx="6"
+              fill="none"
+              stroke="#3B1606"
+              strokeWidth="6"
+              opacity="0.7"
+            />
+          ))}
+          {/* Baseboard Skirting */}
+          <rect x="0" y="1346" width="1080" height="26" fill="#3B1606" />
+
+          {/* 3. Perspective Honey-Oak Wooden Plank Floor */}
+          <rect x="0" y="1372" width="1080" height="548" fill="url(#storyFloor)" />
+          {/* Floor Baseboard Contact Shadow */}
+          <rect x="0" y="1372" width="1080" height="36" fill="#2D1105" opacity="0.26" />
+          {/* Perspective Plank Lines radiating from central horizon */}
+          {[-420, -260, -120, 0, 120, 260, 420, 580, 740, 900, 1060, 1220, 1380].map((bx, i) => {
+            const topX = 540 + (bx - 540) * 0.46;
+            return (
+              <line
+                key={i}
+                x1={topX}
+                y1={1372}
+                x2={bx}
+                y2={1920}
+                stroke="#3F1D0B"
+                strokeWidth="3.2"
+                opacity="0.58"
+              />
+            );
+          })}
+
+          {/* 4. Diagonal Warm Golden Window Light Gobo Rays (Upper-Left to Lower-Right) */}
+          <polygon points="0,0 440,0 1040,1780 420,1780" fill="url(#sunBeam)" />
+          <polygon points="490,0 710,0 1080,1180 940,1360" fill="url(#sunBeam)" opacity="0.7" />
+
+          {/* Diagonal Floor Window Shadow Cast */}
+          <polygon points="0,1580 340,1920 0,1920" fill="#3B1606" opacity="0.16" />
+
+          {/* Subtle Warm Floating Dust Motes in Sunbeam */}
+          {[0, 1, 2, 3, 4, 5].map((i) => {
+            const mx = 170 + i * 135 + Math.sin(t * 1.3 + i) * 20;
+            const my = 420 + (((i * 190 - dustShift) % 860) + 860) % 860;
+            return (
+              <circle
+                key={i}
+                cx={mx}
+                cy={my}
+                r={4.5}
+                fill="#FFFBEB"
+                opacity={0.22 + 0.25 * Math.abs(Math.sin(t * 2.2 + i))}
+              />
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
   if (location === 'editorial-grid') {
     const driftX = Math.sin(t * 1.1) * 18;
     const driftY = Math.cos(t * 1.1) * 16;

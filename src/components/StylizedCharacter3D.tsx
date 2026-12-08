@@ -1,8 +1,11 @@
 import React from 'react';
+import { RoundedBox } from '@react-three/drei';
 import type {
   CharacterConfig,
   CharacterExpression,
   CharacterPose,
+  CharacterPov,
+  PersonaCrestType,
 } from '../types/schema';
 import { getBlinkOpenness } from '../utils/sync';
 
@@ -15,12 +18,183 @@ interface StylizedCharacter3DProps {
   fps: number;
   position?: [number, number, number];
   rotationY?: number;
+  pov?: CharacterPov;
   scale?: number;
 }
 
+export function resolvePovAngleY(pov?: CharacterPov, fallbackRotY = 0): number {
+  switch (pov) {
+    case 'front':
+      return 0;
+    case 'hero-3q-left':
+      return 0.38; // Turned ~22 deg toward viewer's right (like top hero in turnaround reference)
+    case 'hero-3q-right':
+      return -0.38; // Turned ~22 deg toward viewer's left
+    case 'profile-right':
+      return Math.PI / 2 - 0.08;
+    case 'profile-left':
+      return -Math.PI / 2 + 0.08;
+    case 'back':
+      return Math.PI;
+    case 'close-up':
+      return 0.18;
+    default:
+      return fallbackRotY;
+  }
+}
+
+const PersonaCrest: React.FC<{
+  crestType: PersonaCrestType;
+  crestColor: string;
+  accentColor: string;
+  shellColor: string;
+  t: number;
+  talkingIntensity: number;
+}> = ({ crestType, crestColor, accentColor, shellColor, t, talkingIntensity }) => {
+  const swayZ = Math.sin(t * 3.1) * 0.07 + talkingIntensity * Math.sin(t * 10) * 0.04;
+  const pulse = 0.25 + 0.2 * Math.sin(t * 4) + talkingIntensity * 0.35;
+
+  if (crestType === 'planet-orbit') {
+    // Raka Dimensi (@faktadimensi): Mini glowing planet + tilted Saturn ring
+    return (
+      <group position={[0, 0.54, 0]} rotation={[0, 0, swayZ * 0.8]}>
+        <mesh position={[0, 0.07, 0]} castShadow>
+          <cylinderGeometry args={[0.028, 0.036, 0.16, 14]} />
+          <meshStandardMaterial color={shellColor} roughness={0.5} />
+        </mesh>
+        <group position={[0, 0.22, 0]} rotation={[0.32, t * 0.9, -0.28]}>
+          <mesh castShadow>
+            <sphereGeometry args={[0.115, 20, 18]} />
+            <meshStandardMaterial
+              color={crestColor}
+              roughness={0.28}
+              emissive={crestColor}
+              emissiveIntensity={pulse * 0.5}
+            />
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.19, 0.022, 10, 28]} />
+            <meshStandardMaterial color={accentColor} roughness={0.35} />
+          </mesh>
+        </group>
+      </group>
+    );
+  }
+
+  if (crestType === 'cyber-antenna') {
+    // Teno (@anatomitechno): Dual-node signal antenna with mint crystal beacon
+    return (
+      <group position={[0, 0.54, 0]} rotation={[0, 0, swayZ * 0.7]}>
+        <mesh position={[0, 0.04, 0]}>
+          <cylinderGeometry args={[0.075, 0.095, 0.07, 18]} />
+          <meshStandardMaterial color={shellColor} roughness={0.45} />
+        </mesh>
+        <mesh position={[0, 0.16, 0]} castShadow>
+          <cylinderGeometry args={[0.024, 0.032, 0.22, 14]} />
+          <meshStandardMaterial color="#94A3B8" metalness={0.4} roughness={0.35} />
+        </mesh>
+        <mesh position={[0, 0.3, 0]} rotation={[0.4, t * 1.4, 0.4]} castShadow>
+          <octahedronGeometry args={[0.105, 0]} />
+          <meshStandardMaterial
+            color={crestColor}
+            roughness={0.22}
+            emissive={crestColor}
+            emissiveIntensity={0.45 + talkingIntensity * 0.4}
+          />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (crestType === 'story-sprout') {
+    // Sora (@suaradongengkita): Warm twin storybook sprout + golden star bud
+    return (
+      <group position={[0, 0.53, 0]} rotation={[0, 0, swayZ]}>
+        <mesh position={[0, 0.08, 0]} rotation={[0, 0, -0.1]}>
+          <cylinderGeometry args={[0.024, 0.034, 0.18, 12]} />
+          <meshStandardMaterial color="#14532D" roughness={0.6} />
+        </mesh>
+        <mesh position={[-0.1, 0.17, 0]} rotation={[0.1, 0, 0.65]} scale={[0.62, 1.15, 0.28]} castShadow>
+          <sphereGeometry args={[0.105, 16, 14]} />
+          <meshStandardMaterial color="#34D399" roughness={0.48} />
+        </mesh>
+        <mesh position={[0.09, 0.23, 0]} rotation={[-0.1, 0, -0.45]} scale={[0.72, 1.3, 0.32]} castShadow>
+          <sphereGeometry args={[0.115, 16, 14]} />
+          <meshStandardMaterial
+            color={crestColor}
+            roughness={0.42}
+            emissive={crestColor}
+            emissiveIntensity={0.18}
+          />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (crestType === 'lightning-capsule') {
+    // Kapi (@kapsulpintar): Pop tilted two-tone smart capsule crest
+    return (
+      <group position={[0, 0.54, 0]} rotation={[0, 0, -0.22 + swayZ]}>
+        <mesh position={[0, 0.05, 0]}>
+          <cylinderGeometry args={[0.03, 0.04, 0.1, 12]} />
+          <meshStandardMaterial color={shellColor} roughness={0.5} />
+        </mesh>
+        <group position={[0.03, 0.21, 0]} rotation={[0, 0, -0.35]}>
+          <mesh position={[0, 0.055, 0]} castShadow>
+            <capsuleGeometry args={[0.078, 0.08, 10, 18]} />
+            <meshStandardMaterial
+              color={crestColor}
+              roughness={0.3}
+              emissive={crestColor}
+              emissiveIntensity={0.22}
+            />
+          </mesh>
+          <mesh position={[0, -0.055, 0]} castShadow>
+            <capsuleGeometry args={[0.079, 0.07, 10, 18]} />
+            <meshStandardMaterial color="#F8FAFC" roughness={0.35} />
+          </mesh>
+        </group>
+      </group>
+    );
+  }
+
+  // Default 'idea-bulb' — Bima Nalar (@nalarmuda): Sculpted Golden Idea Bulb / Logic Spark
+  return (
+    <group position={[0, 0.53, 0]} rotation={[0, 0, -0.14 + swayZ]}>
+      {/* Socket Base */}
+      <mesh position={[0, 0.035, 0]} castShadow>
+        <cylinderGeometry args={[0.068, 0.082, 0.07, 18]} />
+        <meshStandardMaterial color={accentColor} roughness={0.4} />
+      </mesh>
+      {/* Curved Stem */}
+      <mesh position={[0.015, 0.11, 0]} rotation={[0, 0, -0.15]} castShadow>
+        <cylinderGeometry args={[0.036, 0.048, 0.11, 14]} />
+        <meshStandardMaterial color="#334155" roughness={0.5} />
+      </mesh>
+      {/* Glowing Golden Idea Droplet Bulb */}
+      <mesh position={[0.04, 0.245, 0]} rotation={[0, 0, -0.18]} scale={[0.88, 1.18, 0.82]} castShadow>
+        <sphereGeometry args={[0.13, 22, 18]} />
+        <meshStandardMaterial
+          color={crestColor}
+          roughness={0.26}
+          emissive={crestColor}
+          emissiveIntensity={pulse}
+        />
+      </mesh>
+      {/* Specular Highlight Dot on Bulb */}
+      <mesh position={[0.0, 0.285, 0.088]}>
+        <sphereGeometry args={[0.026, 10, 10]} />
+        <meshStandardMaterial color="#FFFBEB" emissive="#FFFFFF" emissiveIntensity={0.7} />
+      </mesh>
+    </group>
+  );
+};
+
 /**
- * Smooth, rounded 3D stylized character (non-voxel!) built with Three.js spheres,
- * capsules, and cylinders for a modern vinyl/clay-toy look.
+ * Designer Vinyl / Chibi Screen-Mascot 3D Character (ATM from turnaround reference):
+ * - Smooth RoundedBox monitor/hood head with recessed inner bezel & glossy white face plate
+ * - Minimalist glossy oval eyes with white catchlights + clean centered smile / lip-sync
+ * - Unique per-account Persona Crest on top of head & full 360 Multi-POV support
  */
 export const StylizedCharacter3D: React.FC<StylizedCharacter3DProps> = ({
   config,
@@ -31,6 +205,7 @@ export const StylizedCharacter3D: React.FC<StylizedCharacter3DProps> = ({
   fps,
   position = [0, 0, 0],
   rotationY = 0,
+  pov,
   scale = 1,
 }) => {
   const t = frame / fps;
@@ -39,346 +214,395 @@ export const StylizedCharacter3D: React.FC<StylizedCharacter3DProps> = ({
   const isWalking = pose === 'walking';
   const isRunning = pose === 'running';
 
-  const strideSpeed = isRunning ? 9.5 : isWalking ? 5.5 : 0;
-  const legSwing = isWalking || isRunning ? Math.sin(t * strideSpeed) * (isRunning ? 0.6 : 0.38) : 0;
-  const strideBounce = isWalking || isRunning ? Math.abs(Math.sin(t * strideSpeed)) * 0.06 : 0;
+  const shellColor = config.shellColor ?? config.outfitColor ?? '#253858';
+  const screenColor = config.screenColor ?? '#F8FAFC';
+  const limbColor = config.limbColor ?? '#F4F5F7';
+  const crestType: PersonaCrestType = config.crestType ?? 'idea-bulb';
+  const crestColor = config.crestColor ?? config.accessoryColor ?? '#F59E0B';
+  const accentColor = config.outfitAccent ?? '#38BDF8';
 
-  const breathY = Math.sin(t * 2.4) * 0.024 + strideBounce;
+  const finalRotY = pov ? resolvePovAngleY(pov, rotationY) : rotationY;
+
+  const strideSpeed = isRunning ? 9.5 : isWalking ? 5.5 : 0;
+  const legSwing =
+    isWalking || isRunning ? Math.sin(t * strideSpeed) * (isRunning ? 0.55 : 0.34) : 0;
+  const strideBounce =
+    isWalking || isRunning ? Math.abs(Math.sin(t * strideSpeed)) * 0.055 : 0;
+
+  const breathY = Math.sin(t * 2.4) * 0.022 + strideBounce;
   const headNod =
     talkingIntensity > 0.1
-      ? Math.sin(t * 9) * 0.045 * talkingIntensity
-      : Math.sin(t * 1.8) * 0.02;
+      ? Math.sin(t * 9) * 0.04 * talkingIntensity
+      : Math.sin(t * 1.8) * 0.018;
   const headTilt =
     pose === 'thinking'
-      ? 0.13
+      ? 0.11
       : pose === 'waving-cta' || pose === 'celebrating'
-        ? -0.07 + Math.sin(t * 3.2) * 0.045
-        : Math.sin(t * 1.4) * 0.035;
+        ? -0.06 + Math.sin(t * 3.2) * 0.04
+        : Math.sin(t * 1.4) * 0.028;
 
-  // Expressive smooth arm rotations
-  let leftArmRotX = 0.06 + Math.sin(t * 2.2) * 0.04;
-  let leftArmRotZ = 0.18;
-  let rightArmRotX = -0.14 + Math.sin(t * 2.7 + 1) * 0.07;
-  let rightArmRotZ = -0.2;
+  // Chibi arm poses: in Three.js (-X = left arm, +X = right arm),
+  // negative rotZ swings left arm (-X) OUTWARD; positive rotZ swings right arm (+X) OUTWARD!
+  let leftArmRotX = 0.04 + Math.sin(t * 2.2) * 0.04;
+  let leftArmRotZ = -0.32;
+  let rightArmRotX = -0.06 + Math.sin(t * 2.7 + 1) * 0.05;
+  let rightArmRotZ = 0.32;
 
   if (pose === 'standing-explain' || pose === 'pointing-board') {
-    leftArmRotX = -0.58 + Math.sin(t * 4.5) * 0.18 * (0.4 + talkingIntensity);
-    leftArmRotZ = 0.42;
-    rightArmRotX = pose === 'pointing-board' ? -1.1 : -0.28 + Math.cos(t * 3.2) * 0.12;
-    rightArmRotZ = pose === 'pointing-board' ? -0.45 : -0.25;
+    leftArmRotX = -0.45 + Math.sin(t * 4.5) * 0.16 * (0.4 + talkingIntensity);
+    leftArmRotZ = -0.52;
+    rightArmRotX = pose === 'pointing-board' ? -0.65 : -0.25 + Math.cos(t * 3.2) * 0.1;
+    rightArmRotZ = pose === 'pointing-board' ? 1.35 : 0.42;
   } else if (pose === 'standing-excited' || pose === 'celebrating') {
-    leftArmRotX = -1.45 + Math.sin(t * 6) * 0.16;
-    leftArmRotZ = 0.62;
-    rightArmRotX = -1.45 + Math.cos(t * 6) * 0.16;
-    rightArmRotZ = -0.62;
+    leftArmRotX = -0.25;
+    leftArmRotZ = -2.25 + Math.sin(t * 6) * 0.18;
+    rightArmRotX = -0.25;
+    rightArmRotZ = 2.25 + Math.cos(t * 6) * 0.18;
   } else if (pose === 'waving-cta') {
-    leftArmRotX = -0.18;
-    leftArmRotZ = 0.24;
-    rightArmRotX = -2.25;
-    rightArmRotZ = -0.42 + Math.sin(t * 9.5) * 0.34;
-  } else if (pose === 'thinking') {
-    rightArmRotX = -1.35;
-    rightArmRotZ = 0.38;
-    leftArmRotX = -0.2;
-    leftArmRotZ = 0.2;
-  } else if (pose === 'shocked') {
-    leftArmRotX = -1.4;
+    leftArmRotX = 0.05;
     leftArmRotZ = -0.32;
-    rightArmRotX = -1.4;
-    rightArmRotZ = 0.32;
+    rightArmRotX = -0.18;
+    rightArmRotZ = 2.28 + Math.sin(t * 9.5) * 0.24;
+  } else if (pose === 'thinking') {
+    leftArmRotX = 0.04;
+    leftArmRotZ = -0.28;
+    rightArmRotX = -1.15;
+    rightArmRotZ = -0.25;
+  } else if (pose === 'shocked') {
+    leftArmRotX = -0.35;
+    leftArmRotZ = -1.85;
+    rightArmRotX = -0.35;
+    rightArmRotZ = 1.85;
   } else if (isWalking || isRunning) {
-    leftArmRotX = -legSwing * 0.9;
-    leftArmRotZ = 0.18;
-    rightArmRotX = legSwing * 0.9;
-    rightArmRotZ = -0.18;
+    leftArmRotX = -legSwing * 0.85;
+    leftArmRotZ = -0.3;
+    rightArmRotX = legSwing * 0.85;
+    rightArmRotZ = 0.3;
   } else if (pose === 'sitting-desk') {
-    leftArmRotX = -0.78 + Math.sin(t * 5) * 0.05;
-    rightArmRotX = -0.78 + Math.cos(t * 5) * 0.05;
-  } else if (pose === 'holding-tablet' || pose === 'holding-book') {
-    leftArmRotX = -0.88;
+    leftArmRotX = -0.68 + Math.sin(t * 5) * 0.05;
     leftArmRotZ = -0.22;
-    rightArmRotX = -0.88;
+    rightArmRotX = -0.68 + Math.cos(t * 5) * 0.05;
     rightArmRotZ = 0.22;
+  } else if (pose === 'holding-tablet' || pose === 'holding-book') {
+    leftArmRotX = -0.82;
+    leftArmRotZ = 0.18;
+    rightArmRotX = -0.82;
+    rightArmRotZ = -0.18;
   }
 
-  const showHappyEyes =
-    expression === 'happy' || pose === 'waving-cta' || pose === 'celebrating';
-  const mouthScaleY = pose === 'shocked' ? 1.5 : 0.35 + talkingIntensity * 1.05;
-  const mouthScaleX = expression === 'happy' ? 1.25 : 0.95 + talkingIntensity * 0.2;
+  const isSpeakingOpen = talkingIntensity > 0.16 || pose === 'shocked' || expression === 'amazed';
+  const showHappyArcEyes = expression === 'celebrating' as string;
 
   return (
     <group
-      position={[position[0], position[1] + (isSitting ? -0.18 : 0), position[2]]}
-      rotation={[0, rotationY, 0]}
+      position={[position[0], position[1] + (isSitting ? -0.14 : 0), position[2]]}
+      rotation={[0, finalRotY, 0]}
       scale={scale}
     >
-      {/* Legs */}
-      <group position={[0, isSitting ? 0.5 : 0.48 + strideBounce * 0.5, isSitting ? 0.15 : 0]}>
-        {/* Left Leg */}
-        <group position={[-0.2, 0, 0]} rotation={[isSitting ? -Math.PI / 2.2 : legSwing, 0, 0]}>
-          <mesh position={[0, -0.22, 0]} castShadow>
-            <capsuleGeometry args={[0.135, 0.26, 8, 16]} />
-            <meshStandardMaterial color={config.pantsColor} roughness={0.65} />
+      {/* Stubby Chibi Vinyl Lower Body & Legs */}
+      <group position={[0, isSitting ? 0.42 : 0.4 + strideBounce * 0.5, isSitting ? 0.12 : 0]}>
+        {/* Smooth Lower Hip / Shorts Base */}
+        <mesh position={[0, 0.06, 0]} castShadow scale={[1.05, 0.68, 0.88]}>
+          <sphereGeometry args={[0.34, 24, 18]} />
+          <meshStandardMaterial color={limbColor} roughness={0.46} />
+        </mesh>
+
+        {/* Left Stubby Leg + Flat-Bottomed Vinyl Foot */}
+        <group position={[-0.175, -0.02, 0]} rotation={[isSitting ? -Math.PI / 2.3 : legSwing, 0, 0]}>
+          <mesh position={[0, -0.17, 0]} castShadow>
+            <cylinderGeometry args={[0.138, 0.128, 0.3, 22]} />
+            <meshStandardMaterial color={limbColor} roughness={0.46} />
           </mesh>
-          {/* Rounded Sneaker + Sole */}
-          <group position={[0, -0.44, 0.06]}>
-            <mesh castShadow scale={[1, 0.65, 1.35]}>
-              <sphereGeometry args={[0.145, 18, 14]} />
-              <meshStandardMaterial color={config.shoeColor} roughness={0.45} />
-            </mesh>
-            <mesh position={[0, -0.055, 0]} scale={[1.04, 0.25, 1.38]}>
-              <sphereGeometry args={[0.145, 16, 12]} />
-              <meshStandardMaterial color="#F8FAFC" roughness={0.5} />
-            </mesh>
-          </group>
+          <RoundedBox
+            args={[0.265, 0.115, 0.33]}
+            radius={0.052}
+            smoothness={6}
+            position={[0, -0.33, 0.035]}
+            castShadow
+          >
+            <meshStandardMaterial color={limbColor} roughness={0.44} />
+          </RoundedBox>
         </group>
 
-        {/* Right Leg */}
-        <group position={[0.2, 0, 0]} rotation={[isSitting ? -Math.PI / 2.2 : -legSwing, 0, 0]}>
-          <mesh position={[0, -0.22, 0]} castShadow>
-            <capsuleGeometry args={[0.135, 0.26, 8, 16]} />
-            <meshStandardMaterial color={config.pantsColor} roughness={0.65} />
+        {/* Right Stubby Leg + Flat-Bottomed Vinyl Foot */}
+        <group position={[0.175, -0.02, 0]} rotation={[isSitting ? -Math.PI / 2.3 : -legSwing, 0, 0]}>
+          <mesh position={[0, -0.17, 0]} castShadow>
+            <cylinderGeometry args={[0.138, 0.128, 0.3, 22]} />
+            <meshStandardMaterial color={limbColor} roughness={0.46} />
           </mesh>
-          <group position={[0, -0.44, 0.06]}>
-            <mesh castShadow scale={[1, 0.65, 1.35]}>
-              <sphereGeometry args={[0.145, 18, 14]} />
-              <meshStandardMaterial color={config.shoeColor} roughness={0.45} />
-            </mesh>
-            <mesh position={[0, -0.055, 0]} scale={[1.04, 0.25, 1.38]}>
-              <sphereGeometry args={[0.145, 16, 12]} />
-              <meshStandardMaterial color="#F8FAFC" roughness={0.5} />
-            </mesh>
-          </group>
+          <RoundedBox
+            args={[0.265, 0.115, 0.33]}
+            radius={0.052}
+            smoothness={6}
+            position={[0, -0.33, 0.035]}
+            castShadow
+          >
+            <meshStandardMaterial color={limbColor} roughness={0.44} />
+          </RoundedBox>
         </group>
       </group>
 
-      {/* Upper Body */}
-      <group position={[0, 0.5 + breathY, 0]}>
-        {/* Sculpted Rounded Crewneck / Sweater Torso */}
-        <mesh position={[0, 0.4, 0]} castShadow scale={[1.15, 1.0, 0.78]}>
-          <capsuleGeometry args={[0.36, 0.34, 12, 24]} />
-          <meshStandardMaterial color={config.outfitColor} roughness={0.58} />
+      {/* Chibi Upper Body + Arms + Oversized Rounded Screen Head */}
+      <group position={[0, 0.44 + breathY, 0]}>
+        {/* Flared Designer-Toy Matte T-Shirt / Tunic */}
+        <mesh position={[0, 0.33, 0]} castShadow receiveShadow scale={[1.08, 1, 0.88]}>
+          <cylinderGeometry args={[0.29, 0.41, 0.56, 28]} />
+          <meshStandardMaterial color={shellColor} roughness={0.56} />
+        </mesh>
+        {/* Rounded Hem Lip at Bottom of Shirt */}
+        <mesh position={[0, 0.06, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1.08, 0.88, 1]}>
+          <torusGeometry args={[0.395, 0.026, 12, 28]} />
+          <meshStandardMaterial color={shellColor} roughness={0.56} />
+        </mesh>
+        {/* Subtle Accent Collar Ring */}
+        <mesh position={[0, 0.6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1.04, 0.88, 1]}>
+          <torusGeometry args={[0.25, 0.032, 12, 26]} />
+          <meshStandardMaterial color={accentColor} roughness={0.42} />
         </mesh>
 
-        {/* Collar Ring */}
-        <mesh position={[0, 0.75, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.2, 0.045, 12, 24]} />
-          <meshStandardMaterial color={config.outfitAccent} roughness={0.45} />
+        {/* Optional Cozy Scarf for Storybook Persona (Sora) */}
+        {config.accessory === 'scarf' && (
+          <group position={[0, 0.61, 0]}>
+            <mesh rotation={[Math.PI / 2, 0, 0]} scale={[1.1, 0.94, 1]} castShadow>
+              <torusGeometry args={[0.29, 0.06, 12, 26]} />
+              <meshStandardMaterial color={config.accessoryColor} roughness={0.7} />
+            </mesh>
+            <RoundedBox
+              args={[0.13, 0.24, 0.06]}
+              radius={0.025}
+              position={[0.16, -0.14, 0.28]}
+              rotation={[0, 0, 0.14]}
+              castShadow
+            >
+              <meshStandardMaterial color={config.accessoryColor} roughness={0.7} />
+            </RoundedBox>
+          </group>
+        )}
+
+        {/* Smooth Vinyl Neck */}
+        <mesh position={[0, 0.68, 0]}>
+          <cylinderGeometry args={[0.14, 0.16, 0.16, 18]} />
+          <meshStandardMaterial color={limbColor} roughness={0.46} />
         </mesh>
 
-        {/* Minimal Circular Chest Pin */}
-        <mesh position={[0.2, 0.5, 0.28]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.065, 0.065, 0.03, 20]} />
-          <meshStandardMaterial
-            color={config.outfitAccent}
-            emissive={config.outfitAccent}
-            emissiveIntensity={0.25}
-          />
-        </mesh>
-
-        {/* Smooth Neck */}
-        <mesh position={[0, 0.82, 0]}>
-          <cylinderGeometry args={[0.12, 0.14, 0.18, 16]} />
-          <meshStandardMaterial color={config.skinColor} roughness={0.55} />
-        </mesh>
-
-        {/* Left Arm */}
-        <group position={[-0.48, 0.66, 0]} rotation={[leftArmRotX, 0, leftArmRotZ]}>
-          <mesh position={[0, -0.22, 0]} castShadow>
-            <capsuleGeometry args={[0.105, 0.34, 8, 16]} />
-            <meshStandardMaterial color={config.outfitColor} roughness={0.58} />
+        {/* Left Chibi Sleeve + Cream-White Vinyl Arm */}
+        <group position={[-0.38, 0.52, 0]} rotation={[leftArmRotX, 0, leftArmRotZ]}>
+          {/* Short T-Shirt Sleeve */}
+          <mesh position={[0, -0.08, 0]} castShadow>
+            <cylinderGeometry args={[0.11, 0.138, 0.19, 20]} />
+            <meshStandardMaterial color={shellColor} roughness={0.56} />
           </mesh>
-          <mesh position={[0, -0.47, 0]} castShadow>
-            <sphereGeometry args={[0.105, 16, 14]} />
-            <meshStandardMaterial color={config.skinColor} roughness={0.55} />
+          {/* Smooth Vinyl Forearm & Plump Hand */}
+          <mesh position={[0, -0.26, 0]} castShadow>
+            <capsuleGeometry args={[0.095, 0.2, 10, 18]} />
+            <meshStandardMaterial color={limbColor} roughness={0.44} />
+          </mesh>
+          {/* Cute Little Thumb Nub */}
+          <mesh position={[0.06, -0.34, 0.055]} rotation={[0.3, 0, -0.4]}>
+            <capsuleGeometry args={[0.032, 0.04, 8, 12]} />
+            <meshStandardMaterial color={limbColor} roughness={0.44} />
           </mesh>
         </group>
 
-        {/* Right Arm */}
-        <group position={[0.48, 0.66, 0]} rotation={[rightArmRotX, 0, rightArmRotZ]}>
-          <mesh position={[0, -0.22, 0]} castShadow>
-            <capsuleGeometry args={[0.105, 0.34, 8, 16]} />
-            <meshStandardMaterial color={config.outfitColor} roughness={0.58} />
+        {/* Right Chibi Sleeve + Cream-White Vinyl Arm */}
+        <group position={[0.38, 0.52, 0]} rotation={[rightArmRotX, 0, rightArmRotZ]}>
+          <mesh position={[0, -0.08, 0]} castShadow>
+            <cylinderGeometry args={[0.11, 0.138, 0.19, 20]} />
+            <meshStandardMaterial color={shellColor} roughness={0.56} />
           </mesh>
-          <mesh position={[0, -0.47, 0]} castShadow>
-            <sphereGeometry args={[0.105, 16, 14]} />
-            <meshStandardMaterial color={config.skinColor} roughness={0.55} />
+          <mesh position={[0, -0.26, 0]} castShadow>
+            <capsuleGeometry args={[0.095, 0.2, 10, 18]} />
+            <meshStandardMaterial color={limbColor} roughness={0.44} />
+          </mesh>
+          <mesh position={[-0.06, -0.34, 0.055]} rotation={[0.3, 0, 0.4]}>
+            <capsuleGeometry args={[0.032, 0.04, 8, 12]} />
+            <meshStandardMaterial color={limbColor} roughness={0.44} />
           </mesh>
         </group>
 
-        {/* Sculpted Rounded Head */}
-        <group position={[0, 1.36, 0]} rotation={[headNod, 0, headTilt]}>
-          {/* Smooth Main Head Sphere */}
-          <mesh castShadow receiveShadow scale={[1.08, 0.98, 0.96]}>
-            <sphereGeometry args={[0.56, 28, 24]} />
-            <meshStandardMaterial color={config.skinColor} roughness={0.55} />
+        {/* Iconic Oversized Rounded Screen-Mascot Head */}
+        <group position={[0, 1.24, 0]} rotation={[headNod, 0, headTilt]}>
+          {/* Main Matte Vinyl Outer Monitor/Hood Casing */}
+          <RoundedBox
+            args={[1.42, 1.06, 1.0]}
+            radius={0.25}
+            smoothness={10}
+            castShadow
+            receiveShadow
+          >
+            <meshStandardMaterial color={shellColor} roughness={0.52} metalness={0.04} />
+          </RoundedBox>
+
+          {/* Subtle Back Panel Detail (visible in back & 3/4 turnaround POVs!) */}
+          <RoundedBox
+            args={[0.92, 0.62, 0.05]}
+            radius={0.12}
+            smoothness={6}
+            position={[0, 0, -0.485]}
+          >
+            <meshStandardMaterial color={shellColor} roughness={0.64} />
+          </RoundedBox>
+          <mesh position={[0, -0.18, -0.512]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.045, 0.045, 0.015, 16]} />
+            <meshStandardMaterial color={accentColor} roughness={0.4} />
           </mesh>
 
-          {/* Rounded Ears */}
-          <mesh position={[-0.6, -0.02, 0]} scale={[0.55, 0.9, 0.7]}>
-            <sphereGeometry args={[0.13, 16, 12]} />
-            <meshStandardMaterial color={config.skinColor} roughness={0.55} />
-          </mesh>
-          <mesh position={[0.6, -0.02, 0]} scale={[0.55, 0.9, 0.7]}>
-            <sphereGeometry args={[0.13, 16, 12]} />
-            <meshStandardMaterial color={config.skinColor} roughness={0.55} />
+          {/* Clean Single Recessed Bezel + Glossy Creamy-White Face Screen */}
+          <RoundedBox
+            args={[1.15, 0.79, 0.12]}
+            radius={0.19}
+            smoothness={10}
+            position={[0, 0, 0.454]}
+            receiveShadow
+          >
+            <meshStandardMaterial color={screenColor} roughness={0.22} metalness={0.02} />
+          </RoundedBox>
+
+          {/* Soft Top Glass Specular Reflection Arc (like designer-toy screen sheen) */}
+          <mesh position={[0, 0.24, 0.521]} scale={[2.4, 0.42, 0.08]}>
+            <sphereGeometry args={[0.16, 20, 14]} />
+            <meshBasicMaterial color="#FFFFFF" transparent opacity={0.65} />
           </mesh>
 
-          {/* Cute Sculpted Nose */}
-          <mesh position={[0, -0.03, 0.54]} scale={[1.1, 0.85, 0.9]}>
-            <sphereGeometry args={[0.065, 14, 12]} />
-            <meshStandardMaterial color={config.skinColor} roughness={0.5} />
+          {/* Pastel Cheek Blush */}
+          <mesh position={[-0.35, -0.11, 0.52]} scale={[1.35, 0.78, 0.12]}>
+            <sphereGeometry args={[0.062, 14, 12]} />
+            <meshBasicMaterial
+              color={config.blushColor}
+              transparent
+              opacity={expression === 'happy' || expression === 'amazed' ? 0.55 : 0.3}
+            />
+          </mesh>
+          <mesh position={[0.35, -0.11, 0.52]} scale={[1.35, 0.78, 0.12]}>
+            <sphereGeometry args={[0.062, 14, 12]} />
+            <meshBasicMaterial
+              color={config.blushColor}
+              transparent
+              opacity={expression === 'happy' || expression === 'amazed' ? 0.55 : 0.3}
+            />
           </mesh>
 
-          {/* Warm Soft Blush Cheeks */}
-          <mesh position={[-0.31, -0.11, 0.46]} scale={[1.3, 0.75, 0.4]}>
-            <sphereGeometry args={[0.075, 14, 12]} />
-            <meshStandardMaterial color={config.blushColor} roughness={0.75} transparent opacity={0.75} />
-          </mesh>
-          <mesh position={[0.31, -0.11, 0.46]} scale={[1.3, 0.75, 0.4]}>
-            <sphereGeometry args={[0.075, 14, 12]} />
-            <meshStandardMaterial color={config.blushColor} roughness={0.75} transparent opacity={0.75} />
-          </mesh>
-
-          {/* Eyes */}
-          {showHappyEyes ? (
+          {/* Minimalist Expressive Glossy Eyes */}
+          {showHappyArcEyes ? (
             <>
-              <mesh position={[-0.2, 0.08, 0.5]} rotation={[0, 0, 0.25]} scale={[1, 0.75, 1]}>
-                <torusGeometry args={[0.075, 0.024, 10, 20, Math.PI]} />
-                <meshStandardMaterial color={config.eyeColor} />
+              <mesh position={[-0.22, 0.01, 0.522]} rotation={[0, 0, 0.15]}>
+                <torusGeometry args={[0.068, 0.02, 10, 20, Math.PI]} />
+                <meshStandardMaterial color="#18181B" roughness={0.2} />
               </mesh>
-              <mesh position={[0.2, 0.08, 0.5]} rotation={[0, 0, -0.25]} scale={[1, 0.75, 1]}>
-                <torusGeometry args={[0.075, 0.024, 10, 20, Math.PI]} />
-                <meshStandardMaterial color={config.eyeColor} />
+              <mesh position={[0.22, 0.01, 0.522]} rotation={[0, 0, -0.15]}>
+                <torusGeometry args={[0.068, 0.02, 10, 20, Math.PI]} />
+                <meshStandardMaterial color="#18181B" roughness={0.2} />
               </mesh>
             </>
           ) : (
             <>
-              {/* Left Eye */}
-              <group position={[-0.2, 0.09, 0.49]} scale={[1, Math.max(0.08, blink), 1]}>
-                <mesh scale={[1, 1.18, 0.55]}>
-                  <sphereGeometry args={[0.095, 18, 14]} />
-                  <meshStandardMaterial color="#FFFFFF" roughness={0.2} />
+              {/* Left Glossy Oval Eye + Catchlights */}
+              <group position={[-0.22, 0.01, 0.514]} scale={[1, Math.max(0.09, blink), 1]}>
+                <mesh scale={[0.82, 1.18, 0.35]}>
+                  <sphereGeometry args={[0.088, 22, 18]} />
+                  <meshStandardMaterial color="#18181B" roughness={0.1} />
                 </mesh>
-                <mesh position={[0.015, 0, 0.036]} scale={[1, 1.15, 0.6]}>
-                  <sphereGeometry args={[0.065, 16, 12]} />
-                  <meshStandardMaterial color={config.eyeColor} roughness={0.15} />
+                {/* Upper-left bright catchlight */}
+                <mesh position={[-0.022, 0.036, 0.032]} scale={[0.9, 1.1, 0.5]}>
+                  <sphereGeometry args={[0.024, 12, 12]} />
+                  <meshBasicMaterial color="#FFFFFF" />
                 </mesh>
-                <mesh position={[0.035, 0.035, 0.068]}>
-                  <sphereGeometry args={[0.022, 10, 10]} />
-                  <meshStandardMaterial color="#FFFFFF" emissive="#FFFFFF" emissiveIntensity={0.6} />
+                {/* Tiny lower-right secondary catchlight */}
+                <mesh position={[0.024, -0.034, 0.03]}>
+                  <sphereGeometry args={[0.011, 10, 10]} />
+                  <meshBasicMaterial color="#FFFFFF" transparent opacity={0.8} />
                 </mesh>
               </group>
-              {/* Right Eye */}
-              <group position={[0.2, 0.09, 0.49]} scale={[1, Math.max(0.08, blink), 1]}>
-                <mesh scale={[1, 1.18, 0.55]}>
-                  <sphereGeometry args={[0.095, 18, 14]} />
-                  <meshStandardMaterial color="#FFFFFF" roughness={0.2} />
+
+              {/* Right Glossy Oval Eye + Catchlights */}
+              <group position={[0.22, 0.01, 0.514]} scale={[1, Math.max(0.09, blink), 1]}>
+                <mesh scale={[0.82, 1.18, 0.35]}>
+                  <sphereGeometry args={[0.088, 22, 18]} />
+                  <meshStandardMaterial color="#18181B" roughness={0.1} />
                 </mesh>
-                <mesh position={[-0.015, 0, 0.036]} scale={[1, 1.15, 0.6]}>
-                  <sphereGeometry args={[0.065, 16, 12]} />
-                  <meshStandardMaterial color={config.eyeColor} roughness={0.15} />
+                <mesh position={[-0.022, 0.036, 0.032]} scale={[0.9, 1.1, 0.5]}>
+                  <sphereGeometry args={[0.024, 12, 12]} />
+                  <meshBasicMaterial color="#FFFFFF" />
                 </mesh>
-                <mesh position={[0.01, 0.035, 0.068]}>
-                  <sphereGeometry args={[0.022, 10, 10]} />
-                  <meshStandardMaterial color="#FFFFFF" emissive="#FFFFFF" emissiveIntensity={0.6} />
+                <mesh position={[0.024, -0.034, 0.03]}>
+                  <sphereGeometry args={[0.011, 10, 10]} />
+                  <meshBasicMaterial color="#FFFFFF" transparent opacity={0.8} />
                 </mesh>
               </group>
             </>
           )}
 
-          {/* Curved Eyebrows */}
-          <mesh
-            position={[-0.2, expression === 'amazed' ? 0.28 : 0.24, 0.49]}
-            rotation={[0, 0, expression === 'serious' ? -0.18 : 1.5]}
-          >
-            <capsuleGeometry args={[0.022, 0.11, 6, 12]} />
-            <meshStandardMaterial color={config.hairColor} />
-          </mesh>
-          <mesh
-            position={[0.2, expression === 'amazed' ? 0.28 : 0.24, 0.49]}
-            rotation={[0, 0, expression === 'serious' ? 0.18 : 1.64]}
-          >
-            <capsuleGeometry args={[0.022, 0.11, 6, 12]} />
-            <meshStandardMaterial color={config.hairColor} />
-          </mesh>
-
-          {/* Animated Rounded Mouth */}
-          <group position={[0, -0.21, 0.49]} scale={[mouthScaleX, mouthScaleY, 0.6]}>
-            <mesh>
-              <sphereGeometry args={[0.085, 16, 12]} />
-              <meshStandardMaterial color="#7F1D1D" roughness={0.5} />
-            </mesh>
-            {talkingIntensity > 0.18 && (
-              <mesh position={[0, -0.025, 0.035]} scale={[0.7, 0.5, 0.6]}>
-                <sphereGeometry args={[0.06, 12, 10]} />
-                <meshStandardMaterial color="#FB7185" roughness={0.6} />
+          {/* Subtle Expressive Brows Only When Thinking / Serious / Amazed */}
+          {(expression === 'thinking' || expression === 'serious' || expression === 'amazed') && (
+            <>
+              <mesh
+                position={[-0.22, expression === 'amazed' ? 0.19 : 0.16, 0.522]}
+                rotation={[
+                  0,
+                  0,
+                  expression === 'serious'
+                    ? -0.22 + Math.PI / 2
+                    : expression === 'thinking'
+                      ? 0.18 + Math.PI / 2
+                      : Math.PI / 2,
+                ]}
+              >
+                <capsuleGeometry args={[0.014, 0.08, 6, 10]} />
+                <meshStandardMaterial color="#27272A" roughness={0.3} />
               </mesh>
-            )}
-          </group>
-
-          {/* Optional Light Facial Hair (Smooth Capsule Style) */}
-          {config.facialHair === 'goatee-mustache' && (
-            <group position={[0, -0.13, 0.51]}>
-              <mesh position={[-0.055, 0, 0]} rotation={[0, 0, 1.38]}>
-                <capsuleGeometry args={[0.016, 0.06, 6, 10]} />
-                <meshStandardMaterial color={config.hairColor} />
+              <mesh
+                position={[0.22, expression === 'thinking' ? 0.19 : expression === 'amazed' ? 0.19 : 0.16, 0.522]}
+                rotation={[
+                  0,
+                  0,
+                  expression === 'serious'
+                    ? 0.22 + Math.PI / 2
+                    : expression === 'thinking'
+                      ? -0.12 + Math.PI / 2
+                      : Math.PI / 2,
+                ]}
+              >
+                <capsuleGeometry args={[0.014, 0.08, 6, 10]} />
+                <meshStandardMaterial color="#27272A" roughness={0.3} />
               </mesh>
-              <mesh position={[0.055, 0, 0]} rotation={[0, 0, -1.38]}>
-                <capsuleGeometry args={[0.016, 0.06, 6, 10]} />
-                <meshStandardMaterial color={config.hairColor} />
-              </mesh>
-              <mesh position={[0, -0.2, -0.02]} rotation={[0, 0, Math.PI / 2]}>
-                <capsuleGeometry args={[0.022, 0.09, 6, 10]} />
-                <meshStandardMaterial color={config.hairColor} />
-              </mesh>
-            </group>
+            </>
           )}
 
-          {/* Smooth Stylish Glasses (optional) */}
-          {config.glasses !== 'none' && (
-            <group position={[0, 0.09, 0.54]}>
-              <mesh position={[-0.2, 0, 0]}>
-                <torusGeometry args={[0.115, 0.016, 10, 24]} />
-                <meshStandardMaterial color="#1E293B" roughness={0.3} />
+          {/* Clean Minimalist Centered Smile / Friendly Lip-Sync Mouth */}
+          {isSpeakingOpen ? (
+            <group
+              position={[0, -0.115, 0.516]}
+              scale={[
+                pose === 'shocked' ? 0.82 : 1.18 + talkingIntensity * 0.22,
+                pose === 'shocked' ? 1.15 : 0.42 + talkingIntensity * 0.52,
+                0.32,
+              ]}
+            >
+              <mesh>
+                <sphereGeometry args={[0.056, 16, 14]} />
+                <meshStandardMaterial color="#27272A" roughness={0.3} />
               </mesh>
-              <mesh position={[0.2, 0, 0]}>
-                <torusGeometry args={[0.115, 0.016, 10, 24]} />
-                <meshStandardMaterial color="#1E293B" roughness={0.3} />
-              </mesh>
-              <mesh position={[0, 0.01, 0]} rotation={[0, 0, Math.PI / 2]}>
-                <cylinderGeometry args={[0.014, 0.014, 0.16, 8]} />
-                <meshStandardMaterial color="#1E293B" />
+              <mesh position={[0, -0.018, 0.022]} scale={[0.68, 0.44, 0.5]}>
+                <sphereGeometry args={[0.046, 12, 10]} />
+                <meshBasicMaterial color="#FB7185" />
               </mesh>
             </group>
+          ) : (
+            <mesh position={[0, -0.095, 0.52]} rotation={[0, 0, Math.PI * 1.12]}>
+              <torusGeometry args={[0.068, 0.014, 10, 24, Math.PI * 0.76]} />
+              <meshStandardMaterial color="#27272A" roughness={0.25} />
+            </mesh>
           )}
 
-          {/* Smooth Sculpted Hair Crown & Stylish Quiff */}
-          <group position={[0, 0.14, -0.04]}>
-            {/* Main Rounded Hair Dome */}
-            <mesh position={[0, 0.14, -0.04]} scale={[1.12, 0.85, 1.02]} castShadow>
-              <sphereGeometry args={[0.55, 24, 20, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
-              <meshStandardMaterial color={config.hairColor} roughness={0.68} />
-            </mesh>
-            {/* Front Swept Bangs / Quiff */}
-            <mesh position={[0.08, 0.42, 0.25]} rotation={[0.35, -0.2, -0.22]} scale={[1.3, 0.72, 0.85]} castShadow>
-              <sphereGeometry args={[0.28, 18, 14]} />
-              <meshStandardMaterial color={config.hairColor} roughness={0.65} />
-            </mesh>
-            <mesh position={[-0.22, 0.36, 0.22]} rotation={[0.25, 0.25, 0.3]} scale={[1.0, 0.68, 0.8]} castShadow>
-              <sphereGeometry args={[0.22, 16, 12]} />
-              <meshStandardMaterial color={config.hairColor} roughness={0.65} />
-            </mesh>
-            {/* Side Hair Taper */}
-            <mesh position={[-0.53, 0.04, 0.02]} scale={[0.45, 0.9, 0.7]}>
-              <sphereGeometry args={[0.2, 14, 12]} />
-              <meshStandardMaterial color={config.hairColor} roughness={0.68} />
-            </mesh>
-            <mesh position={[0.53, 0.04, 0.02]} scale={[0.45, 0.9, 0.7]}>
-              <sphereGeometry args={[0.2, 14, 12]} />
-              <meshStandardMaterial color={config.hairColor} roughness={0.68} />
-            </mesh>
-          </group>
+          {/* Unique Per-Persona Top Crest Emblem (ATM Modification) */}
+          <PersonaCrest
+            crestType={crestType}
+            crestColor={crestColor}
+            accentColor={accentColor}
+            shellColor={shellColor}
+            t={t}
+            talkingIntensity={talkingIntensity}
+          />
         </group>
       </group>
     </group>

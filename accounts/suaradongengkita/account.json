@@ -30,6 +30,13 @@
   },
   "character": {
     "name": "Sora",
+    "personaTitle": "Penutur Kisah & Moral",
+    "defaultPov": "front",
+    "crestType": "story-sprout",
+    "crestColor": "#D97706",
+    "shellColor": "#2D6A4F",
+    "screenColor": "#FFFBEB",
+    "limbColor": "#FAF5EE",
     "skinColor": "#F6C9A8",
     "hairColor": "#3B2314",
     "hairStyle": "wavy-bob",

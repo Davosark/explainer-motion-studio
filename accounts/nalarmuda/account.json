@@ -30,6 +30,13 @@
   },
   "character": {
     "name": "Bima Nalar",
+    "personaTitle": "Analis Logika & Psikologi Uang",
+    "defaultPov": "hero-3q-left",
+    "crestType": "idea-bulb",
+    "crestColor": "#F59E0B",
+    "shellColor": "#253858",
+    "screenColor": "#F8FAFC",
+    "limbColor": "#F4F5F7",
     "skinColor": "#F3C19D",
     "hairColor": "#271C19",
     "hairStyle": "neat",

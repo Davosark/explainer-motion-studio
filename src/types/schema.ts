@@ -22,6 +22,7 @@ export type SceneTemplate =
 
 export type SceneLocation =
   | 'studio'
+  | 'story-room'
   | 'forest'
   | 'village'
   | 'palace'
@@ -32,6 +33,22 @@ export type SceneLocation =
   | 'minimal-stage'
   | 'editorial-grid'
   | 'dark-spotlight';
+
+export type CharacterPov =
+  | 'front'
+  | 'hero-3q-left'
+  | 'hero-3q-right'
+  | 'profile-left'
+  | 'profile-right'
+  | 'back'
+  | 'close-up';
+
+export type PersonaCrestType =
+  | 'idea-bulb'
+  | 'planet-orbit'
+  | 'cyber-antenna'
+  | 'story-sprout'
+  | 'lightning-capsule';
 
 export type CharacterPose =
   | 'sitting-desk'
@@ -209,6 +226,13 @@ export interface SocialCtaConfig {
 
 export interface CharacterConfig {
   name: string;
+  personaTitle?: string;
+  defaultPov?: CharacterPov;
+  crestType?: PersonaCrestType;
+  crestColor?: string;
+  shellColor?: string;
+  screenColor?: string;
+  limbColor?: string;
   skinColor: string;
   hairColor: string;
   hairStyle: 'spiky' | 'neat' | 'tech-cut' | 'wavy-bob' | 'casual-cap';
@@ -301,6 +325,7 @@ export interface StoryboardScene {
   template?: SceneTemplate; // Defaults to 'host-explainer'
   characterMode?: CharacterMode; // Overrides storyboard.characterMode
   characterPlacement?: 'center' | 'corner-left' | 'corner-right'; // Position when paired with UI templates
+  characterPov?: CharacterPov; // Multi-POV angle override per scene
   location?: SceneLocation; // Dynamic world/backdrop per scene
   pose: CharacterPose;
   expression: CharacterExpression;

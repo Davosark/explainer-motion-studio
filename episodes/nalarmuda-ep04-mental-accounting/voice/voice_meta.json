@@ -2,7 +2,7 @@
   "mode": "ai-elevenlabs-eleven_v4",
   "alignmentMethod": "per-scene-clips+ffmpeg-silencedetect+proportional",
   "clipCount": 6,
-  "durationSec": 62.742,
+  "durationSec": 62.772,
   "wordCount": 157,
   "audioFile": "voice/vo.mp3"
 }

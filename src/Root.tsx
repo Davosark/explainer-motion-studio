@@ -5,6 +5,10 @@ import {
   StoryboardSheetComposition,
   type StoryboardSheetProps,
 } from './compositions/StoryboardSheetComposition';
+import {
+  CharacterPovSheetComposition,
+  type CharacterPovSheetProps,
+} from './compositions/CharacterPovSheetComposition';
 import { ACCOUNT_PRESETS, getAccountPreset } from './accounts/loader';
 import type { ExplainerCompositionProps } from './types/schema';
 
@@ -121,6 +125,20 @@ export const RemotionRoot: React.FC = () => {
             storyboard: DEFAULT_STORYBOARD,
             sceneThumbPaths: [],
           } satisfies StoryboardSheetProps
+        }
+      />
+      {/* Character Multi-POV Turnaround & 5-Persona Showcase Sheet */}
+      <Composition
+        id="CharacterPovSheet"
+        component={CharacterPovSheetComposition}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1280}
+        defaultProps={
+          {
+            focusAccountId: 'nalarmuda',
+          } satisfies CharacterPovSheetProps
         }
       />
       {/* Quick preview compositions for each of the 5 accounts */}

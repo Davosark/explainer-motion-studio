@@ -30,6 +30,13 @@
   },
   "character": {
     "name": "Teno",
+    "personaTitle": "Insinyur Sistem & AI",
+    "defaultPov": "hero-3q-right",
+    "crestType": "cyber-antenna",
+    "crestColor": "#10B981",
+    "shellColor": "#1E293B",
+    "screenColor": "#F8FAFC",
+    "limbColor": "#F1F5F9",
     "skinColor": "#F2C6A5",
     "hairColor": "#111827",
     "hairStyle": "tech-cut",

@@ -30,6 +30,13 @@
   },
   "character": {
     "name": "Raka Dimensi",
+    "personaTitle": "Penjelajah Sains & Ruang-Waktu",
+    "defaultPov": "hero-3q-left",
+    "crestType": "planet-orbit",
+    "crestColor": "#22D3EE",
+    "shellColor": "#172554",
+    "screenColor": "#F8FAFC",
+    "limbColor": "#E2E8F0",
     "skinColor": "#F4C29F",
     "hairColor": "#1E1B2E",
     "hairStyle": "spiky",

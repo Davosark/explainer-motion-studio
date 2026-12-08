@@ -20,11 +20,18 @@ Simpan di `episodes/<episode_id>/storyboard.json`.
 }
 ```
 
-## 1. Pilihan Mode Karakter (`characterMode` di root atau per scene)
+## 1. Pilihan Mode Karakter, Multi-POV & Penempatan Lintas Template
+- `"stylized-3d"` — **Karakter 3D Chibi Designer-Toy** konsisten milik akun (Bima, Raka, Teno, Sora, Kapi) dengan layar wajah glossy, *Persona Crest* unik (`idea-bulb`, `planet-orbit`, `cyber-antenna`, `story-sprout`, `lightning-capsule`), serta pencahayaan 3-titik sinematik.
 - `"voxel"` — Karakter Voxel 3D konsisten milik akun (Raka, Bima, Teno, Sora, Kapi).
-- `"stylized-3d"` — Karakter 3D bergaya halus/membulat (non-voxel) dengan animasi kedip, lip-sync & pose modern.
 - `"stickman"` — Karakter Stickman SVG beranimasi halus (cocok untuk sketsa, cerita, & edukasi cepat).
 - `"none"` — **Tanpa orang / karakter!** Fokus 100% penuh pada objek, diagram teknis, data, atau tipografi.
+
+Pilihan sudut pandang **`characterPov`** (untuk `"stylized-3d"`):
+- `"hero-3q-left"` (3/4 menghadap kanan-depan), `"hero-3q-right"` (3/4 menghadap kiri-depan), `"front"`, `"profile-left"`, `"profile-right"`, `"back"`, `"close-up"`.
+
+Pilihan **`characterPlacement`** (lintas Template A, B, C):
+- `"center"` — Panggung utama (`host-explainer`, `storybook-scene`, `social-cta-card`).
+- `"corner-left"` / `"corner-right"` — Mode Co-Host di bawah kartu (`kinetic-typography`, `phone-ui-mockup`, `receipt-breakdown`, `timeline-steps`, `split-comparison`, `data-infographic`).
 
 ## 2. Sebelas Template Animasi (`template` per scene)
 Setiap scene dalam satu video **boleh berganti template dan lokasi** sesuai kebutuhan cerita:
@@ -43,8 +50,9 @@ Setiap scene dalam satu video **boleh berganti template dan lokasi** sesuai kebu
 | `receipt-breakdown` | Struk tagihan fintech + meter porsi gaji + stempel neo-brutalist | `receipt` |
 | `social-cta-card` | Kartu profil kreator modern + topik akun + tombol Follow interaktif | `socialCta` |
 
-## 3. Sebelas Lokasi / Dunia Dinamis (`location` per scene)
+## 3. Dua Belas Lokasi / Dunia Dinamis (`location` per scene)
 - `"studio"` — Ruang studio 3D konsisten akun (default untuk `voxel`)
+- `"story-room"` — Ruang cerita hangat berpencahayaan sinematik (dinding plester hangat + panel kayu *mahogany wainscoting* + lantai papan kayu perspektif + sorot jendela diagonal)
 - `"editorial-grid"` — Kertas editorial modern + dot-matrix grid & aksen neo-brutalist (ideal untuk konten anak muda tanpa voxel)
 - `"dark-spotlight"` — Kanvas bento gelap modern dengan sorotan warna kontras tinggi
 - `"forest"` — Hutan dongeng + kunang-kunang
