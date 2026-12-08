@@ -6,7 +6,7 @@
   "checkpoints": {
     "ide": "done",
     "naskahStoryboard": "done",
-    "voiceOver": "awaiting-approval",
+    "voiceOver": "done",
     "render3d": "done"
   },
   "outputVideo": "episodes\\anatomitechno-ram\\output\\anatomitechno-ram.mp4"

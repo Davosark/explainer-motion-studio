@@ -25,7 +25,7 @@ Simpan di `episodes/<episode_id>/storyboard.json`.
 - `"stickman"` — Karakter Stickman SVG beranimasi halus (cocok untuk sketsa, cerita, & edukasi cepat).
 - `"none"` — **Tanpa orang / karakter!** Fokus 100% penuh pada objek, diagram teknis, data, atau tipografi.
 
-## 2. Delapan Template Animasi (`template` per scene)
+## 2. Sebelas Template Animasi (`template` per scene)
 Setiap scene dalam satu video **boleh berganti template dan lokasi** sesuai kebutuhan cerita:
 
 | `template` | Kegunaan Terbaik | Payload Tambahan |

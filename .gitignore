@@ -4,14 +4,18 @@ out/
 episodes/*/output/*.mp4
 episodes/*/voice/*.wav
 episodes/*/voice/*.mp3
+episodes/*/voice/_tmp_*/
 episodes/*/.cache/
 .venv/
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Local secret env files (never push API keys to GitHub!)
 .env
 .env.*
 *.env
-# Local secrets written by `elevenlabs onboard`
 /API_KEY.env
+!API_KEY.env.example
+!.env.example

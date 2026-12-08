@@ -29,7 +29,16 @@ def ensure_ffmpeg_in_path() -> None:
         for comp in sorted(remotion_dir.glob("compositor-*")):
             if (comp / "ffmpeg.exe").exists() or (comp / "ffmpeg").exists():
                 os.environ["PATH"] = str(comp) + os.pathsep + os.environ.get("PATH", "")
-                return
+                if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+                    return
+    local_app = os.environ.get("LOCALAPPDATA")
+    if local_app:
+        winget_pkg = Path(local_app) / "Microsoft" / "WinGet" / "Packages"
+        if winget_pkg.exists():
+            for ff in winget_pkg.glob("Gyan.FFmpeg*/*/bin"):
+                if (ff / "ffmpeg.exe").exists():
+                    os.environ["PATH"] = str(ff) + os.pathsep + os.environ.get("PATH", "")
+                    return
 
 
 ensure_ffmpeg_in_path()

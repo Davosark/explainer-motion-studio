@@ -27,8 +27,26 @@ Tips agar hasil Edge TTS tidak datar:
 
 ## Opsi B: AI Voice Over Ultra-Natural via ElevenLabs SDK (`eleven_v4`) atau API Lainnya
 Direkomendasikan jika ingin emosi & intonasi paling manusiawi atau voice cloning.
-Simpan API key di `API_KEY.env` atau `.env` (`ELEVENLABS_API_KEY`, `MINIMAX_API_KEY`,
-`OPENAI_API_KEY`, atau `CARTESIA_API_KEY`).
+Script otomatis mencari `API_KEY.env` (maupun `.env`) di lokasi lintas komputer:
+1. Flag `--env-file <path>` atau variabel `MOTION_ENV_FILE`
+2. Root proyek (`./API_KEY.env`, `./.env.local`, `./.env`)
+3. Folder induk proyek (`../API_KEY.env`)
+4. Global per PC (`~/.motion-studio/API_KEY.env` atau `~/API_KEY.env`)
+
+Untuk membuat/mengecek `API_KEY.env` & jumlah multi-key di PC baru (dari `API_KEY.env.example`):
+```powershell
+npm run setup-env
+npm run setup-env -- --check
+```
+
+### Dukungan Multi-API Key ElevenLabs (Anti-Limit & Auto-Failover)
+Mendukung banyak API key sekaligus di `API_KEY.env`:
+- Pool bernomor: `ELEVENLABS_API_KEY_1`, `ELEVENLABS_API_KEY_2`, `ELEVENLABS_API_KEY_3`, dst. (atau `ELEVENLABS_API_KEYS=k1,k2,k3`).
+- Khusus per akun sosmed: `ELEVENLABS_API_KEY_NALARMUDA`, `ELEVENLABS_API_KEY_FAKTADIMENSI`, dst. (diprioritaskan untuk akun tersebut dan otomatis failover ke pool jika kuota habis!).
+- Cek sisa kuota gabungan seluruh key ElevenLabs:
+  ```powershell
+  node .agents/skills/voice-sync-pipeline/scripts/tts_elevenlabs.mjs --check-quota
+  ```
 
 Untuk **ElevenLabs (`@elevenlabs/elevenlabs-js`, model `eleven_v4` + Request Stitching)**:
 ```powershell

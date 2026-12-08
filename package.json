@@ -10,6 +10,7 @@
     "new-episode": "node .agents/skills/render-3d-explainer/scripts/new_episode.mjs",
     "new-account": "node .agents/skills/account-theme-manager/scripts/create_account.mjs",
     "tts-elevenlabs": "node .agents/skills/voice-sync-pipeline/scripts/tts_elevenlabs.mjs",
+    "setup-env": "node .agents/skills/voice-sync-pipeline/scripts/setup_env.mjs",
     "typecheck": "npx tsc --noEmit"
   },
   "dependencies": {
